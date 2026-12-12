@@ -1,0 +1,24 @@
+# Putting the Author Dashboard online with Cloudflare Pages
+
+One-time setup, about 5 minutes. After this, every update pushed to GitHub goes live on its own.
+
+1. Log in at dash.cloudflare.com (a free account is fine).
+2. Go to **Workers & Pages** > **Create** > **Pages** > **Connect to Git**.
+3. Connect GitHub and choose the repo **missariadne.github.io**.
+4. Fill in the build settings:
+   - Production branch: `main` (or the working branch while you test)
+   - Framework preset: **None**
+   - Build command: leave blank
+   - Build output directory: `app`
+5. Click **Save and Deploy**. You get a free address like `author-dashboard.pages.dev`.
+6. Optional: under **Custom domains**, add something like `app.plotpointstudios.com`.
+
+## Giving it to buyers
+
+- **Hosted link:** the Pages address (or your custom domain).
+- **Download copy:** `app/index.html` is the whole app in one file. Buyers can double-click it and it works in any browser, even offline (fonts fall back to a built-in serif when offline).
+
+## How buyers' data works
+
+- Everything saves in the buyer's own browser. Nothing goes to a server, so there's nothing for you to host, secure, or pay for.
+- Settings > Download backup saves a file they can restore on another computer.

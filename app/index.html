@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Author Dashboard · ARC Team | Plot Point Studios</title>
+<meta name="description" content="Track every advance reader from first yes to posted review. The ARC Team module of the Plot Point Studios Author Dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=EB+Garamond:wght@500;600&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* ---------- Themes ---------- */
+:root, [data-theme="linen"] {
+  --bg:#F7F3EC; --surface:#FFFFFF; --surface-2:#EFE8DC; --line:#E2D8C6;
+  --ink:#2F3437; --muted:#5E625F; --accent:#5F7360; --accent-ink:#FFFFFF;
+  --accent-soft:#DDE5D8; --highlight:#E8CFC6; --band:#DDE5D8; --band-ink:#2F3437;
+  --od-bg:#F3D9D3; --od-ink:#7A2E22; --wk-bg:#F4E7C8; --wk-ink:#6B4E12;
+  --td-bg:#DDE5D8; --td-ink:#33463A; --lt-bg:#ECE7DE; --lt-ink:#4F524F;
+  --display:"Cormorant Garamond", Georgia, serif; --display-weight:600;
+  color-scheme: light;
+}
+[data-theme="core"] {
+  --bg:#FFFFFF; --surface:#FFFFFF; --surface-2:#F5F5F5; --line:#D8E8E8;
+  --ink:#08242B; --muted:#3D5459; --accent:#14545B; --accent-ink:#FFFFFF;
+  --accent-soft:#C8E6E0; --highlight:#E8CD66; --band:#97CCC0; --band-ink:#08242B;
+  --od-bg:#F5DEC8; --od-ink:#7A2E22; --wk-bg:#F5F0D8; --wk-ink:#5C4A0E;
+  --td-bg:#C8E6E0; --td-ink:#14545B; --lt-bg:#F5F5F5; --lt-ink:#3D5459;
+  --display:"Playfair Display", Georgia, serif; --display-weight:700;
+  color-scheme: light;
+}
+[data-theme="eclipse"] {
+  --bg:#0A1128; --surface:#141C36; --surface-2:#1E2742; --line:#303A52;
+  --ink:#E4E0CA; --muted:#B7B2A6; --accent:#C1A2A6; --accent-ink:#0A1128;
+  --accent-soft:#2A2440; --highlight:#6C5B7B; --band:#1E2742; --band-ink:#E4E0CA;
+  --od-bg:#4A2430; --od-ink:#F3C9CF; --wk-bg:#3F3824; --wk-ink:#EEDFB0;
+  --td-bg:#283A3A; --td-ink:#CFE6DC; --lt-bg:#232B45; --lt-ink:#CFD2E0;
+  --display:"Playfair Display", Georgia, serif; --display-weight:600;
+  color-scheme: dark;
+}
+[data-theme="wax"] {
+  --bg:#F1E8D6; --surface:#FBF6EC; --surface-2:#E7D9BE; --line:#D6C4A2;
+  --ink:#2B2724; --muted:#5A4F45; --accent:#6E1F24; --accent-ink:#FFFFFF;
+  --accent-soft:#E9D3B4; --highlight:#D9A441; --band:#2B2724; --band-ink:#F1E8D6;
+  --od-bg:#EBC9C3; --od-ink:#6E1F24; --wk-bg:#F0DDB0; --wk-ink:#5C4210;
+  --td-bg:#DCD6BF; --td-ink:#3A3A26; --lt-bg:#E7D9BE; --lt-ink:#4A4038;
+  --display:"EB Garamond", Georgia, serif; --display-weight:600;
+  color-scheme: light;
+}
+[data-theme="starlight"] {
+  --bg:#22332A; --surface:#2B3F35; --surface-2:#375042; --line:#44604F;
+  --ink:#E3DBD2; --muted:#C2B9AE; --accent:#B08A4B; --accent-ink:#1B2620;
+  --accent-soft:#2E4858; --highlight:#A46A76; --band:#2E4858; --band-ink:#E3DBD2;
+  --od-bg:#4E2F36; --od-ink:#F2CFD5; --wk-bg:#4A4128; --wk-ink:#F0E0B4;
+  --td-bg:#2E4858; --td-ink:#D6E6EE; --lt-bg:#33473C; --lt-ink:#D8D1C8;
+  --display:"Cormorant Garamond", Georgia, serif; --display-weight:600;
+  color-scheme: dark;
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; }
+html, body { margin:0; }
+body {
+  background:var(--bg); color:var(--ink);
+  font-family:"Montserrat", "DM Sans", system-ui, sans-serif; font-size:15px; line-height:1.55;
+}
+h1,h2,h3 { font-family:var(--display); font-weight:var(--display-weight); line-height:1.15; margin:0 0 .4em; }
+h1 { font-size:2.1rem; } h2 { font-size:1.6rem; } h3 { font-size:1.25rem; }
+p { margin:0 0 .8em; }
+a { color:inherit; }
+button, input, select, textarea { font:inherit; color:inherit; }
+:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+[hidden] { display:none !important; }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+/* ---------- Layout ---------- */
+.shell { display:grid; grid-template-columns:240px 1fr; min-height:100vh; }
+.side { background:var(--surface); border-right:1px solid var(--line); padding:22px 16px; display:flex; flex-direction:column; gap:18px; position:sticky; top:0; height:100vh; overflow:auto; }
+.brand { font-family:var(--display); font-weight:var(--display-weight); font-size:1.45rem; line-height:1.1; }
+.brand small { display:block; font-family:"Montserrat",sans-serif; font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-top:4px; font-weight:600; }
+.nav-group { display:flex; flex-direction:column; gap:2px; }
+.nav-label { font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-weight:700; margin:6px 10px 4px; }
+.nav-btn { display:flex; align-items:center; justify-content:space-between; gap:8px; text-align:left; background:none; border:0; padding:9px 10px; border-radius:8px; cursor:pointer; font-weight:500; }
+.nav-btn:hover { background:var(--surface-2); }
+.nav-btn[aria-current="page"] { background:var(--accent-soft); font-weight:700; }
+.nav-btn .count { font-size:.72rem; font-weight:700; background:var(--od-bg); color:var(--od-ink); border-radius:99px; padding:1px 8px; }
+.nav-btn.soon { color:var(--muted); cursor:default; }
+.nav-btn.soon:hover { background:none; }
+.pill-soon { font-size:.62rem; letter-spacing:.08em; text-transform:uppercase; border:1px solid var(--line); border-radius:99px; padding:1px 7px; }
+.side-foot { margin-top:auto; font-size:.75rem; color:var(--muted); }
+.wordmark { display:inline-block; background:#14545B; color:#FFFFFF; border-radius:99px; padding:3px 12px; font-weight:600; letter-spacing:.02em; font-size:.8rem; }
+
+.main { padding:28px clamp(16px,4vw,44px) 60px; max-width:1180px; width:100%; }
+.topbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:22px; }
+.book-switch { display:flex; align-items:center; gap:8px; }
+.book-switch select { min-width:220px; }
+.eyebrow { font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-weight:700; margin-bottom:4px; }
+.sub { color:var(--muted); }
+
+.band { background:var(--band); color:var(--band-ink); border-radius:14px; padding:20px 24px; margin-bottom:22px; }
+.band h1 { margin-bottom:.15em; }
+.band .sub { color:inherit; opacity:.9; margin:0; }
+
+.card { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:18px 20px; }
+.grid { display:grid; gap:16px; }
+.g4 { grid-template-columns:repeat(4, minmax(0,1fr)); }
+.g3 { grid-template-columns:repeat(3, minmax(0,1fr)); }
+.g2 { grid-template-columns:repeat(2, minmax(0,1fr)); }
+.stack > * + * { margin-top:16px; }
+
+/* Stats */
+.stat .label { font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); font-weight:700; }
+.stat .value { font-family:var(--display); font-weight:var(--display-weight); font-size:2.4rem; line-height:1.1; margin:4px 0 2px; }
+.stat .note { font-size:.85rem; color:var(--muted); }
+.goalbar { height:14px; background:var(--surface-2); border-radius:99px; overflow:hidden; margin:10px 0 6px; }
+.goalbar > span { display:block; height:100%; background:var(--accent); border-radius:99px; }
+
+/* Bars */
+.bars { display:grid; grid-template-columns:auto 1fr auto; gap:6px 10px; align-items:center; font-size:.9rem; }
+.bars .track { height:10px; background:var(--surface-2); border-radius:99px; overflow:hidden; }
+.bars .track > span { display:block; height:100%; background:var(--accent); border-radius:99px; }
+.bars .n { font-weight:700; text-align:right; min-width:1.5em; }
+
+/* Buttons & fields */
+.btn { display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line); background:var(--surface); padding:8px 14px; border-radius:99px; cursor:pointer; font-weight:600; font-size:.88rem; text-decoration:none; white-space:nowrap; }
+.btn:hover { background:var(--surface-2); }
+.btn.primary { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
+.btn.primary:hover { filter:brightness(1.07); }
+.btn.ghost { background:none; border-color:transparent; }
+.btn.danger { color:var(--od-ink); border-color:var(--od-bg); }
+.btn.sm { padding:5px 11px; font-size:.8rem; }
+.row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.spread { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; }
+label.f { display:flex; flex-direction:column; gap:4px; font-size:.8rem; font-weight:600; color:var(--muted); }
+input[type=text], input[type=email], input[type=date], input[type=number], input[type=url], input[type=search], select, textarea {
+  background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:.92rem; color:var(--ink); width:100%;
+}
+label.f input, label.f select, label.f textarea { font-weight:400; }
+textarea { resize:vertical; min-height:80px; line-height:1.5; }
+.check { display:flex; gap:8px; align-items:center; font-size:.9rem; font-weight:500; color:var(--ink); }
+.check input { width:18px; height:18px; accent-color:var(--accent); }
+.form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 14px; }
+.form-grid .full { grid-column:1 / -1; }
+
+/* Chips */
+.chip { font-family:"Montserrat",sans-serif; display:inline-block; font-size:.72rem; font-weight:700; letter-spacing:.04em; padding:2px 10px; border-radius:99px; white-space:nowrap; }
+.chip.Overdue { background:var(--od-bg); color:var(--od-ink); }
+.chip.This-week { background:var(--wk-bg); color:var(--wk-ink); }
+.chip.To-do { background:var(--td-bg); color:var(--td-ink); }
+.chip.Later { background:var(--lt-bg); color:var(--lt-ink); }
+.chip.status { background:var(--surface-2); color:var(--ink); font-weight:600; }
+
+/* Today */
+.fu-group h3 { display:flex; align-items:center; gap:10px; }
+.fu { display:grid; grid-template-columns:1fr auto; gap:10px 16px; align-items:center; padding:14px 0; border-top:1px solid var(--line); }
+.fu:first-of-type { border-top:0; }
+.fu .who { font-weight:700; font-size:1rem; }
+.fu .meta { font-size:.82rem; color:var(--muted); }
+.fu .what { font-size:.92rem; margin-top:2px; }
+.empty { text-align:center; padding:26px 10px; color:var(--muted); }
+
+/* Tables */
+.table-wrap { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; font-size:.88rem; }
+th { text-align:left; font-size:.68rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); font-weight:700; padding:8px 10px; border-bottom:1px solid var(--line); white-space:nowrap; }
+td { padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:middle; }
+tr.click { cursor:pointer; }
+tr.click:hover td { background:var(--surface-2); }
+td select { padding:4px 6px; font-size:.84rem; min-width:120px; }
+.stars { letter-spacing:1px; white-space:nowrap; }
+
+/* Quotes */
+.quote { font-family:var(--display); font-size:1.25rem; line-height:1.35; margin:0 0 8px; }
+.quote-by { font-size:.8rem; color:var(--muted); }
+
+/* Guide */
+.note-ari { background:var(--accent-soft); border-radius:14px; padding:18px 22px; }
+.note-ari .sig { font-family:var(--display); font-style:italic; font-size:1.2rem; }
+.stage { margin-bottom:6px; }
+.stage-title { font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:var(--muted); margin:16px 0 6px; }
+.step { display:flex; gap:10px; align-items:flex-start; padding:6px 0; }
+.step input { margin-top:3px; width:18px; height:18px; accent-color:var(--accent); flex:none; }
+.step.done span { text-decoration:line-through; color:var(--muted); }
+.script { white-space:pre-wrap; background:var(--surface-2); border-radius:10px; padding:14px 16px; font-size:.9rem; }
+details.card > summary { cursor:pointer; font-weight:700; list-style:none; }
+details.card > summary::-webkit-details-marker { display:none; }
+details.card > summary::after { content:"＋"; float:right; color:var(--muted); }
+details.card[open] > summary::after { content:"－"; }
+
+/* Themes picker */
+.theme-pick { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px; }
+.theme-card { border:2px solid var(--line); border-radius:12px; padding:10px; cursor:pointer; background:var(--surface); text-align:left; }
+.theme-card[aria-pressed="true"] { border-color:var(--accent); }
+.swatches { display:flex; height:30px; border-radius:6px; overflow:hidden; margin-bottom:8px; }
+.swatches span { flex:1; }
+.theme-card b { display:block; font-size:.88rem; }
+.theme-card small { color:var(--muted); font-size:.74rem; }
+
+/* Banner */
+.banner { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; background:var(--wk-bg); color:var(--wk-ink); border-radius:12px; padding:10px 16px; margin-bottom:18px; font-size:.9rem; font-weight:500; }
+.banner .btn { background:var(--surface); color:var(--ink); }
+
+/* Dialog */
+dialog { border:0; border-radius:16px; padding:0; width:min(680px, 94vw); max-height:90vh; background:var(--surface); color:var(--ink); box-shadow:0 20px 60px rgba(0,0,0,.35); }
+dialog::backdrop { background:rgba(10,15,20,.45); }
+.dlg-head { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:18px 22px 8px; }
+.dlg-body { padding:8px 22px 18px; overflow:auto; max-height:calc(90vh - 140px); }
+.dlg-foot { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; padding:12px 22px 18px; border-top:1px solid var(--line); }
+.tabs { display:flex; gap:6px; margin-bottom:12px; }
+.tabs button[aria-selected="true"] { background:var(--accent-soft); border-color:var(--accent-soft); }
+.hint { font-size:.8rem; color:var(--muted); }
+
+/* Toast */
+.toast { position:fixed; bottom:22px; left:50%; transform:translateX(-50%); background:var(--ink); color:var(--bg); padding:10px 18px; border-radius:99px; font-weight:600; font-size:.88rem; opacity:0; pointer-events:none; transition:opacity .2s; z-index:50; }
+.toast.show { opacity:1; }
+
+/* Responsive */
+@media (max-width: 960px) { .g4 { grid-template-columns:repeat(2,minmax(0,1fr)); } .g3 { grid-template-columns:1fr; } }
+@media (max-width: 780px) {
+  .shell { grid-template-columns:1fr; }
+  .side { position:static; height:auto; flex-direction:row; flex-wrap:wrap; align-items:center; padding:12px 14px; gap:10px; border-right:0; border-bottom:1px solid var(--line); }
+  .nav-group { flex-direction:row; flex-wrap:wrap; }
+  .nav-label, .side-foot, .nav-btn.soon { display:none; }
+  .brand { font-size:1.15rem; width:100%; }
+  .g2, .form-grid { grid-template-columns:1fr; }
+  .fu { grid-template-columns:1fr; }
+}
+@media (max-width: 480px) { .g4 { grid-template-columns:1fr; } }
+@media print { .side, .topbar, .banner, .btn { display:none !important; } .shell { display:block; } }
+@media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side" aria-label="Main">
+    <div class="brand">Author Dashboard<small>Plot Point Studios</small></div>
+    <nav class="nav-group" id="nav" aria-label="ARC Team"></nav>
+    <div class="side-foot"><span class="wordmark">plotpoint</span><p style="margin-top:8px">Your data stays in this browser. Back it up from Settings.</p></div>
+  </aside>
+  <main class="main" id="main" tabindex="-1"></main>
+</div>
+<dialog id="modal" aria-labelledby="dlg-title"></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+
+<script>
+(() => {
+'use strict';
+
+/* ================= Constants ================= */
+const KEY = 'pps-author-dashboard-v1';
+const STATUSES = ['Applied','Approved','Copy Sent','Reading','Finished','Reviewed','Declined','No Response'];
+const DEFAULT_LISTS = {
+  source:['Newsletter','BookSirens','Booksprout','NetGalley','StoryOrigin','Instagram','TikTok','Facebook Group','Personal Invite','Other'],
+  format:['ePub','Kindle','PDF','Audiobook','Print'],
+  delivery:['BookFunnel','StoryOrigin','Booksprout','NetGalley','Email Attachment','Mailed Print'],
+  platform:['Goodreads','Amazon','BookBub','StoryGraph','Barnes & Noble','Kobo','Apple Books','Instagram','TikTok','Blog']
+};
+const THEMES = [
+  { id:'linen', name:'Quiet Linen', note:'Soft neutral, any genre', sw:['#F7F3EC','#E6DCCB','#A9B8A6','#E8CFC6','#2F3437'] },
+  { id:'core', name:'Plot Point Core', note:'Bright and clean', sw:['#FFFFFF','#97CCC0','#E8CD66','#14545B','#F39914'] },
+  { id:'eclipse', name:'Eclipse', note:'Dark romance', sw:['#0A1128','#303A52','#6C5B7B','#C1A2A6','#E4E0CA'] },
+  { id:'wax', name:'Wax & Wick', note:'Dark academia', sw:['#2B2724','#C9B28E','#D9A441','#6E1F24','#F1E8D6'] },
+  { id:'starlight', name:'Starlight Quill', note:'Romantasy', sw:['#22332A','#2E4858','#B08A4B','#A46A76','#E3DBD2'] }
+];
+const VIEWS = [
+  { id:'today', label:'Today' },
+  { id:'dashboard', label:'Dashboard' },
+  { id:'readers', label:'Readers' },
+  { id:'reviews', label:'Reviews' },
+  { id:'guide', label:'Guide & Emails' }
+];
+const SOON = ['Launch Countdown','Reader Magnet Plan','Content Calendar'];
+
+const EMAIL_NAMES = {
+  '1':'Email 1 · The call for early readers',
+  '2':'Email 2 · Welcome and your copy',
+  '3':'Email 3 · The check-in',
+  '3n':'Email 3 · Friendly nudge version',
+  '4':"Email 4 · It's out today",
+  '4s':'Email 4 · Last reminder version',
+  '5':'Email 5 · Thank you',
+  '6':'Email 6 · Read the next one early?'
+};
+
+const CHECKLIST = [
+  { stage:'Recruit · 6 to 8 weeks before launch', steps:[
+    'Fill in your book on Settings: title, launch date, ARC send date, review goal, and follow-up timing.',
+    'Post your call for early readers (Email 1) in your newsletter and on social.',
+    'Make a short application form: name, email, social handle, where they post reviews, and the format they read.',
+    'Add each applicant on Readers with Status set to Applied, and pick where they came from in Source.',
+    'Approve readers who read your genre and set them to Approved. Decline the rest kindly and set them to Declined.'
+  ]},
+  { stage:'Deliver · 4 to 6 weeks before launch', steps:[
+    'Format your ARC (ePub, PDF, or Kindle) and upload it to BookFunnel, StoryOrigin, or a private Drive link.',
+    'Send Email 2 to approved readers. Tapping "I sent it" sets them to Copy Sent and fills in the date.',
+    'Tick Download Confirmed as readers tell you the file opened.'
+  ]},
+  { stage:'While they read', steps:[
+    'Open Today each morning. It takes about two minutes.',
+    'Send Email 3 to anyone listed for a Check-in or a Friendly nudge, then tap "I sent it".',
+    "Change a reader's Status to Reading or Finished when you hear from them."
+  ]},
+  { stage:'Launch week', steps:[
+    'On launch day, send Email 4 with your live links.',
+    'Log every review link on Reviews. The Dashboard counts each one toward your goal.',
+    "Copy lines you'd love to share into Quotable Line, and tick OK to Quote only after the reviewer says yes.",
+    'Three days after launch, send the last-reminder version of Email 4 to anyone Today still lists.'
+  ]},
+  { stage:'After launch', steps:[
+    'Send Email 5 to every reader who finished, whether or not they reviewed, and tick Thank-You Sent.',
+    "Tick Invite Back for the readers you'd love to have again.",
+    'Set anyone who went quiet to No Response.',
+    'When the next book is ready, start a new book (it can bring your Invite Back readers along) and send them Email 6.'
+  ]}
+];
+
+/* ================= Helpers ================= */
+const uid = () => Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+const pad = n => String(n).padStart(2, '0');
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const parse = s => { if (!s) return null; const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const today = () => iso(new Date());
+const addDays = (s, n) => { const d = parse(s); d.setDate(d.getDate() + n); return iso(d); };
+const daysBetween = (a, b) => Math.round((parse(b) - parse(a)) / 86400000);
+const fmt = s => s ? parse(s).toLocaleDateString(undefined, { month:'short', day:'numeric', year:'numeric' }) : '';
+const fmtLong = s => s ? parse(s).toLocaleDateString(undefined, { month:'long', day:'numeric', year:'numeric' }) : '';
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const firstName = n => (n || '').trim().split(/\s+/)[0] || '[First Name]';
+const opts = (list, val, blank) => (blank ? `<option value="">${esc(blank)}</option>` : '') +
+  list.map(o => `<option${o === val ? ' selected' : ''}>${esc(o)}</option>`).join('') +
+  (val && !list.includes(val) ? `<option selected>${esc(val)}</option>` : '');
+const starStr = n => '★'.repeat(n || 0) + '☆'.repeat(5 - (n || 0));
+
+/* ================= State ================= */
+let state = load();
+function load() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) { const s = JSON.parse(raw); if (s && s.books && Object.keys(s.books).length) return s; }
+  } catch (e) { /* fall through to sample */ }
+  const b = sampleBook();
+  return { version:1, theme:'linen', activeBook:b.id, books:{ [b.id]:b }, welcomed:false };
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); }
+  catch (e) { toast('Could not save. Your browser storage may be full or private.'); }
+}
+const book = () => state.books[state.activeBook] || Object.values(state.books)[0];
+
+function blankBook(title, launch) {
+  return {
+    id:uid(), isSample:false,
+    setup:{ title:title || 'My New Book', author:'', genre:'', launch:launch || addDays(today(), 60), arcSend:'',
+      goal:20, checkin:7, nudge:14, last:3, teamName:'',
+      links:{ apply:'', download:'', amazon:'', goodreads:'', bookbub:'', storygraph:'' }, nextBook:'' },
+    lists:JSON.parse(JSON.stringify(DEFAULT_LISTS)), readers:[], reviews:[], checklist:{}
+  };
+}
+
+function sampleBook() {
+  const t = today(), o = n => addDays(t, n);
+  const b = blankBook("The Lantern Keeper's Daughter", o(21));
+  b.isSample = true;
+  Object.assign(b.setup, { author:'Maren Ashby', genre:'Cozy fantasy', arcSend:o(-14), goal:25, teamName:'the Lantern Keepers' });
+  const R = (name, email, handle, source, format, delivery, dateSent, downloaded, status, lastContacted, thankYou, inviteBack, notes) =>
+    ({ id:uid(), name, email, handle, source, format, delivery, dateSent, downloaded, status, lastContacted, thankYou, inviteBack, notes });
+  b.readers = [
+    R('Priya Natarajan','priya.reads@example.com','@priyareadsalot','BookSirens','ePub','BookFunnel',o(-14),true,'Reviewed',o(-7),true,true,'Loved the found family thread'),
+    R('Jess Whitfield','jesswhitfield@example.com','@jessbetweenpages','Newsletter','Kindle','BookFunnel',o(-14),true,'Reviewed',o(-7),false,true,''),
+    R('Tomas Reyes','tomas.r@example.com','@tomasturnspages','Instagram','ePub','BookFunnel',o(-14),true,'Reading',o(-7),false,false,'Halfway through at last check-in'),
+    R('Hannah Brooks','hbrooks@example.com','@hannahreadsromance','Booksprout','Kindle','Booksprout',o(-14),false,'Copy Sent','',false,false,''),
+    R('Delia Moore','delia.moore@example.com','@deliasbookshelf','Newsletter','PDF','Email Attachment',o(-12),true,'Finished',o(-5),false,false,"Said she'll post this weekend"),
+    R('Sam Okafor','samokafor@example.com','@samreadsfantasy','Facebook Group','ePub','StoryOrigin',o(-12),true,'Reviewed',o(-5),true,true,''),
+    R('Rosa Lindqvist','rosal@example.com','@rosa.reads','BookSirens','Audiobook','BookFunnel',o(-12),true,'Reading',o(-5),false,false,''),
+    R('Kendra Hall','kendrahall@example.com','@kendrasbooknook','Personal Invite','Print','Mailed Print',o(-19),true,'Reviewed',o(-12),false,true,'Wants a signed copy at launch'),
+    R('Ben Carter','bencarter@example.com','@bencreads','Instagram','Kindle','BookFunnel',o(-19),false,'No Response',o(-5),false,false,''),
+    R('Lucy Fenwick','lucyf@example.com','@lucyfreads','Newsletter','ePub','BookFunnel','',false,'Approved','',false,false,''),
+    R('Maya Torres','mayatorres@example.com','@mayabookishlife','TikTok','ePub','','',false,'Applied','',false,false,'Found us through a BookTok stitch'),
+    R('Grace Kim','gracekim@example.com','@gracereadsbooks','BookSirens','Kindle','BookFunnel',o(-19),true,'Reviewed',o(-12),true,true,''),
+    R('Owen Price','owenprice@example.com','@owensshelf','Newsletter','ePub','BookFunnel',o(-12),true,'Copy Sent',o(-5),false,false,'')
+  ];
+  const byName = n => b.readers.find(r => r.name === n).id;
+  const V = (date, name, platform, stars, link, quote, okQuote) => ({ id:uid(), date, readerId:byName(name), platform, stars, link, quote, okQuote });
+  b.reviews = [
+    V(o(-13),'Kendra Hall','Goodreads',4,'https://www.goodreads.com/review/show/example-kendra','A slow-burn with a deeply satisfying ending.',false),
+    V(o(-10),'Grace Kim','BookBub',5,'https://www.bookbub.com/reviews/example-grace','Exactly the comfort read I needed this winter.',true),
+    V(o(-10),'Grace Kim','Goodreads',5,'https://www.goodreads.com/review/show/example-grace','',false),
+    V(o(-8),'Priya Natarajan','Goodreads',5,'https://www.goodreads.com/review/show/example-priya','I stayed up until 2 a.m. to finish it.',true),
+    V(o(-8),'Priya Natarajan','Instagram',5,'https://www.instagram.com/p/example-priya','',false),
+    V(o(-6),'Jess Whitfield','Goodreads',4,'https://www.goodreads.com/review/show/example-jess','Cozy and clever, with real heart.',true),
+    V(o(-4),'Sam Okafor','StoryGraph',5,'https://app.thestorygraph.com/reviews/example-sam','The found family made me cry twice.',true),
+    V(o(-4),'Sam Okafor','Goodreads',5,'https://www.goodreads.com/review/show/example-sam','',false)
+  ];
+  return b;
+}
+
+/* ================= Follow-up engine ================= */
+const reviewCount = (b, readerId) => b.reviews.filter(v => v.readerId === readerId).length;
+
+function dueLabel(date, t) {
+  const d = daysBetween(t, date);
+  if (d < 0) return 'Overdue';
+  if (d <= 6) return 'This week';
+  return 'Later';
+}
+
+/* Mirrors the ARC Team Dashboard sheet: four follow-ups per reader, counted from the date sent. */
+function nextFollowUp(b, r, t = today()) {
+  const s = r.status;
+  if (s === 'Declined' || s === 'No Response') return null;
+  if (s === 'Applied') return { action:'Review application', due:'To do', email:null, kind:'apply' };
+  if (s === 'Approved') return { action:'Send ARC copy', due:'To do', email:'2', kind:'send' };
+  if (s === 'Reviewed' || reviewCount(b, r.id) > 0) {
+    return r.thankYou ? null : { action:'Send thank-you', due:'To do', email:'5', kind:'thanks' };
+  }
+  if (!r.dateSent) return { action:'Add the date you sent the copy', due:'To do', email:null, kind:'fix' };
+  const st = b.setup;
+  const steps = [
+    { date:addDays(r.dateSent, +st.checkin || 7), action:'Check-in', email:'3' },
+    { date:addDays(r.dateSent, +st.nudge || 14), action:'Friendly nudge', email:'3n' }
+  ];
+  if (st.launch) {
+    steps.push({ date:st.launch, action:'Launch-day reminder', email:'4' });
+    steps.push({ date:addDays(st.launch, +st.last || 3), action:'Last review reminder', email:'4s' });
+  }
+  steps.sort((a, c) => a.date.localeCompare(c.date));
+  const next = steps.find(x => !r.lastContacted || x.date > r.lastContacted);
+  if (!next) return null; // done chasing
+  return { ...next, due:dueLabel(next.date, t), kind:'follow' };
+}
+
+function followUps(b) {
+  const order = { 'Overdue':0, 'This week':1, 'To do':2, 'Later':3 };
+  return b.readers.map(r => ({ r, f:nextFollowUp(b, r) }))
+    .filter(x => x.f)
+    .sort((a, c) => order[a.f.due] - order[c.f.due] || (a.f.date || '9').localeCompare(c.f.date || '9') || a.r.name.localeCompare(c.r.name));
+}
+
+/* ================= Emails ================= */
+function emailCtx(b, r) {
+  const st = b.setup, L = st.links || {};
+  const ph = (v, p) => v ? v : `[${p}]`;
+  return {
+    F: r ? firstName(r.name) : '[First Name]',
+    T: ph(st.title, 'Book Title'), A: ph(st.author, 'Your Name'),
+    L: st.launch ? fmtLong(st.launch) : '[Launch Date]', S: st.arcSend ? fmtLong(st.arcSend) : '[ARC Send Date]',
+    team: ph(st.teamName, 'Team Name'), format: r && r.format ? r.format : '[ePub, PDF, or Kindle]',
+    formats: b.lists.format.length ? b.lists.format.slice(0, 3).join(', ') : '[formats]',
+    apply: ph(L.apply, 'Application Form Link'), download: ph(L.download, 'Download Link'),
+    amazon: ph(L.amazon, 'Amazon Link'), goodreads: ph(L.goodreads, 'Goodreads Link'),
+    bookbub: ph(L.bookbub, 'BookBub Link'), storygraph: ph(L.storygraph, 'StoryGraph Link'),
+    next: ph(st.nextBook, 'Next Book Title')
+  };
+}
+function buildEmail(key, c) {
+  switch (key) {
+    case '1': return { subject:`Want to read ${c.T} early?`, body:
+`Hi ${c.F},
+
+${c.T} comes out on ${c.L}, and I'm looking for a small group of early readers to read it first.
+
+Here's how it works. You get a free advance copy in ${c.formats} around ${c.S}, and you read at your own pace. If you'd like to share your honest thoughts once you finish, wherever you talk about books, I'd be grateful. That part is always optional.
+
+If you love [one line about your book, such as "slow-burn cozy fantasy with a lighthouse in it"], this one is for you.
+
+Apply here: ${c.apply}. Applications close on [Close Date].
+
+${c.A}` };
+    case '2': return { subject:`Your early copy of ${c.T} is here`, body:
+`Hi ${c.F},
+
+Welcome to ${c.team}! Thank you for reading ${c.T} before anyone else.
+
+Here's your copy: ${c.download} (${c.format}). If the file gives you any trouble, reply to this email and I'll send it another way.
+
+A few things to know. Read at your own pace; the book comes out on ${c.L}. I'll send the review links that week, and sharing your honest thoughts is always optional. Every opinion is welcome, including the lukewarm ones. And please keep the ending to yourself until release week.
+
+Thank you for reading,
+${c.A}` };
+    case '3': return { subject:`How's ${c.T} going?`, body:
+`Hi ${c.F},
+
+I'm checking that your copy of ${c.T} arrived and opened okay. If it didn't, reply and I'll fix it.
+
+No need to reply otherwise. I hope you're enjoying it.
+
+${c.A}` };
+    case '3n': return { subject:`How's ${c.T} going?`, body:
+`Hi ${c.F},
+
+If you've finished ${c.T}, thank you! If you're still reading, there's no rush at all. The book is out on ${c.L}, and I'll send links that week.
+
+${c.A}` };
+    case '4': return { subject:`${c.T} is out today`, body:
+`Hi ${c.F},
+
+${c.T} is out in the world today, and you were one of the first people to read it. Thank you.
+
+If you'd like to share your honest thoughts, here's where readers look: ${c.amazon}, ${c.goodreads}, ${c.bookbub}, ${c.storygraph}. A sentence or two is plenty, and it's always optional.
+
+If you mention that you read an early copy, a line like "I received a free advance copy from the author" keeps things clear.
+
+${c.A}` };
+    case '4s': return { subject:`A last note about ${c.T}`, body:
+`Hi ${c.F},
+
+Launch week is wrapping up, so this is my last note about ${c.T}. If you've already shared your thoughts, thank you. If you haven't, that's completely fine too. Thank you for reading it early.
+
+${c.A}` };
+    case '5': return { subject:`Thank you for reading ${c.T}`, body:
+`Hi ${c.F},
+
+Thank you for reading ${c.T} early, and for keeping its secrets. Early readers are the first people who make a book feel real, and you were one of them.
+
+[Optional: one line about something they said, such as a favorite character or a scene they mentioned.]
+
+${c.A}` };
+    case '6': return { subject:'Read the next one early?', body:
+`Hi ${c.F},
+
+I'm gathering early readers for ${c.next}, out [Month or Season]. Since you read ${c.T} with me, you get first pick.
+
+Want in? Reply "count me in" and I'll save you a spot.
+
+${c.A}` };
+  }
+  return { subject:'', body:'' };
+}
+const WHY = {
+  '1':'inviting readers to apply for an early copy', '2':'sending their advance copy after approving them',
+  '3':'a gentle check-in about a week after their copy went out', '3n':'a friendly, no-pressure nudge about two weeks after their copy went out',
+  '4':'launch day, sharing where readers can post honest thoughts', '4s':'a last, low-key note a few days after launch',
+  '5':'thanking them for reading early', '6':'inviting them to read my next book early'
+};
+function claudePrompt(b, r, key, draft) {
+  const st = b.setup;
+  const reader = r ? [
+    `- Reader first name: ${firstName(r.name)}`,
+    `- Where they found me: ${r.source || 'not noted'}`,
+    `- Format: ${r.format || 'not noted'}`,
+    `- Status: ${r.status}`,
+    `- Reviews they've posted: ${reviewCount(b, r.id)}`,
+    `- My notes about them: ${r.notes || 'none'}`
+  ].join('\n') : '- This goes to my whole newsletter list, not one reader.';
+  return `ROLE
+You're helping a fiction author write a short, warm email to an early (ARC) reader. You write like a real person, not a marketer.
+
+TASK
+Personalize the draft below. Keep its purpose and structure, make it sound like me, and use what I know about this reader where it fits naturally.
+
+CONTEXT
+- Book: ${st.title || '[Book Title]'}${st.genre ? ' (' + st.genre + ')' : ''}
+- Author: ${st.author || '[Your Name]'}
+- Launch date: ${st.launch ? fmtLong(st.launch) : '[Launch Date]'}
+- Why I'm writing: ${WHY[key]}
+${reader}
+
+CONSTRAINTS
+- Under 130 words. Plain, kind, specific.
+- Honest-review rule: never require, request, or hint at a positive review. Reviews are always optional honest thoughts. Never tie a gift, bonus, or giveaway entry to a review.
+- Keep any [bracketed] placeholders I haven't filled in, exactly as written.
+- No exclamation-point pileups, no "I hope this email finds you well."
+
+FORMAT
+Subject line on the first line, then the email. After it, give me one shorter alternative version.
+
+DRAFT TO START FROM
+Subject: ${draft.subject}
+
+${draft.body}`;
+}
+
+/* ================= Rendering ================= */
+const $ = s => document.querySelector(s);
+let view = (location.hash || '#today').slice(1);
+let readerFilter = { q:'', status:'' };
+
+function render() {
+  document.documentElement.setAttribute('data-theme', state.theme);
+  if (!VIEWS.some(v => v.id === view) && view !== 'settings') view = 'today';
+  const b = book();
+  const fu = followUps(b);
+  const overdue = fu.filter(x => x.f.due === 'Overdue').length;
+  $('#nav').innerHTML =
+    `<div class="nav-label">ARC Team</div>` +
+    VIEWS.map(v => `<button class="nav-btn" data-go="${v.id}" ${view === v.id ? 'aria-current="page"' : ''}>${v.label}${v.id === 'today' && overdue ? `<span class="count" aria-label="${overdue} overdue">${overdue}</span>` : ''}</button>`).join('') +
+    `<div class="nav-label">Coming soon</div>` +
+    SOON.map(s => `<span class="nav-btn soon" aria-disabled="true">${s}<span class="pill-soon">Soon</span></span>`).join('') +
+    `<div class="nav-label">You</div><button class="nav-btn" data-go="settings" ${view === 'settings' ? 'aria-current="page"' : ''}>Settings</button>`;
+
+  const books = Object.values(state.books);
+  const top = `<div class="topbar">
+      <div class="book-switch"><label class="sr-only" for="bookSel">Book</label>
+        <select id="bookSel" data-act="switch-book">${books.map(x => `<option value="${x.id}"${x.id === b.id ? ' selected' : ''}>${esc(x.setup.title)}</option>`).join('')}</select>
+        <button class="btn sm" data-act="new-book">+ New book</button>
+      </div>
+      <div class="sub" style="font-size:.85rem">${new Date().toLocaleDateString(undefined, { weekday:'long', month:'long', day:'numeric' })}</div>
+    </div>` +
+    (b.isSample ? `<div class="banner"><span>You're exploring sample data for Maren Ashby's launch. Click around: nothing here is real.</span><button class="btn sm" data-act="new-book">Start my own book</button></div>` : '');
+
+  const views = { today:viewToday, dashboard:viewDashboard, readers:viewReaders, reviews:viewReviews, guide:viewGuide, settings:viewSettings };
+  $('#main').innerHTML = top + views[view](b, fu);
+}
+
+function viewToday(b, fu) {
+  const groups = ['Overdue', 'This week', 'To do', 'Later'];
+  const n = g => fu.filter(x => x.f.due === g).length;
+  const summary = `${n('Overdue')} overdue, ${n('This week')} due this week, ${n('To do')} on your to-do list.`;
+  const card = ({ r, f }) => {
+    let actions = '';
+    if (f.kind === 'apply') actions = `<button class="btn sm primary" data-act="approve" data-id="${r.id}">Approve</button><button class="btn sm" data-act="decline" data-id="${r.id}">Decline</button>`;
+    else if (f.kind === 'fix') actions = `<button class="btn sm" data-act="edit-reader" data-id="${r.id}">Open reader</button>`;
+    else actions = `<button class="btn sm primary" data-act="email" data-id="${r.id}" data-key="${f.email}">Write email</button><button class="btn sm" data-act="mark-sent" data-id="${r.id}" data-key="${f.email}">I sent it</button>`;
+    return `<div class="fu">
+      <div>
+        <div class="who"><button class="btn ghost" style="padding:0;font-size:1rem;font-weight:700" data-act="edit-reader" data-id="${r.id}">${esc(r.name)}</button></div>
+        <div class="what"><strong>${esc(f.action)}</strong>${f.date ? ` · ${fmt(f.date)}` : ''}${f.email ? ` · <span class="sub">${esc(EMAIL_NAMES[f.email])}</span>` : ''}</div>
+        <div class="meta">${esc(r.status)}${r.handle ? ' · ' + esc(r.handle) : ''}${r.notes ? ' · ' + esc(r.notes) : ''}</div>
+      </div>
+      <div class="row">${actions}</div>
+    </div>`;
+  };
+  const sec = g => {
+    const items = fu.filter(x => x.f.due === g);
+    if (!items.length) return '';
+    const body = items.map(card).join('');
+    if (g === 'Later') return `<details class="card fu-group"><summary>Later (${items.length}): coming up after this week</summary>${body}</details>`;
+    return `<section class="card fu-group"><h3><span class="chip ${g.replace(' ', '-')}">${g}</span> ${items.length} ${items.length === 1 ? 'reader' : 'readers'}</h3>${body}</section>`;
+  };
+  return `<div class="band"><div class="eyebrow">Follow-ups</div><h1>Who to contact today</h1><p class="sub">${summary}</p></div>
+    <div class="stack">${fu.length ? groups.map(sec).join('') : `<div class="card empty"><h3>All caught up</h3><p>Nobody needs a message today. Add readers on the Readers tab and this list fills itself.</p></div>`}</div>
+    <p class="hint" style="margin-top:16px">Overdue first, then due this week, then readers waiting on a copy, an approval, or a thank-you. Tap "I sent it" after each email and the next follow-up date works itself out.</p>`;
+}
+
+function bars(rows) {
+  const max = Math.max(1, ...rows.map(r => r[1]));
+  return `<div class="bars">${rows.map(([k, v]) => `<span>${esc(k)}</span><span class="track" aria-hidden="true"><span style="width:${(v / max) * 100}%"></span></span><span class="n">${v}</span>`).join('')}</div>`;
+}
+
+function viewDashboard(b, fu) {
+  const st = b.setup, t = today();
+  const active = b.readers.filter(r => r.status !== 'Declined');
+  const applied = b.readers.filter(r => r.status === 'Applied').length;
+  const sent = b.readers.filter(r => r.dateSent);
+  const dl = sent.filter(r => r.downloaded).length;
+  const revs = b.reviews.length;
+  const goal = +st.goal || 0;
+  const pct = goal ? Math.min(100, Math.round(revs / goal * 100)) : 0;
+  const reviewedReaders = sent.filter(r => reviewCount(b, r.id) > 0).length;
+  const rate = sent.length ? Math.round(reviewedReaders / sent.length * 100) : 0;
+  const overdue = fu.filter(x => x.f.due === 'Overdue').length;
+  const week = fu.filter(x => x.f.due === 'This week').length;
+  const rated = b.reviews.filter(v => v.stars);
+  const avg = rated.length ? (rated.reduce((s, v) => s + +v.stars, 0) / rated.length).toFixed(1) : '–';
+  let dtl = '–', dtlNote = 'Add your launch date in Settings';
+  if (st.launch) {
+    const d = daysBetween(t, st.launch);
+    dtl = d >= 0 ? d : Math.abs(d);
+    dtlNote = d > 0 ? fmtLong(st.launch) : d === 0 ? "It's launch day!" : `days since launch (${fmt(st.launch)})`;
+  }
+  const stat = (label, value, note) => `<div class="card stat"><div class="label">${label}</div><div class="value">${value}</div><div class="note">${note}</div></div>`;
+  const count = (key, list) => list.map(k => [k, b.readers.filter(r => r[key] === k).length]);
+  const platforms = b.lists.platform.map(p => [p, b.reviews.filter(v => v.platform === p).length]).filter(x => x[1] > 0);
+  const sources = count('source', b.lists.source).filter(x => x[1] > 0);
+  return `<div class="band"><div class="eyebrow">Dashboard</div><h1>${esc(st.title)}</h1><p class="sub">${st.author ? 'by ' + esc(st.author) : ''}${st.genre ? ' · ' + esc(st.genre) : ''}</p></div>
+  <div class="grid g4">
+    ${stat(st.launch && daysBetween(t, st.launch) < 0 ? 'Since launch' : 'Days to launch', dtl, dtlNote)}
+    ${stat('ARC readers', active.length, `${applied} waiting for approval`)}
+    ${stat('Copies sent', sent.length, `${dl} downloads confirmed`)}
+    ${stat('Reviews posted', revs, `Goal: ${goal} reviews`)}
+    ${stat('Review goal', pct + '%', 'reached so far')}
+    ${stat('Review rate', rate + '%', 'of readers with a copy have reviewed')}
+    ${stat('Follow-ups overdue', overdue, `${week} more due this week`)}
+    ${stat('Average rating', avg, 'stars across all platforms')}
+  </div>
+  <div class="card" style="margin-top:16px">
+    <div class="spread"><strong>Review goal</strong><span class="sub">${revs} of ${goal}</span></div>
+    <div class="goalbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="Review goal progress"><span style="width:${pct}%"></span></div>
+  </div>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="card"><h3>Reader pipeline</h3>${bars(STATUSES.map(s => [s, b.readers.filter(r => r.status === s).length]))}</div>
+    <div class="card"><h3>Reviews by platform</h3>${platforms.length ? bars(platforms) : '<p class="sub">No reviews logged yet.</p>'}</div>
+    <div class="card"><h3>Where readers came from</h3>${sources.length ? bars(sources) : '<p class="sub">No readers yet.</p>'}</div>
+  </div>`;
+}
+
+function viewReaders(b) {
+  const q = readerFilter.q.toLowerCase();
+  const list = b.readers.filter(r => (!readerFilter.status || r.status === readerFilter.status) &&
+    (!q || [r.name, r.email, r.handle, r.notes].join(' ').toLowerCase().includes(q)));
+  const rows = list.map(r => {
+    const f = nextFollowUp(b, r);
+    return `<tr class="click" data-act="edit-reader" data-id="${r.id}">
+      <td><strong>${esc(r.name)}</strong><div class="hint">${esc(r.handle || r.email)}</div></td>
+      <td data-stop><label class="sr-only" for="st-${r.id}">Status for ${esc(r.name)}</label><select id="st-${r.id}" data-act="quick-status" data-id="${r.id}">${opts(STATUSES, r.status)}</select></td>
+      <td>${esc(r.source)}</td><td>${esc(r.format)}</td>
+      <td>${fmt(r.dateSent)}</td><td>${fmt(r.lastContacted)}</td>
+      <td>${f ? `${esc(f.action)} <span class="chip ${f.due.replace(' ', '-')}">${f.due}</span>` : '<span class="sub">Nothing due</span>'}</td>
+      <td>${reviewCount(b, r.id)}</td>
+    </tr>`;
+  }).join('');
+  return `<div class="band"><div class="eyebrow">ARC readers</div><h1>Your team</h1><p class="sub">${b.readers.length} readers. Click anyone to see or edit everything about them.</p></div>
+  <div class="card">
+    <div class="spread" style="margin-bottom:12px">
+      <div class="row" style="flex:1">
+        <label class="sr-only" for="rq">Search readers</label>
+        <input type="search" id="rq" placeholder="Search name, email, handle, notes" value="${esc(readerFilter.q)}" data-act="filter-q" style="max-width:300px">
+        <label class="sr-only" for="rs">Filter by status</label>
+        <select id="rs" data-act="filter-status" style="max-width:180px">${opts(STATUSES, readerFilter.status, 'All statuses')}</select>
+      </div>
+      <div class="row"><button class="btn" data-act="export-csv">Export CSV</button><button class="btn primary" data-act="add-reader">+ Add reader</button></div>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Reader</th><th>Status</th><th>Source</th><th>Format</th><th>Sent</th><th>Last contacted</th><th>Next action</th><th>Reviews</th></tr></thead>
+      <tbody>${rows || `<tr><td colspan="8" class="empty">${b.readers.length ? 'No readers match.' : 'No readers yet. Add your first one.'}</td></tr>`}</tbody>
+    </table></div>
+  </div>`;
+}
+
+function viewReviews(b) {
+  const name = id => (b.readers.find(r => r.id === id) || {}).name || 'Unknown reader';
+  const sorted = [...b.reviews].sort((a, c) => (c.date || '').localeCompare(a.date || ''));
+  const quotes = b.reviews.filter(v => v.quote && v.okQuote);
+  const rows = sorted.map(v => `<tr class="click" data-act="edit-review" data-id="${v.id}">
+      <td>${fmt(v.date)}</td><td><strong>${esc(name(v.readerId))}</strong></td><td>${esc(v.platform)}</td>
+      <td class="stars" aria-label="${v.stars || 0} stars">${starStr(+v.stars)}</td>
+      <td>${v.link ? `<a href="${esc(v.link)}" target="_blank" rel="noopener" data-stop>Open</a>` : ''}</td>
+      <td>${esc(v.quote)}</td><td>${v.okQuote ? 'Yes' : 'Not yet'}</td></tr>`).join('');
+  return `<div class="band"><div class="eyebrow">Review log</div><h1>Every review, one place</h1><p class="sub">One row per review link. A reader who posts on three platforms gets three rows.</p></div>
+  <div class="card">
+    <div class="spread" style="margin-bottom:12px"><strong>${b.reviews.length} reviews logged</strong><button class="btn primary" data-act="add-review" ${b.readers.length ? '' : 'disabled title="Add a reader first"'}>+ Log a review</button></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Date</th><th>Reader</th><th>Platform</th><th>Stars</th><th>Link</th><th>Quotable line</th><th>OK to quote</th></tr></thead>
+      <tbody>${rows || '<tr><td colspan="7" class="empty">No reviews yet. They will show up here as you log them.</td></tr>'}</tbody>
+    </table></div>
+  </div>
+  <h2 style="margin-top:28px">Quote wall</h2>
+  <p class="sub">Lines your reviewers said yes to sharing. Copy one into a graphic, a newsletter, or your sales page.</p>
+  <div class="grid g3">${quotes.length ? quotes.map(v => `<div class="card"><p class="quote">“${esc(v.quote)}”</p><div class="spread"><span class="quote-by">${esc(name(v.readerId))} · ${esc(v.platform)}</span><button class="btn sm" data-act="copy-quote" data-id="${v.id}">Copy</button></div></div>`).join('') : '<div class="card empty" style="grid-column:1/-1">No approved quotes yet. Tick "OK to quote" once a reviewer says yes.</div>'}</div>`;
+}
+
+function viewGuide(b) {
+  let i = 0;
+  const done = Object.values(b.checklist).filter(Boolean).length;
+  const total = CHECKLIST.reduce((s, x) => s + x.steps.length, 0);
+  const stages = CHECKLIST.map(sg => `<div class="stage"><div class="stage-title">${esc(sg.stage)}</div>${sg.steps.map(s => {
+    const k = 'c' + (i++); const on = !!b.checklist[k];
+    return `<label class="step${on ? ' done' : ''}"><input type="checkbox" data-act="check" data-k="${k}"${on ? ' checked' : ''}><span>${esc(s)}</span></label>`;
+  }).join('')}</div>`).join('');
+  const c = emailCtx(b, null);
+  const scripts = ['1','2','3','3n','4','4s','5','6'].map(k => {
+    const e = buildEmail(k, c);
+    return `<details class="card"><summary>${esc(EMAIL_NAMES[k])}</summary><div style="margin-top:12px"><p><strong>Subject:</strong> ${esc(e.subject)}</p><div class="script">${esc(e.body)}</div><div class="row" style="margin-top:10px"><button class="btn sm" data-act="copy-script" data-key="${k}">Copy email</button><button class="btn sm" data-act="email" data-key="${k}">Draft with Claude</button></div></div></details>`;
+  }).join('');
+  return `<div class="band"><div class="eyebrow">The ARC Team Guide</div><h1>The dashboard says when. The guide says what.</h1><p class="sub">Your checklist and the six emails, matched to every follow-up.</p></div>
+  <div class="grid g2" style="align-items:start">
+    <div class="stack">
+      <div class="note-ari"><div class="eyebrow">A note from Ari</div>
+        <p>Okay. I built this after watching a lot of authors run an ARC team out of their inbox, a sticky note, and pure hope. The readers are almost never the problem. Keeping track of them is.</p>
+        <p>So the dashboard remembers who is due, and this guide tells you what to say when it does. Open Today in the morning, send what it lists, tap "I sent it," close it. That's the whole job for the day.</p>
+        <p>Don't panic if your first team is small. Eight readers who finish beat forty who don't.</p><div class="sig">Ari</div></div>
+      <div class="card"><div class="spread"><h3 style="margin:0">Checklist</h3><span class="sub">${done} of ${total} done</span></div>${stages}</div>
+      <div class="card"><h3>When to stop</h3><p>After the last reminder, you're done chasing. You do not need a fourth email, a spreadsheet of Instagram Stories, or a post for every review. Mark quiet readers No Response and let them go. Today stops asking about them too.</p></div>
+    </div>
+    <div class="stack">
+      <div class="card"><h3>The wording rule</h3><p>The most common ARC email says "please post your review by Friday." It feels organized. It also turns a free book into a trade.</p><p>Amazon's guidelines allow readers to review free advance copies, but authors can't require a review in exchange or try to influence what it says. So every script here thanks readers <em>for reading</em>, invites reviews as optional honest thoughts, and never ties a gift, bonus, or giveaway entry to a review.</p><p class="hint">Retailer rules change, so check each platform's current guidelines before you launch. This is practical advice, not legal advice.</p></div>
+      <h3 style="margin-top:8px">The six emails</h3>
+      <p class="hint">Your book details and links from Settings fill in automatically. Anything still in [brackets] is yours to fill.</p>
+      ${scripts}
+    </div>
+  </div>`;
+}
+
+function viewSettings(b) {
+  const st = b.setup, L = st.links || {};
+  const field = (label, key, type = 'text', val = st[key], extra = '') =>
+    `<label class="f">${label}<input type="${type}" data-act="setup" data-k="${key}" value="${esc(val ?? '')}" ${extra}></label>`;
+  const link = (label, key) => `<label class="f">${label}<input type="url" data-act="link" data-k="${key}" value="${esc(L[key] || '')}" placeholder="https://"></label>`;
+  const list = (label, key) => `<label class="f">${label}<textarea data-act="list" data-k="${key}" rows="6">${esc(b.lists[key].join('\n'))}</textarea></label>`;
+  return `<div class="band"><div class="eyebrow">Settings</div><h1>Your book, your look</h1><p class="sub">Everything here drives the reminders and fills in your emails.</p></div>
+  <div class="stack">
+    <section class="card"><h3>Your book</h3><div class="form-grid">
+      ${field('Book title', 'title')}${field('Author name', 'author')}
+      ${field('Genre', 'genre')}${field('ARC team name (used in Email 2)', 'teamName', 'text', st.teamName, 'placeholder="the Lantern Keepers"')}
+      ${field('Launch date', 'launch', 'date')}${field('ARC send date', 'arcSend', 'date')}
+      ${field('Review goal', 'goal', 'number', st.goal, 'min="0"')}${field('Next book title (used in Email 6)', 'nextBook')}
+    </div></section>
+    <section class="card"><h3>Follow-up rhythm</h3>
+      <div class="form-grid">
+        ${field('Days until first check-in', 'checkin', 'number', st.checkin, 'min="1"')}
+        ${field('Days until friendly nudge', 'nudge', 'number', st.nudge, 'min="1"')}
+        ${field('Days after launch for last reminder', 'last', 'number', st.last, 'min="0"')}
+      </div>
+      <p class="hint" style="margin-top:10px">Check-in on day ${esc(st.checkin)}, friendly nudge on day ${esc(st.nudge)}, a launch-day reminder${st.launch ? ' on ' + fmt(st.launch) : ''}, and a last reminder ${esc(st.last)} days after launch. Each follow-up counts from the day you sent the copy.</p>
+    </section>
+    <section class="card"><h3>Links for your emails</h3><p class="hint">Fill these once and they drop into every email. Leave any blank and the email keeps a [placeholder].</p><div class="form-grid">
+      ${link('Application form', 'apply')}${link('ARC download link (BookFunnel, StoryOrigin, Drive)', 'download')}
+      ${link('Amazon', 'amazon')}${link('Goodreads', 'goodreads')}${link('BookBub', 'bookbub')}${link('StoryGraph', 'storygraph')}
+    </div></section>
+    <section class="card"><h3>Look</h3><div class="theme-pick">${THEMES.map(th => `<button class="theme-card" data-act="theme" data-k="${th.id}" aria-pressed="${state.theme === th.id}"><div class="swatches" aria-hidden="true">${th.sw.map(c => `<span style="background:${c}"></span>`).join('')}</div><b>${th.name}</b><small>${th.note}</small></button>`).join('')}</div></section>
+    <section class="card"><h3>Dropdown lists</h3><p class="hint">One per line. The eight statuses stay fixed because the follow-up rules read them.</p><div class="grid g4" style="margin-top:10px">
+      ${list('Sources', 'source')}${list('Formats', 'format')}${list('Delivery', 'delivery')}${list('Review platforms', 'platform')}
+    </div></section>
+    <section class="card"><h3>Your data</h3>
+      <p class="hint">Everything is saved in this browser on this device only. Download a backup now and then, and before you switch computers or clear your browser.</p>
+      <div class="row" style="margin-top:8px">
+        <button class="btn primary" data-act="export-json">Download backup</button>
+        <button class="btn" data-act="import-json">Restore from backup</button>
+        <button class="btn" data-act="export-csv">Export readers (CSV)</button>
+      </div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn danger" data-act="clear-book">Clear readers and reviews for this book</button>
+        ${Object.keys(state.books).length > 1 ? `<button class="btn danger" data-act="delete-book">Delete this book</button>` : ''}
+      </div>
+    </section>
+    <p class="hint">© Plot Point Studios. For your own books. Please don't resell or share this dashboard.</p>
+  </div>`;
+}
+
+/* ================= Dialogs ================= */
+const modal = $('#modal');
+function openModal(title, body, foot) {
+  modal.innerHTML = `<div class="dlg-head"><h2 id="dlg-title" style="margin:0">${title}</h2><button class="btn ghost" data-act="close" aria-label="Close">✕</button></div>
+    <div class="dlg-body">${body}</div>${foot ? `<div class="dlg-foot">${foot}</div>` : ''}`;
+  if (!modal.open) modal.showModal();
+  const first = modal.querySelector('.dlg-body input, .dlg-body select, .dlg-body textarea');
+  if (first) first.focus();
+}
+const closeModal = () => modal.open && modal.close();
+
+function readerForm(b, r) {
+  const isNew = !r;
+  r = r || { id:'', name:'', email:'', handle:'', source:'', format:'', delivery:'', dateSent:'', downloaded:false, status:'Applied', lastContacted:'', thankYou:false, inviteBack:false, notes:'' };
+  const f = nextFollowUp(b, r);
+  const body = `<form id="readerForm" class="form-grid">
+    <label class="f">Reader name<input type="text" name="name" value="${esc(r.name)}" required></label>
+    <label class="f">Email<input type="email" name="email" value="${esc(r.email)}"></label>
+    <label class="f">Social handle<input type="text" name="handle" value="${esc(r.handle)}"></label>
+    <label class="f">Status<select name="status">${opts(STATUSES, r.status)}</select></label>
+    <label class="f">Source<select name="source">${opts(b.lists.source, r.source, 'Choose…')}</select></label>
+    <label class="f">Format<select name="format">${opts(b.lists.format, r.format, 'Choose…')}</select></label>
+    <label class="f">Delivery<select name="delivery">${opts(b.lists.delivery, r.delivery, 'Choose…')}</select></label>
+    <label class="f">Date sent<input type="date" name="dateSent" value="${esc(r.dateSent)}"></label>
+    <label class="f">Last contacted<input type="date" name="lastContacted" value="${esc(r.lastContacted)}"></label>
+    <div class="f" style="justify-content:flex-end;gap:8px">
+      <label class="check"><input type="checkbox" name="downloaded"${r.downloaded ? ' checked' : ''}> Download confirmed</label>
+      <label class="check"><input type="checkbox" name="thankYou"${r.thankYou ? ' checked' : ''}> Thank-you sent</label>
+      <label class="check"><input type="checkbox" name="inviteBack"${r.inviteBack ? ' checked' : ''}> Invite back</label>
+    </div>
+    <label class="f full">Notes<textarea name="notes" rows="3">${esc(r.notes)}</textarea></label>
+    ${!isNew ? `<div class="full hint">Reviews posted: <strong>${reviewCount(b, r.id)}</strong> · Next: <strong>${f ? esc(f.action) + (f.date ? ' on ' + fmt(f.date) : '') : 'nothing due'}</strong></div>` : ''}
+  </form>`;
+  const foot = `<div class="row">${!isNew ? `<button class="btn danger" data-act="delete-reader" data-id="${r.id}">Delete</button>${r.inviteBack ? `<button class="btn" data-act="email" data-id="${r.id}" data-key="6">Invite to next book</button>` : ''}` : ''}</div>
+    <div class="row"><button class="btn" data-act="close">Cancel</button><button class="btn primary" data-act="save-reader" data-id="${r.id}">${isNew ? 'Add reader' : 'Save'}</button></div>`;
+  openModal(isNew ? 'Add a reader' : esc(r.name), body, foot);
+}
+
+function reviewForm(b, v) {
+  const isNew = !v;
+  v = v || { id:'', date:today(), readerId:'', platform:'', stars:5, link:'', quote:'', okQuote:false };
+  const readerOpts = `<option value="">Choose…</option>` + [...b.readers].sort((a, c) => a.name.localeCompare(c.name))
+    .map(r => `<option value="${r.id}"${r.id === v.readerId ? ' selected' : ''}>${esc(r.name)}</option>`).join('');
+  const body = `<form id="reviewForm" class="form-grid">
+    <label class="f">Date posted<input type="date" name="date" value="${esc(v.date)}"></label>
+    <label class="f">Reader<select name="readerId" required>${readerOpts}</select></label>
+    <label class="f">Platform<select name="platform">${opts(b.lists.platform, v.platform, 'Choose…')}</select></label>
+    <label class="f">Stars<select name="stars">${[5,4,3,2,1].map(n => `<option value="${n}"${+v.stars === n ? ' selected' : ''}>${n} ${starStr(n)}</option>`).join('')}</select></label>
+    <label class="f full">Review link<input type="url" name="link" value="${esc(v.link)}" placeholder="https://"></label>
+    <label class="f full">Quotable line<textarea name="quote" rows="2">${esc(v.quote)}</textarea></label>
+    <label class="check full"><input type="checkbox" name="okQuote"${v.okQuote ? ' checked' : ''}> OK to quote (only after the reviewer says yes)</label>
+  </form>`;
+  const foot = `<div class="row">${!isNew ? `<button class="btn danger" data-act="delete-review" data-id="${v.id}">Delete</button>` : ''}</div>
+    <div class="row"><button class="btn" data-act="close">Cancel</button><button class="btn primary" data-act="save-review" data-id="${v.id}">${isNew ? 'Log review' : 'Save'}</button></div>`;
+  openModal(isNew ? 'Log a review' : 'Edit review', body, foot);
+}
+
+let emailState = null;
+function emailDialog(b, r, key) {
+  const draft = buildEmail(key, emailCtx(b, r));
+  emailState = { readerId:r ? r.id : null, key, tab:'script' };
+  const prompt = claudePrompt(b, r, key, draft);
+  const body = `<p class="hint" style="margin-top:0">${esc(EMAIL_NAMES[key])}${r ? ' · to ' + esc(r.name) + (r.email ? ' (' + esc(r.email) + ')' : '') : ''}</p>
+    <div class="tabs" role="tablist">
+      <button class="btn sm" role="tab" aria-selected="true" data-act="etab" data-k="script">Use the script</button>
+      <button class="btn sm" role="tab" aria-selected="false" data-act="etab" data-k="claude">Draft with Claude</button>
+    </div>
+    <div id="pane-script">
+      <label class="f">Subject<input type="text" id="eSubject" value="${esc(draft.subject)}"></label>
+      <label class="f" style="margin-top:10px">Email<textarea id="eBody" rows="12">${esc(draft.body)}</textarea></label>
+      <p class="hint">Edit anything here before you copy it. Fill any [brackets] that are left.</p>
+    </div>
+    <div id="pane-claude" hidden>
+      <p>This prompt includes the script, your book, and what you know about ${r ? esc(firstName(r.name)) : 'your readers'}, plus the honest-review rule. Copy it into Claude (or any AI assistant you like) and it writes a personal version for you.</p>
+      <label class="f">Prompt<textarea id="ePrompt" rows="12" readonly>${esc(prompt)}</textarea></label>
+    </div>`;
+  const canSend = r && key !== '1';
+  const foot = `<div class="row" id="foot-script">
+      <button class="btn" data-act="copy-email">Copy email</button>
+      ${r && r.email ? `<button class="btn" data-act="mailto">Open in my email app</button>` : ''}
+    </div>
+    <div class="row" id="foot-claude" hidden>
+      <button class="btn" data-act="copy-prompt">Copy prompt</button>
+      <button class="btn" data-act="open-claude">Copy and open Claude</button>
+    </div>
+    <div class="row">${canSend ? `<button class="btn primary" data-act="mark-sent" data-id="${r.id}" data-key="${key}">I sent it</button>` : `<button class="btn" data-act="close">Done</button>`}</div>`;
+  openModal('Write the email', body, foot);
+}
+
+/* ================= Actions ================= */
+function applySent(b, r, key) {
+  const t = today();
+  if (key === '2') { r.status = 'Copy Sent'; if (!r.dateSent) r.dateSent = t; }
+  if (key === '5') r.thankYou = true;
+  r.lastContacted = t;
+  save(); render();
+  toast(`Logged. ${firstName(r.name)} is up to date.`);
+}
+
+async function copy(text, msg = 'Copied') {
+  try { await navigator.clipboard.writeText(text); toast(msg); }
+  catch (e) {
+    const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); toast(msg); } catch (e2) { toast('Select the text and copy it by hand'); }
+    ta.remove();
+  }
+}
+let toastTimer;
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+function download(name, text, type) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type }));
+  a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+const slug = s => (s || 'book').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+function csvReaders(b) {
+  const cols = ['Reader Name','Email','Social Handle','Source','Format','Delivery','Date Sent','Download Confirmed','Status','Last Contacted','Next Follow-Up','Next Action','Due','Reviews Posted','Thank-You Sent','Invite Back','Notes'];
+  const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const rows = b.readers.map(r => { const f = nextFollowUp(b, r) || {};
+    return [r.name, r.email, r.handle, r.source, r.format, r.delivery, r.dateSent, r.downloaded, r.status, r.lastContacted, f.date || '', f.action || '', f.due || '', reviewCount(b, r.id), r.thankYou, r.inviteBack, r.notes].map(q).join(','); });
+  return [cols.map(q).join(','), ...rows].join('\n');
+}
+
+function newBookDialog() {
+  const b = book();
+  const back = b.readers.filter(r => r.inviteBack);
+  const body = `<form id="newBookForm" class="form-grid">
+    <label class="f full">Book title<input type="text" name="title" required placeholder="Your book's title"></label>
+    <label class="f">Launch date<input type="date" name="launch" value="${addDays(today(), 60)}"></label>
+    <label class="f">Author name<input type="text" name="author" value="${esc(b.isSample ? '' : b.setup.author)}"></label>
+    ${back.length && !b.isSample ? `<label class="check full"><input type="checkbox" name="carry" checked> Bring along ${back.length} Invite Back ${back.length === 1 ? 'reader' : 'readers'} from ${esc(b.setup.title)} (they start as Applied, ready for Email 6)</label>` : ''}
+    <p class="hint full">You can fill in everything else on Settings. Your other books stay saved, and you can switch between them anytime.</p>
+  </form>`;
+  const foot = `<span></span><div class="row"><button class="btn" data-act="close">Cancel</button><button class="btn primary" data-act="create-book">Create book</button></div>`;
+  openModal('Start a new book', body, foot);
+}
+
+document.addEventListener('click', e => {
+  const go = e.target.closest('[data-go]');
+  if (go) { location.hash = go.dataset.go; return; }
+  const el = e.target.closest('[data-act]');
+  if (!el) return;
+  if (e.target.closest('[data-stop]') && el.tagName === 'TR') return; // clicks on inline controls inside a row
+  const act = el.dataset.act, id = el.dataset.id, key = el.dataset.key || el.dataset.k;
+  const b = book();
+  const reader = id ? b.readers.find(r => r.id === id) : null;
+  switch (act) {
+    case 'close': closeModal(); break;
+    case 'new-book': newBookDialog(); break;
+    case 'create-book': {
+      const fm = $('#newBookForm'); const d = new FormData(fm);
+      const title = (d.get('title') || '').trim();
+      if (!title) { fm.title.focus(); toast('Give your book a title'); return; }
+      const nb = blankBook(title, d.get('launch'));
+      nb.setup.author = (d.get('author') || '').trim();
+      if (d.get('carry')) nb.readers = b.readers.filter(r => r.inviteBack).map(r => ({ ...r, id:uid(), status:'Applied', dateSent:'', downloaded:false, lastContacted:'', thankYou:false, inviteBack:false, notes:`Returning reader from ${b.setup.title}` }));
+      if (!b.isSample) nb.setup.nextBook = '';
+      state.books[nb.id] = nb; state.activeBook = nb.id; save(); closeModal(); location.hash = 'settings'; render();
+      toast('New book created. Fill in the details below.');
+      break;
+    }
+    case 'approve': if (reader) { reader.status = 'Approved'; save(); render(); toast(`${firstName(reader.name)} approved. Next: send the copy.`); } break;
+    case 'decline': if (reader) { reader.status = 'Declined'; save(); render(); toast(`${firstName(reader.name)} marked Declined.`); } break;
+    case 'email': emailDialog(b, reader, key); break;
+    case 'mark-sent': if (reader) { closeModal(); applySent(b, reader, key); } break;
+    case 'etab': {
+      const k = el.dataset.k; emailState.tab = k;
+      modal.querySelectorAll('[data-act="etab"]').forEach(t => t.setAttribute('aria-selected', String(t.dataset.k === k)));
+      $('#pane-script').hidden = k !== 'script'; $('#pane-claude').hidden = k !== 'claude';
+      $('#foot-script').hidden = k !== 'script'; $('#foot-claude').hidden = k !== 'claude';
+      break;
+    }
+    case 'copy-email': copy(`Subject: ${$('#eSubject').value}\n\n${$('#eBody').value}`, 'Email copied'); break;
+    case 'mailto': {
+      const r = b.readers.find(x => x.id === emailState.readerId);
+      location.href = `mailto:${encodeURIComponent(r.email)}?subject=${encodeURIComponent($('#eSubject').value)}&body=${encodeURIComponent($('#eBody').value)}`;
+      break;
+    }
+    case 'copy-prompt': copy($('#ePrompt').value, 'Prompt copied. Paste it into Claude.'); break;
+    case 'open-claude': copy($('#ePrompt').value, 'Prompt copied. Paste it into the new chat.').then(() => window.open('https://claude.ai/new', '_blank', 'noopener')); break;
+    case 'copy-script': { const em = buildEmail(key, emailCtx(b, null)); copy(`Subject: ${em.subject}\n\n${em.body}`, 'Email copied'); break; }
+    case 'add-reader': readerForm(b, null); break;
+    case 'edit-reader': if (reader) readerForm(b, reader); break;
+    case 'save-reader': {
+      const fm = $('#readerForm'); const d = new FormData(fm);
+      const name = (d.get('name') || '').trim();
+      if (!name) { fm.name.focus(); toast('Add the reader\'s name'); return; }
+      const data = { name, email:d.get('email').trim(), handle:d.get('handle').trim(), status:d.get('status'), source:d.get('source'), format:d.get('format'),
+        delivery:d.get('delivery'), dateSent:d.get('dateSent'), lastContacted:d.get('lastContacted'), downloaded:!!d.get('downloaded'),
+        thankYou:!!d.get('thankYou'), inviteBack:!!d.get('inviteBack'), notes:d.get('notes').trim() };
+      if (reader) Object.assign(reader, data); else b.readers.push({ id:uid(), ...data });
+      save(); closeModal(); render(); toast(reader ? 'Saved' : `${firstName(name)} added`);
+      break;
+    }
+    case 'delete-reader':
+      if (reader && confirm(`Delete ${reader.name}? Their reviews will be deleted too.`)) {
+        b.readers = b.readers.filter(r => r.id !== id); b.reviews = b.reviews.filter(v => v.readerId !== id);
+        save(); closeModal(); render(); toast('Reader deleted');
+      }
+      break;
+    case 'add-review': reviewForm(b, null); break;
+    case 'edit-review': { const v = b.reviews.find(x => x.id === id); if (v) reviewForm(b, v); break; }
+    case 'save-review': {
+      const fm = $('#reviewForm'); const d = new FormData(fm);
+      if (!d.get('readerId')) { fm.readerId.focus(); toast('Choose the reader'); return; }
+      const data = { date:d.get('date'), readerId:d.get('readerId'), platform:d.get('platform'), stars:+d.get('stars'), link:d.get('link').trim(), quote:d.get('quote').trim(), okQuote:!!d.get('okQuote') };
+      const existing = b.reviews.find(x => x.id === id);
+      if (existing) Object.assign(existing, data);
+      else {
+        b.reviews.push({ id:uid(), ...data });
+        const r = b.readers.find(x => x.id === data.readerId);
+        if (r && ['Copy Sent', 'Reading', 'Finished', 'No Response'].includes(r.status)) r.status = 'Reviewed';
+      }
+      save(); closeModal(); render(); toast(existing ? 'Saved' : 'Review logged');
+      break;
+    }
+    case 'delete-review':
+      if (confirm('Delete this review?')) { b.reviews = b.reviews.filter(v => v.id !== id); save(); closeModal(); render(); toast('Review deleted'); }
+      break;
+    case 'copy-quote': { const v = b.reviews.find(x => x.id === id); const r = b.readers.find(x => x.id === v.readerId);
+      copy(`“${v.quote}” — ${r ? r.name : 'Early reader'}, ${v.platform}`, 'Quote copied'); break; }
+    case 'theme': state.theme = el.dataset.k; save(); render(); break;
+    case 'export-csv': download(`${slug(b.setup.title)}-arc-readers.csv`, csvReaders(b), 'text/csv'); break;
+    case 'export-json': download(`author-dashboard-backup-${today()}.json`, JSON.stringify(state, null, 2), 'application/json'); toast('Backup downloaded'); break;
+    case 'import-json': $('#importFile').click(); break;
+    case 'clear-book':
+      if (confirm(`Clear every reader and review for ${b.setup.title}? Download a backup first if you might want them.`)) {
+        b.readers = []; b.reviews = []; b.checklist = {}; b.isSample = false; save(); render(); toast('Cleared. Ready for your team.');
+      }
+      break;
+    case 'delete-book':
+      if (confirm(`Delete ${b.setup.title} and everything in it? This can't be undone.`)) {
+        delete state.books[b.id]; state.activeBook = Object.keys(state.books)[0]; save(); render(); toast('Book deleted');
+      }
+      break;
+  }
+});
+
+document.addEventListener('change', e => {
+  const el = e.target; const act = el.dataset.act; if (!act) return;
+  const b = book();
+  switch (act) {
+    case 'switch-book': state.activeBook = el.value; save(); render(); break;
+    case 'quick-status': { const r = b.readers.find(x => x.id === el.dataset.id); if (r) { r.status = el.value; save(); render(); toast(`${firstName(r.name)}: ${el.value}`); } break; }
+    case 'filter-status': readerFilter.status = el.value; render(); break;
+    case 'check': b.checklist[el.dataset.k] = el.checked; save(); render(); break;
+    case 'setup': {
+      const k = el.dataset.k; let v = el.value;
+      if (['goal', 'checkin', 'nudge', 'last'].includes(k)) v = Math.max(0, parseInt(v, 10) || 0);
+      if (k === 'title' && !String(v).trim()) { toast('Your book needs a title'); render(); return; }
+      b.setup[k] = v; save(); render(); toast('Saved'); break;
+    }
+    case 'link': b.setup.links = b.setup.links || {}; b.setup.links[el.dataset.k] = el.value.trim(); save(); toast('Saved'); break;
+    case 'list': {
+      const items = el.value.split('\n').map(s => s.trim()).filter(Boolean);
+      b.lists[el.dataset.k] = [...new Set(items)]; save(); toast('List saved'); break;
+    }
+  }
+});
+
+document.addEventListener('input', e => {
+  if (e.target.dataset.act === 'filter-q') {
+    readerFilter.q = e.target.value;
+    const pos = e.target.selectionStart; render();
+    const box = $('#rq'); if (box) { box.focus(); box.setSelectionRange(pos, pos); }
+  }
+});
+
+$('#importFile').addEventListener('change', async e => {
+  const file = e.target.files[0]; if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    if (!data || typeof data.books !== 'object' || !Object.keys(data.books).length) throw new Error('bad');
+    if (!confirm('Replace everything in this dashboard with the backup?')) return;
+    state = data; if (!state.books[state.activeBook]) state.activeBook = Object.keys(state.books)[0];
+    save(); render(); toast('Backup restored');
+  } catch (err) { toast("That file doesn't look like a dashboard backup."); }
+  finally { e.target.value = ''; }
+});
+
+window.addEventListener('hashchange', () => { view = (location.hash || '#today').slice(1); render(); $('#main').focus({ preventScroll:true }); window.scrollTo(0, 0); });
+window.addEventListener('storage', e => { if (e.key === KEY) { state = load(); render(); } });
+
+render();
+})();
+</script>
+</body>
+</html>
