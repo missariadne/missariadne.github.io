@@ -1,4 +1,4 @@
-# Putting the Author Dashboard online with Cloudflare Pages
+# Putting The Launch Room online with Cloudflare Pages
 
 One-time setup, about 5 minutes. After this, every update pushed to GitHub goes live on its own.
 
@@ -12,6 +12,20 @@ One-time setup, about 5 minutes. After this, every update pushed to GitHub goes 
    - Build output directory: `app`
 5. Click **Save and Deploy**. You get a free address like `author-dashboard.pages.dev`.
 6. Optional: under **Custom domains**, add something like `app.plotpointstudios.com`.
+
+## One link per edition (for separate Etsy listings)
+
+Every buyer gets every edition. The link just picks which one opens first:
+
+| Edition | Listing angle | Link ending |
+|---|---|---|
+| Plot Point Core (Signature) | ARC tracker for authors | `/` (default) |
+| Quiet Linen | Minimalist / any genre | `/?skin=linen` |
+| Eclipse | Dark romance | `/?skin=eclipse` |
+| Wax & Wick | Dark academia | `/?skin=wax` |
+| Starlight Quill | Romantasy | `/?skin=starlight` |
+
+The link only sets the look on a buyer's first visit. After that, their own choice in Settings wins.
 
 ## Giving it to buyers
 

@@ -1,251 +1,344 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="core">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Author Dashboard · ARC Team | Plot Point Studios</title>
-<meta name="description" content="Track every advance reader from first yes to posted review. The ARC Team module of the Plot Point Studios Author Dashboard.">
+<title>The Launch Room · ARC Team | Plot Point Studios</title>
+<meta name="description" content="The Launch Room by Plot Point Studios. Track every advance reader from first yes to posted review.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=EB+Garamond:wght@500;600&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
 <style>
-/* ---------- Themes ---------- */
-:root, [data-theme="linen"] {
-  --bg:#F7F3EC; --surface:#FFFFFF; --surface-2:#EFE8DC; --line:#E2D8C6;
+/* ---------- Editions (skins) ---------- */
+:root, [data-theme="core"] {
+  --bg:#FFFFFF; --surface:#FFFFFF; --surface-2:#F5F5F5; --line:#D8E8E8; --rule:#F39914;
+  --ink:#08242B; --muted:#3D5459; --accent:#14545B; --accent-ink:#FFFFFF;
+  --accent-soft:#C8E6E0; --band:#97CCC0; --band-ink:#08242B; --band-sub:#14545B;
+  --side:#FFFFFF;
+  --od-bg:#F5DEC8; --od-ink:#7A2E22; --wk-bg:#F5F0D8; --wk-ink:#5C4A0E;
+  --td-bg:#C8E6E0; --td-ink:#14545B; --lt-bg:#EEF3F3; --lt-ink:#3D5459;
+  --display:"Playfair Display", Georgia, serif; --display-weight:700;
+  --cover-radius:999px 999px 10px 10px / 34% 34% 10px 10px;
+  color-scheme: light;
+}
+[data-theme="linen"] {
+  --bg:#F7F3EC; --surface:#FFFFFF; --surface-2:#EFE8DC; --line:#E2D8C6; --rule:#A9B8A6;
   --ink:#2F3437; --muted:#5E625F; --accent:#5F7360; --accent-ink:#FFFFFF;
-  --accent-soft:#DDE5D8; --highlight:#E8CFC6; --band:#DDE5D8; --band-ink:#2F3437;
+  --accent-soft:#DDE5D8; --band:#DDE5D8; --band-ink:#2F3437; --band-sub:#4A5A4B;
+  --side:#FFFFFF;
   --od-bg:#F3D9D3; --od-ink:#7A2E22; --wk-bg:#F4E7C8; --wk-ink:#6B4E12;
   --td-bg:#DDE5D8; --td-ink:#33463A; --lt-bg:#ECE7DE; --lt-ink:#4F524F;
   --display:"Cormorant Garamond", Georgia, serif; --display-weight:600;
-  color-scheme: light;
-}
-[data-theme="core"] {
-  --bg:#FFFFFF; --surface:#FFFFFF; --surface-2:#F5F5F5; --line:#D8E8E8;
-  --ink:#08242B; --muted:#3D5459; --accent:#14545B; --accent-ink:#FFFFFF;
-  --accent-soft:#C8E6E0; --highlight:#E8CD66; --band:#97CCC0; --band-ink:#08242B;
-  --od-bg:#F5DEC8; --od-ink:#7A2E22; --wk-bg:#F5F0D8; --wk-ink:#5C4A0E;
-  --td-bg:#C8E6E0; --td-ink:#14545B; --lt-bg:#F5F5F5; --lt-ink:#3D5459;
-  --display:"Playfair Display", Georgia, serif; --display-weight:700;
+  --cover-radius:999px 999px 8px 8px / 34% 34% 8px 8px;
   color-scheme: light;
 }
 [data-theme="eclipse"] {
-  --bg:#0A1128; --surface:#141C36; --surface-2:#1E2742; --line:#303A52;
+  --bg:#0A1128; --surface:#141C36; --surface-2:#1E2742; --line:#303A52; --rule:#6C5B7B;
   --ink:#E4E0CA; --muted:#B7B2A6; --accent:#C1A2A6; --accent-ink:#0A1128;
-  --accent-soft:#2A2440; --highlight:#6C5B7B; --band:#1E2742; --band-ink:#E4E0CA;
+  --accent-soft:#2A2440; --band:#141C36; --band-ink:#E4E0CA; --band-sub:#C1A2A6;
+  --side:#0D1530;
   --od-bg:#4A2430; --od-ink:#F3C9CF; --wk-bg:#3F3824; --wk-ink:#EEDFB0;
   --td-bg:#283A3A; --td-ink:#CFE6DC; --lt-bg:#232B45; --lt-ink:#CFD2E0;
   --display:"Playfair Display", Georgia, serif; --display-weight:600;
+  --cover-radius:6px;
   color-scheme: dark;
 }
 [data-theme="wax"] {
-  --bg:#F1E8D6; --surface:#FBF6EC; --surface-2:#E7D9BE; --line:#D6C4A2;
+  --bg:#F1E8D6; --surface:#FBF6EC; --surface-2:#E7D9BE; --line:#D6C4A2; --rule:#D9A441;
   --ink:#2B2724; --muted:#5A4F45; --accent:#6E1F24; --accent-ink:#FFFFFF;
-  --accent-soft:#E9D3B4; --highlight:#D9A441; --band:#2B2724; --band-ink:#F1E8D6;
+  --accent-soft:#E9D3B4; --band:#2B2724; --band-ink:#F1E8D6; --band-sub:#D9A441;
+  --side:#FBF6EC;
   --od-bg:#EBC9C3; --od-ink:#6E1F24; --wk-bg:#F0DDB0; --wk-ink:#5C4210;
   --td-bg:#DCD6BF; --td-ink:#3A3A26; --lt-bg:#E7D9BE; --lt-ink:#4A4038;
   --display:"EB Garamond", Georgia, serif; --display-weight:600;
+  --cover-radius:4px;
   color-scheme: light;
 }
 [data-theme="starlight"] {
-  --bg:#22332A; --surface:#2B3F35; --surface-2:#375042; --line:#44604F;
+  --bg:#22332A; --surface:#2B3F35; --surface-2:#375042; --line:#44604F; --rule:#B08A4B;
   --ink:#E3DBD2; --muted:#C2B9AE; --accent:#B08A4B; --accent-ink:#1B2620;
-  --accent-soft:#2E4858; --highlight:#A46A76; --band:#2E4858; --band-ink:#E3DBD2;
+  --accent-soft:#2E4858; --band:#2E4858; --band-ink:#E3DBD2; --band-sub:#E2C48E;
+  --side:#1D2C24;
   --od-bg:#4E2F36; --od-ink:#F2CFD5; --wk-bg:#4A4128; --wk-ink:#F0E0B4;
   --td-bg:#2E4858; --td-ink:#D6E6EE; --lt-bg:#33473C; --lt-ink:#D8D1C8;
   --display:"Cormorant Garamond", Georgia, serif; --display-weight:600;
+  --cover-radius:999px 999px 8px 8px / 34% 34% 8px 8px;
   color-scheme: dark;
 }
 
 /* ---------- Base ---------- */
-* { box-sizing: border-box; }
+* { box-sizing:border-box; }
 html, body { margin:0; }
-body {
-  background:var(--bg); color:var(--ink);
-  font-family:"Montserrat", "DM Sans", system-ui, sans-serif; font-size:15px; line-height:1.55;
-}
-h1,h2,h3 { font-family:var(--display); font-weight:var(--display-weight); line-height:1.15; margin:0 0 .4em; }
-h1 { font-size:2.1rem; } h2 { font-size:1.6rem; } h3 { font-size:1.25rem; }
+body { background:var(--bg); color:var(--ink); font-family:"Montserrat","DM Sans",system-ui,sans-serif; font-size:15px; line-height:1.55; }
+h1,h2,h3 { font-family:var(--display); font-weight:var(--display-weight); line-height:1.15; margin:0 0 .4em; font-variant-numeric:lining-nums; }
+h1 { font-size:2.15rem; } h2 { font-size:1.6rem; } h3 { font-size:1.25rem; }
 p { margin:0 0 .8em; }
 a { color:inherit; }
 button, input, select, textarea { font:inherit; color:inherit; }
 :focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
 [hidden] { display:none !important; }
 .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.num { font-family:"Montserrat",sans-serif; font-weight:600; font-variant-numeric:lining-nums tabular-nums; letter-spacing:-.02em; }
 
 /* ---------- Layout ---------- */
-.shell { display:grid; grid-template-columns:240px 1fr; min-height:100vh; }
-.side { background:var(--surface); border-right:1px solid var(--line); padding:22px 16px; display:flex; flex-direction:column; gap:18px; position:sticky; top:0; height:100vh; overflow:auto; }
-.brand { font-family:var(--display); font-weight:var(--display-weight); font-size:1.45rem; line-height:1.1; }
-.brand small { display:block; font-family:"Montserrat",sans-serif; font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-top:4px; font-weight:600; }
+.shell { display:grid; grid-template-columns:250px 1fr; min-height:100vh; }
+.side { background:var(--side); border-right:1px solid var(--line); padding:22px 16px; display:flex; flex-direction:column; gap:18px; position:sticky; top:0; height:100vh; overflow:auto; }
+.brand { font-family:var(--display); font-weight:var(--display-weight); font-size:1.5rem; line-height:1.05; }
+.brand small { display:block; font-family:"Montserrat",sans-serif; font-size:.66rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-top:6px; font-weight:600; }
+.book-block { display:grid; grid-template-columns:44px 1fr; gap:10px; align-items:center; background:var(--surface-2); border-radius:12px; padding:10px; }
+.book-block select { width:100%; background:transparent; border:0; padding:0; font-weight:700; font-size:.88rem; cursor:pointer; }
+.book-block .linkish { font-size:.76rem; }
 .nav-group { display:flex; flex-direction:column; gap:2px; }
-.nav-label { font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-weight:700; margin:6px 10px 4px; }
+.nav-label { font-size:.66rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-weight:700; margin:6px 10px 4px; }
 .nav-btn { display:flex; align-items:center; justify-content:space-between; gap:8px; text-align:left; background:none; border:0; padding:9px 10px; border-radius:8px; cursor:pointer; font-weight:500; }
 .nav-btn:hover { background:var(--surface-2); }
 .nav-btn[aria-current="page"] { background:var(--accent-soft); font-weight:700; }
 .nav-btn .count { font-size:.72rem; font-weight:700; background:var(--od-bg); color:var(--od-ink); border-radius:99px; padding:1px 8px; }
-.nav-btn.soon { color:var(--muted); cursor:default; }
-.nav-btn.soon:hover { background:none; }
-.pill-soon { font-size:.62rem; letter-spacing:.08em; text-transform:uppercase; border:1px solid var(--line); border-radius:99px; padding:1px 7px; }
-.side-foot { margin-top:auto; font-size:.75rem; color:var(--muted); }
-.wordmark { display:inline-block; background:#14545B; color:#FFFFFF; border-radius:99px; padding:3px 12px; font-weight:600; letter-spacing:.02em; font-size:.8rem; }
+.soon-line { font-size:.78rem; color:var(--muted); padding:4px 10px; }
+.side-foot { margin-top:auto; font-size:.74rem; color:var(--muted); }
+.wordmark { display:inline-block; background:var(--ink); color:var(--bg); border-radius:99px; padding:3px 12px; font-weight:600; font-size:.78rem; }
+[data-theme="core"] .wordmark { background:#14545B; color:#FFFFFF; }
 
 .main { padding:28px clamp(16px,4vw,44px) 60px; max-width:1180px; width:100%; }
-.topbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:22px; }
-.book-switch { display:flex; align-items:center; gap:8px; }
-.book-switch select { min-width:220px; }
-.eyebrow { font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-weight:700; margin-bottom:4px; }
+.eyebrow { font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-weight:700; margin-bottom:6px; }
 .sub { color:var(--muted); }
+.linkish { background:none; border:0; padding:0; color:var(--muted); text-decoration:underline; text-underline-offset:3px; cursor:pointer; font-size:.84rem; font-weight:600; }
+.linkish:hover { color:var(--ink); }
 
-.band { background:var(--band); color:var(--band-ink); border-radius:14px; padding:20px 24px; margin-bottom:22px; }
+/* Sample strip */
+.strip { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; font-size:.82rem; color:var(--wk-ink); background:var(--wk-bg); border-radius:99px; padding:6px 8px 6px 16px; margin-bottom:18px; }
+.strip .linkish { color:var(--wk-ink); }
+.strip .x { margin-left:auto; background:none; border:0; color:var(--wk-ink); cursor:pointer; font-size:1rem; padding:0 8px; }
+
+/* Hero band with edition motif */
+.band { position:relative; overflow:hidden; background:var(--band); color:var(--band-ink); border-radius:18px; padding:26px 28px; margin-bottom:22px; }
+.band::after { content:""; position:absolute; right:-10px; bottom:-14px; width:230px; height:230px; background:var(--motif) no-repeat center / contain; opacity:.9; pointer-events:none; }
+.band > * { position:relative; z-index:1; }
+.band .eyebrow { color:var(--band-sub); }
 .band h1 { margin-bottom:.15em; }
-.band .sub { color:inherit; opacity:.9; margin:0; }
+.band .sub { color:var(--band-ink); opacity:.92; margin:0; }
+.band h1, .band .countdown, .band .sub { padding-right:150px; }
+
+/* Compact page head */
+.page-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:12px; padding-bottom:14px; margin-bottom:20px; border-bottom:2px solid var(--rule); }
+.page-head h1 { margin:0; }
+.page-head p { margin:4px 0 0; }
+
+/* Cover */
+.cover { aspect-ratio:2/3; border-radius:var(--cover-radius); overflow:hidden; box-shadow:0 10px 28px rgba(0,0,0,.22); background:var(--accent); flex:none; }
+.cover img { width:100%; height:100%; object-fit:cover; display:block; }
+.cover-ph { width:100%; height:100%; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:14% 10%; color:var(--accent-ink); background:var(--accent) var(--motif) no-repeat right -18% bottom -14% / 62%; }
+.cover-ph b { font-family:var(--display); font-weight:var(--display-weight); line-height:1.1; font-size:1.05em; }
+.cover-ph small { font-size:.55em; letter-spacing:.12em; text-transform:uppercase; margin-top:.6em; opacity:.9; }
+.book-block .cover { width:44px; font-size:6px; box-shadow:0 3px 8px rgba(0,0,0,.2); }
+
+/* Dashboard hero */
+.hero { display:grid; grid-template-columns:150px 1fr; gap:28px; align-items:center; }
+.hero .cover { width:150px; font-size:20px; }
+.countdown { font-family:var(--display); font-weight:var(--display-weight); font-size:clamp(1.6rem,3vw,2.3rem); line-height:1.15; margin:0 0 6px; }
+.countdown .num { font-size:1.5em; display:inline-block; margin-right:.12em; line-height:1; }
+.countdown em { font-style:italic; }
 
 .card { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:18px 20px; }
 .grid { display:grid; gap:16px; }
-.g4 { grid-template-columns:repeat(4, minmax(0,1fr)); }
-.g3 { grid-template-columns:repeat(3, minmax(0,1fr)); }
-.g2 { grid-template-columns:repeat(2, minmax(0,1fr)); }
+.g4 { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.g3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.g2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
 .stack > * + * { margin-top:16px; }
 
 /* Stats */
-.stat .label { font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); font-weight:700; }
-.stat .value { font-family:var(--display); font-weight:var(--display-weight); font-size:2.4rem; line-height:1.1; margin:4px 0 2px; }
-.stat .note { font-size:.85rem; color:var(--muted); }
-.goalbar { height:14px; background:var(--surface-2); border-radius:99px; overflow:hidden; margin:10px 0 6px; }
-.goalbar > span { display:block; height:100%; background:var(--accent); border-radius:99px; }
+.stat .label { font-size:.68rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); font-weight:700; }
+.stat .value { font-size:2rem; line-height:1.15; margin:6px 0 2px; }
+.stat .note { font-size:.82rem; color:var(--muted); }
+
+/* Bookshelf goal */
+.shelf-wrap { display:grid; grid-template-columns:1fr auto; gap:18px; align-items:end; }
+.shelf { display:flex; align-items:flex-end; gap:3px; min-height:110px; padding:0 6px; overflow:hidden; }
+.spine { border-radius:3px 3px 1px 1px; flex:none; position:relative; transition:transform .3s; }
+.spine.on::before, .spine.on::after { content:""; position:absolute; left:2px; right:2px; height:2px; background:rgba(255,255,255,.45); }
+.spine.on::before { top:12%; } .spine.on::after { bottom:12%; }
+.spine.off { border:1.5px dashed var(--line); background:transparent; }
+.shelf-board { height:10px; background:var(--surface-2); border-radius:3px; box-shadow:inset 0 -3px 0 var(--line); }
+.goal-num { text-align:right; }
+.goal-num .num { font-size:2.4rem; line-height:1; display:block; }
 
 /* Bars */
-.bars { display:grid; grid-template-columns:auto 1fr auto; gap:6px 10px; align-items:center; font-size:.9rem; }
+.bars { display:grid; grid-template-columns:auto 1fr auto; gap:6px 10px; align-items:center; font-size:.88rem; }
 .bars .track { height:10px; background:var(--surface-2); border-radius:99px; overflow:hidden; }
 .bars .track > span { display:block; height:100%; background:var(--accent); border-radius:99px; }
 .bars .n { font-weight:700; text-align:right; min-width:1.5em; }
 
 /* Buttons & fields */
-.btn { display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line); background:var(--surface); padding:8px 14px; border-radius:99px; cursor:pointer; font-weight:600; font-size:.88rem; text-decoration:none; white-space:nowrap; }
+.btn { display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line); background:var(--surface); padding:8px 15px; border-radius:99px; cursor:pointer; font-weight:600; font-size:.86rem; text-decoration:none; white-space:nowrap; }
 .btn:hover { background:var(--surface-2); }
 .btn.primary { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
 .btn.primary:hover { filter:brightness(1.07); }
 .btn.ghost { background:none; border-color:transparent; }
 .btn.danger { color:var(--od-ink); border-color:var(--od-bg); }
-.btn.sm { padding:5px 11px; font-size:.8rem; }
+.btn.sm { padding:5px 12px; font-size:.8rem; }
+.btn.lg { padding:11px 20px; font-size:.95rem; }
 .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
 .spread { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; }
 label.f { display:flex; flex-direction:column; gap:4px; font-size:.8rem; font-weight:600; color:var(--muted); }
+label.f input, label.f select, label.f textarea { font-weight:400; }
 input[type=text], input[type=email], input[type=date], input[type=number], input[type=url], input[type=search], select, textarea {
   background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:.92rem; color:var(--ink); width:100%;
 }
-label.f input, label.f select, label.f textarea { font-weight:400; }
 textarea { resize:vertical; min-height:80px; line-height:1.5; }
 .check { display:flex; gap:8px; align-items:center; font-size:.9rem; font-weight:500; color:var(--ink); }
 .check input { width:18px; height:18px; accent-color:var(--accent); }
 .form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 14px; }
 .form-grid .full { grid-column:1 / -1; }
 
-/* Chips */
-.chip { font-family:"Montserrat",sans-serif; display:inline-block; font-size:.72rem; font-weight:700; letter-spacing:.04em; padding:2px 10px; border-radius:99px; white-space:nowrap; }
+/* Chips & status pills */
+.chip { font-family:"Montserrat",sans-serif; display:inline-block; font-size:.7rem; font-weight:700; letter-spacing:.04em; padding:2px 10px; border-radius:99px; white-space:nowrap; vertical-align:middle; }
 .chip.Overdue { background:var(--od-bg); color:var(--od-ink); }
 .chip.This-week { background:var(--wk-bg); color:var(--wk-ink); }
 .chip.To-do { background:var(--td-bg); color:var(--td-ink); }
 .chip.Later { background:var(--lt-bg); color:var(--lt-ink); }
-.chip.status { background:var(--surface-2); color:var(--ink); font-weight:600; }
+.pill-select { appearance:none; -webkit-appearance:none; border:0; border-radius:99px; padding:4px 26px 4px 12px; font-size:.78rem; font-weight:700; width:auto; cursor:pointer;
+  background-image:linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position:calc(100% - 13px) 55%, calc(100% - 9px) 55%; background-size:4px 4px; background-repeat:no-repeat; }
+.s-applied, .s-declined { background-color:var(--lt-bg); color:var(--lt-ink); }
+.s-approved, .s-finished { background-color:var(--td-bg); color:var(--td-ink); }
+.s-copy-sent, .s-reading { background-color:var(--wk-bg); color:var(--wk-ink); }
+.s-reviewed { background-color:var(--accent); color:var(--accent-ink); }
+.s-no-response { background-color:var(--od-bg); color:var(--od-ink); }
+
+/* Avatars */
+.av { width:38px; height:38px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-weight:700; font-size:.85rem; flex:none; }
+.av.lg { width:56px; height:56px; font-size:1.2rem; }
+.who-cell { display:flex; gap:10px; align-items:center; }
 
 /* Today */
-.fu-group h3 { display:flex; align-items:center; gap:10px; }
-.fu { display:grid; grid-template-columns:1fr auto; gap:10px 16px; align-items:center; padding:14px 0; border-top:1px solid var(--line); }
+.start { display:grid; grid-template-columns:auto 1fr; gap:18px; align-items:start; border:2px solid var(--accent); }
+.start .name { font-family:var(--display); font-weight:var(--display-weight); font-size:1.7rem; line-height:1.1; margin:0 0 4px; }
+.preview { background:var(--surface-2); border-radius:10px; padding:12px 14px; font-size:.88rem; margin:12px 0; white-space:pre-wrap; }
+.preview b { display:block; margin-bottom:4px; }
+.fu { display:grid; grid-template-columns:auto 1fr auto; gap:12px 14px; align-items:center; padding:12px 0; border-top:1px solid var(--line); }
 .fu:first-of-type { border-top:0; }
-.fu .who { font-weight:700; font-size:1rem; }
+.fu .who { font-weight:700; }
 .fu .meta { font-size:.82rem; color:var(--muted); }
-.fu .what { font-size:.92rem; margin-top:2px; }
+.group-title { display:flex; align-items:center; gap:10px; margin:0 0 4px; font-size:1.15rem; }
+.done-card { text-align:center; padding:34px 20px; }
+.done-card .quote { max-width:560px; margin:14px auto 6px; }
 .empty { text-align:center; padding:26px 10px; color:var(--muted); }
 
 /* Tables */
 .table-wrap { overflow-x:auto; }
 table { width:100%; border-collapse:collapse; font-size:.88rem; }
-th { text-align:left; font-size:.68rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); font-weight:700; padding:8px 10px; border-bottom:1px solid var(--line); white-space:nowrap; }
-td { padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:middle; }
+th { text-align:left; font-size:.66rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); font-weight:700; padding:8px 10px; border-bottom:1px solid var(--line); white-space:nowrap; }
+td { padding:10px; border-bottom:1px solid var(--line); vertical-align:middle; }
+td.nw { white-space:nowrap; }
 tr.click { cursor:pointer; }
 tr.click:hover td { background:var(--surface-2); }
-td select { padding:4px 6px; font-size:.84rem; min-width:120px; }
-.stars { letter-spacing:1px; white-space:nowrap; }
+.stars { letter-spacing:1px; white-space:nowrap; color:var(--accent); }
 
 /* Quotes */
-.quote { font-family:var(--display); font-size:1.25rem; line-height:1.35; margin:0 0 8px; }
+.quote { font-family:var(--display); font-size:1.3rem; line-height:1.35; margin:0 0 10px; font-style:italic; }
 .quote-by { font-size:.8rem; color:var(--muted); }
 
-/* Guide */
-.note-ari { background:var(--accent-soft); border-radius:14px; padding:18px 22px; }
-.note-ari .sig { font-family:var(--display); font-style:italic; font-size:1.2rem; }
-.stage { margin-bottom:6px; }
-.stage-title { font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:var(--muted); margin:16px 0 6px; }
-.step { display:flex; gap:10px; align-items:flex-start; padding:6px 0; }
+/* Guide timeline */
+.timeline { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin-bottom:18px; }
+.tl { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:10px 12px; text-align:left; cursor:pointer; }
+.tl .k { font-size:.64rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); font-weight:700; }
+.tl b { display:block; font-family:var(--display); font-weight:var(--display-weight); font-size:1.08rem; }
+.tl .bar { height:4px; background:var(--surface-2); border-radius:99px; margin-top:8px; overflow:hidden; }
+.tl .bar span { display:block; height:100%; background:var(--accent); }
+.tl[aria-pressed="true"] { border:2px solid var(--accent); background:var(--accent-soft); }
+.tl .now { font-size:.62rem; font-weight:700; color:var(--accent-ink); background:var(--accent); border-radius:99px; padding:1px 7px; margin-left:4px; vertical-align:2px; }
+.step { display:flex; gap:10px; align-items:flex-start; padding:7px 0; }
 .step input { margin-top:3px; width:18px; height:18px; accent-color:var(--accent); flex:none; }
 .step.done span { text-decoration:line-through; color:var(--muted); }
+.note-ari { background:var(--accent-soft); border-radius:14px; padding:18px 22px; }
+.note-ari .sig { font-family:var(--display); font-style:italic; font-size:1.25rem; }
 .script { white-space:pre-wrap; background:var(--surface-2); border-radius:10px; padding:14px 16px; font-size:.9rem; }
 details.card > summary { cursor:pointer; font-weight:700; list-style:none; }
 details.card > summary::-webkit-details-marker { display:none; }
 details.card > summary::after { content:"＋"; float:right; color:var(--muted); }
 details.card[open] > summary::after { content:"－"; }
 
-/* Themes picker */
-.theme-pick { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px; }
-.theme-card { border:2px solid var(--line); border-radius:12px; padding:10px; cursor:pointer; background:var(--surface); text-align:left; }
-.theme-card[aria-pressed="true"] { border-color:var(--accent); }
-.swatches { display:flex; height:30px; border-radius:6px; overflow:hidden; margin-bottom:8px; }
+/* Edition picker */
+.editions { display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:14px; }
+.ed { border:2px solid var(--line); border-radius:14px; padding:0; overflow:hidden; cursor:pointer; background:var(--surface); text-align:left; }
+.ed[aria-pressed="true"] { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
+.ed-prev { position:relative; height:120px; display:flex; align-items:flex-end; gap:10px; padding:12px; }
+.ed-prev .mc { width:46px; aspect-ratio:2/3; border-radius:4px; box-shadow:0 4px 10px rgba(0,0,0,.25); display:flex; align-items:center; justify-content:center; text-align:center; font-size:6px; padding:4px; line-height:1.1; font-weight:700; }
+.ed-prev .motif { position:absolute; right:-6px; top:-6px; width:110px; height:110px; background-repeat:no-repeat; background-size:contain; }
+.ed-prev .mt { position:relative; font-size:1.05rem; line-height:1.1; }
+.ed-meta { padding:10px 12px 12px; }
+.ed-meta b { display:block; font-size:.9rem; }
+.ed-meta small { color:var(--muted); font-size:.75rem; }
+.swatches { display:flex; height:8px; border-radius:99px; overflow:hidden; margin-top:8px; }
 .swatches span { flex:1; }
-.theme-card b { display:block; font-size:.88rem; }
-.theme-card small { color:var(--muted); font-size:.74rem; }
-
-/* Banner */
-.banner { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; background:var(--wk-bg); color:var(--wk-ink); border-radius:12px; padding:10px 16px; margin-bottom:18px; font-size:.9rem; font-weight:500; }
-.banner .btn { background:var(--surface); color:var(--ink); }
 
 /* Dialog */
-dialog { border:0; border-radius:16px; padding:0; width:min(680px, 94vw); max-height:90vh; background:var(--surface); color:var(--ink); box-shadow:0 20px 60px rgba(0,0,0,.35); }
-dialog::backdrop { background:rgba(10,15,20,.45); }
-.dlg-head { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:18px 22px 8px; }
-.dlg-body { padding:8px 22px 18px; overflow:auto; max-height:calc(90vh - 140px); }
-.dlg-foot { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; padding:12px 22px 18px; border-top:1px solid var(--line); }
+dialog { border:0; border-radius:18px; padding:0; width:min(700px,94vw); max-height:92vh; background:var(--surface); color:var(--ink); box-shadow:0 20px 60px rgba(0,0,0,.35); }
+dialog.wide { width:min(920px,96vw); }
+dialog::backdrop { background:rgba(10,15,20,.5); }
+.dlg-head { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:20px 24px 8px; }
+.dlg-body { padding:8px 24px 18px; overflow:auto; max-height:calc(92vh - 150px); }
+.dlg-foot { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; padding:12px 24px 20px; border-top:1px solid var(--line); }
 .tabs { display:flex; gap:6px; margin-bottom:12px; }
 .tabs button[aria-selected="true"] { background:var(--accent-soft); border-color:var(--accent-soft); }
 .hint { font-size:.8rem; color:var(--muted); }
+.qg { display:grid; grid-template-columns:1fr 220px; gap:20px; align-items:start; }
+.qg canvas { width:100%; height:auto; border-radius:10px; box-shadow:0 8px 24px rgba(0,0,0,.2); background:var(--surface-2); }
+
+/* Celebration stamp */
+.celebrate { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none; z-index:60; }
+.celebrate .stamp { display:flex; flex-direction:column; align-items:center; gap:10px; background:var(--surface); color:var(--ink); border:2px solid var(--accent); border-radius:22px; padding:22px 30px; box-shadow:0 18px 50px rgba(0,0,0,.3); animation:pop 1.9s ease forwards; text-align:center; }
+.celebrate .stamp svg { width:74px; height:74px; animation:spin-in .7s ease; }
+.celebrate .stamp b { font-family:var(--display); font-weight:var(--display-weight); font-size:1.35rem; }
+.celebrate .stamp.big svg { width:110px; height:110px; }
+.celebrate .stamp.big b { font-size:1.8rem; }
+@keyframes pop { 0% { transform:scale(.6); opacity:0; } 14% { transform:scale(1.04); opacity:1; } 22% { transform:scale(1); } 80% { opacity:1; } 100% { opacity:0; transform:translateY(-12px); } }
+@keyframes spin-in { from { transform:rotate(-40deg) scale(.4); } to { transform:none; } }
 
 /* Toast */
-.toast { position:fixed; bottom:22px; left:50%; transform:translateX(-50%); background:var(--ink); color:var(--bg); padding:10px 18px; border-radius:99px; font-weight:600; font-size:.88rem; opacity:0; pointer-events:none; transition:opacity .2s; z-index:50; }
+.toast { position:fixed; bottom:22px; left:50%; transform:translateX(-50%); background:var(--ink); color:var(--bg); padding:10px 18px; border-radius:99px; font-weight:600; font-size:.88rem; opacity:0; pointer-events:none; transition:opacity .2s; z-index:70; }
 .toast.show { opacity:1; }
 
 /* Responsive */
-@media (max-width: 960px) { .g4 { grid-template-columns:repeat(2,minmax(0,1fr)); } .g3 { grid-template-columns:1fr; } }
-@media (max-width: 780px) {
+@media (max-width:1000px) { .g4 { grid-template-columns:repeat(2,minmax(0,1fr)); } .g3 { grid-template-columns:1fr; } .timeline { grid-template-columns:repeat(3,1fr); } }
+@media (max-width:780px) {
   .shell { grid-template-columns:1fr; }
-  .side { position:static; height:auto; flex-direction:row; flex-wrap:wrap; align-items:center; padding:12px 14px; gap:10px; border-right:0; border-bottom:1px solid var(--line); }
+  .side { position:static; height:auto; padding:14px; gap:10px; border-right:0; border-bottom:1px solid var(--line); }
   .nav-group { flex-direction:row; flex-wrap:wrap; }
-  .nav-label, .side-foot, .nav-btn.soon { display:none; }
-  .brand { font-size:1.15rem; width:100%; }
-  .g2, .form-grid { grid-template-columns:1fr; }
-  .fu { grid-template-columns:1fr; }
+  .nav-label, .side-foot, .soon-line { display:none; }
+  .g2, .form-grid, .qg { grid-template-columns:1fr; }
+  .hero { grid-template-columns:96px 1fr; gap:16px; } .hero .cover { width:96px; font-size:13px; }
+  .fu { grid-template-columns:auto 1fr; } .fu .row { grid-column:2; }
+  .start { grid-template-columns:1fr; }
+  .band::after { width:140px; height:140px; opacity:.5; }
+  .band h1, .band .countdown, .band .sub { padding-right:0; }
+  .timeline { grid-template-columns:repeat(2,1fr); }
+  .shelf-wrap { grid-template-columns:1fr; }
 }
-@media (max-width: 480px) { .g4 { grid-template-columns:1fr; } }
-@media print { .side, .topbar, .banner, .btn { display:none !important; } .shell { display:block; } }
-@media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
+@media (max-width:480px) { .g4 { grid-template-columns:1fr 1fr; } }
+@media print { .side, .strip, .btn { display:none !important; } .shell { display:block; } }
+@media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
 </style>
 </head>
 <body>
 <div class="shell">
   <aside class="side" aria-label="Main">
-    <div class="brand">Author Dashboard<small>Plot Point Studios</small></div>
-    <nav class="nav-group" id="nav" aria-label="ARC Team"></nav>
-    <div class="side-foot"><span class="wordmark">plotpoint</span><p style="margin-top:8px">Your data stays in this browser. Back it up from Settings.</p></div>
+    <div class="brand">The Launch Room<small>by Plot Point Studios</small></div>
+    <div id="bookBlock"></div>
+    <nav class="nav-group" id="nav" aria-label="Sections"></nav>
+    <div class="side-foot"><p>Your data stays in this browser. Back it up from Settings.</p><span class="wordmark">plotpoint</span></div>
   </aside>
   <main class="main" id="main" tabindex="-1"></main>
 </div>
 <dialog id="modal" aria-labelledby="dlg-title"></dialog>
+<div class="celebrate" id="celebrate" role="status" aria-live="polite"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="importFile" accept="application/json,.json" hidden>
+<input type="file" id="coverFile" accept="image/*" hidden>
 
 <script>
 (() => {
 'use strict';
-
 /* ================= Constants ================= */
 const KEY = 'pps-author-dashboard-v1';
 const STATUSES = ['Applied','Approved','Copy Sent','Reading','Finished','Reviewed','Declined','No Response'];
@@ -255,13 +348,6 @@ const DEFAULT_LISTS = {
   delivery:['BookFunnel','StoryOrigin','Booksprout','NetGalley','Email Attachment','Mailed Print'],
   platform:['Goodreads','Amazon','BookBub','StoryGraph','Barnes & Noble','Kobo','Apple Books','Instagram','TikTok','Blog']
 };
-const THEMES = [
-  { id:'linen', name:'Quiet Linen', note:'Soft neutral, any genre', sw:['#F7F3EC','#E6DCCB','#A9B8A6','#E8CFC6','#2F3437'] },
-  { id:'core', name:'Plot Point Core', note:'Bright and clean', sw:['#FFFFFF','#97CCC0','#E8CD66','#14545B','#F39914'] },
-  { id:'eclipse', name:'Eclipse', note:'Dark romance', sw:['#0A1128','#303A52','#6C5B7B','#C1A2A6','#E4E0CA'] },
-  { id:'wax', name:'Wax & Wick', note:'Dark academia', sw:['#2B2724','#C9B28E','#D9A441','#6E1F24','#F1E8D6'] },
-  { id:'starlight', name:'Starlight Quill', note:'Romantasy', sw:['#22332A','#2E4858','#B08A4B','#A46A76','#E3DBD2'] }
-];
 const VIEWS = [
   { id:'today', label:'Today' },
   { id:'dashboard', label:'Dashboard' },
@@ -339,7 +425,7 @@ function load() {
     if (raw) { const s = JSON.parse(raw); if (s && s.books && Object.keys(s.books).length) return s; }
   } catch (e) { /* fall through to sample */ }
   const b = sampleBook();
-  return { version:1, theme:'linen', activeBook:b.id, books:{ [b.id]:b }, welcomed:false };
+  return { version:1, theme:'core', activeBook:b.id, books:{ [b.id]:b }, welcomed:false };
 }
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify(state)); }
@@ -572,110 +658,221 @@ ${draft.body}`;
 
 /* ================= Rendering ================= */
 const $ = s => document.querySelector(s);
+
+/* ================= Editions (skins) ================= */
+const star = (x, y, r) => `M${x} ${y - r}L${x + r * .26} ${y - r * .26}L${x + r} ${y}L${x + r * .26} ${y + r * .26}L${x} ${y + r}L${x - r * .26} ${y + r * .26}L${x - r} ${y}L${x - r * .26} ${y - r * .26}Z`;
+const SVG = inner => `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'>${inner}</svg>`;
+const sealPts = (cx, cy, r1, r2, n) => Array.from({ length:n * 2 }, (_, i) => { const a = Math.PI * i / n, r = i % 2 ? r1 : r2; return `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`; }).join(' ');
+const flower = (petal, center) => `<svg viewBox='0 0 100 100' aria-hidden='true'>${[0,60,120,180,240,300].map(a => `<ellipse cx='50' cy='27' rx='13' ry='22' fill='${petal}' transform='rotate(${a} 50 50)'/>`).join('')}<circle cx='50' cy='50' r='13' fill='${center}'/></svg>`;
+const starBurst = (c1, c2) => `<svg viewBox='0 0 100 100' aria-hidden='true'><path d='${star(50, 50, 38)}' fill='${c1}'/><path d='${star(18, 20, 9)}' fill='${c2}'/><path d='${star(84, 78, 7)}' fill='${c2}'/><path d='${star(86, 18, 5)}' fill='${c2}'/></svg>`;
+const seal = (c, ring, mark) => `<svg viewBox='0 0 100 100' aria-hidden='true'><polygon points='${sealPts(50, 50, 44, 48, 18)}' fill='${c}'/><circle cx='50' cy='50' r='33' fill='none' stroke='${ring}' stroke-width='2.5'/><path d='${star(50, 50, 18)}' fill='${mark}'/></svg>`;
+
+const SKINS = {
+  core: {
+    name:'Plot Point Core', ed:'Signature Edition', note:'Bright, botanical, clean', team:'Your early readers',
+    font:'Playfair Display', fw:700, sw:['#FFFFFF','#97CCC0','#E8CD66','#14545B','#F39914'],
+    spines:['#97CCC0','#14545B','#E8CD66','#F39914','#4F8F86'],
+    prev:{ bg:'#97CCC0', ink:'#08242B', cover:'#14545B', coverInk:'#FFFFFF' },
+    qc:{ bg:'#97CCC0', ink:'#08242B', accent:'#14545B', frame:'#FFFFFF' },
+    motif:SVG(`<g fill='none' stroke='#14545B' stroke-width='2.4' stroke-linecap='round'><path d='M130 205C125 160 140 120 172 84'/><path d='M98 205C96 172 84 146 56 124'/><path d='M160 205C162 180 176 160 196 150'/></g><g fill='#FFFFFF'><path d='M138 150q-26-6-34-26q24 2 34 26z'/><path d='M150 120q24-10 36-32q-28 4-36 32z'/><path d='M90 170q-30 2-44-16q26-6 44 16z'/><path d='M168 182q20-16 26-40q-24 12-26 40z'/></g>${[[172,82],[55,122]].map(([x,y]) => [0,72,144,216,288].map(a => `<ellipse cx='${x}' cy='${y - 8}' rx='5' ry='8' fill='#FFFFFF' transform='rotate(${a} ${x} ${y})'/>`).join('') + `<circle cx='${x}' cy='${y}' r='5' fill='#E8CD66'/>`).join('')}`),
+    symbol:flower('#97CCC0', '#E8CD66')
+  },
+  linen: {
+    name:'Quiet Linen', ed:'Linen Edition', note:'Soft neutral, any genre', team:'Your early readers',
+    font:'Cormorant Garamond', fw:600, sw:['#F7F3EC','#E6DCCB','#A9B8A6','#E8CFC6','#2F3437'],
+    spines:['#A9B8A6','#E8CFC6','#5F7360','#CDBFA5','#2F3437'],
+    prev:{ bg:'#DDE5D8', ink:'#2F3437', cover:'#5F7360', coverInk:'#FFFFFF' },
+    qc:{ bg:'#F7F3EC', ink:'#2F3437', accent:'#5F7360', frame:'#A9B8A6' },
+    motif:SVG(`<g fill='none' stroke='#5F7360' stroke-width='2' stroke-linecap='round' opacity='.8'><path d='M120 205C118 150 140 110 180 70'/><path d='M126 160q-30-4-40-28q28 2 40 28z'/><path d='M134 130q22-14 28-40q-26 10-28 40z'/><path d='M150 104q-26-10-30-36q24 8 30 36z'/><path d='M122 186q26-4 40-24q-28 0-40 24z'/></g><g fill='#E8CFC6'><circle cx='180' cy='70' r='8'/><circle cx='86' cy='132' r='6'/><circle cx='162' cy='162' r='5'/></g>`),
+    symbol:flower('#E8CFC6', '#A9B8A6')
+  },
+  eclipse: {
+    name:'Eclipse', ed:'Dark Romance Edition', note:'Midnight, rose, ivory', team:'Your coven of early readers',
+    font:'Playfair Display', fw:600, sw:['#0A1128','#303A52','#6C5B7B','#C1A2A6','#E4E0CA'],
+    spines:['#6C5B7B','#C1A2A6','#A09894','#E4E0CA','#4A3F5C'],
+    prev:{ bg:'#141C36', ink:'#E4E0CA', cover:'#6C5B7B', coverInk:'#E4E0CA' },
+    qc:{ bg:'#0A1128', ink:'#E4E0CA', accent:'#C1A2A6', frame:'#6C5B7B' },
+    motif:SVG(`<path d='M150 52A46 46 0 1 0 192 120A37 37 0 1 1 150 52Z' fill='#C1A2A6'/><g fill='#E4E0CA'><path d='${star(96, 70, 9)}'/><path d='${star(120, 150, 6)}'/><path d='${star(70, 130, 4)}'/><path d='${star(180, 180, 5)}'/><path d='${star(110, 30, 4)}'/></g><g fill='#6C5B7B'><circle cx='60' cy='60' r='2.5'/><circle cx='150' cy='190' r='2.5'/><circle cx='90' cy='175' r='2'/></g>`),
+    symbol:starBurst('#C1A2A6', '#E4E0CA')
+  },
+  wax: {
+    name:'Wax & Wick', ed:'Dark Academia Edition', note:'Candlelight and oxblood', team:'Your secret society of early readers',
+    font:'EB Garamond', fw:600, sw:['#2B2724','#C9B28E','#D9A441','#6E1F24','#F1E8D6'],
+    spines:['#6E1F24','#C9B28E','#2B2724','#D9A441','#8A6E4B'],
+    prev:{ bg:'#2B2724', ink:'#F1E8D6', cover:'#6E1F24', coverInk:'#F1E8D6' },
+    qc:{ bg:'#2B2724', ink:'#F1E8D6', accent:'#D9A441', frame:'#8E2A30' },
+    motif:SVG(`<ellipse cx='153' cy='72' rx='20' ry='26' fill='#D9A441' opacity='.18'/><rect x='140' y='96' width='26' height='112' rx='3' fill='#C9B28E'/><path d='M140 104q6 10 0 22' fill='none' stroke='#F1E8D6' stroke-width='3' opacity='.5'/><path d='M153 58q13 19 0 34q-13-15 0-34z' fill='#D9A441'/><line x1='153' y1='91' x2='153' y2='98' stroke='#F1E8D6' stroke-width='2'/><polygon points='${sealPts(84, 160, 30, 33, 16)}' fill='#8E2A30'/><circle cx='84' cy='160' r='22' fill='none' stroke='#C76A6F' stroke-width='2'/><path d='${star(84, 160, 11)}' fill='#F1E8D6'/>`),
+    symbol:seal('#6E1F24', '#C76A6F', '#F1E8D6')
+  },
+  starlight: {
+    name:'Starlight Quill', ed:'Romantasy Edition', note:'Forest, gold, starlight', team:'Your fellowship of early readers',
+    font:'Cormorant Garamond', fw:600, sw:['#22332A','#2E4858','#B08A4B','#A46A76','#E3DBD2'],
+    spines:['#B08A4B','#A46A76','#E3DBD2','#6E8F7A','#54484F'],
+    prev:{ bg:'#2E4858', ink:'#E3DBD2', cover:'#375042', coverInk:'#E3DBD2' },
+    qc:{ bg:'#22332A', ink:'#E3DBD2', accent:'#B08A4B', frame:'#A46A76' },
+    motif:SVG(`<g fill='none' stroke='#A46A76' stroke-width='2.2' stroke-linecap='round'><path d='M110 205C112 160 132 126 170 98'/></g><g fill='#6E8F7A'><path d='M118 170q-28-2-38-24q26 0 38 24z'/><path d='M128 144q20-16 24-42q-24 12-24 42z'/><path d='M146 120q-24-8-30-32q24 6 30 32z'/></g><g fill='#E2C48E'><path d='${star(170, 60, 14)}'/><path d='${star(84, 80, 7)}'/><path d='${star(186, 140, 6)}'/><path d='${star(130, 30, 5)}'/><path d='${star(60, 150, 4)}'/></g>`),
+    symbol:starBurst('#B08A4B', '#E3DBD2')
+  }
+};
+const SKIN_IDS = Object.keys(SKINS);
+const motifURL = sk => 'data:image/svg+xml,' + encodeURIComponent(sk.motif).replace(/'/g, '%27').replace(/\(/g, '%28').replace(/\)/g, '%29');
+const skinOf = b => SKINS[b && b.skin] || SKINS.core;
+
+/* ================= Migration & URL edition ================= */
+const urlSkin = new URLSearchParams(location.search).get('skin');
+Object.values(state.books).forEach(x => { if (!SKINS[x.skin]) x.skin = SKINS[state.theme] ? state.theme : 'core'; x.setup.cover = x.setup.cover || ''; });
+if (!state.welcomed && SKINS[urlSkin]) { Object.values(state.books).forEach(x => { x.skin = urlSkin; }); state.theme = urlSkin; }
+
+/* ================= Small helpers ================= */
+const fmtShort = s => { if (!s) return ''; const d = parse(s); const same = d.getFullYear() === new Date().getFullYear();
+  return d.toLocaleDateString(undefined, same ? { month:'short', day:'numeric' } : { month:'short', day:'numeric', year:'numeric' }); };
+const statusClass = s => 's-' + s.toLowerCase().replace(/\s+/g, '-');
+const dueClass = d => d.replace(' ', '-');
+function hexLum(hex) {
+  const v = hex.replace('#', ''); const c = [0, 2, 4].map(i => parseInt(v.slice(i, i + 2), 16) / 255).map(x => x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4));
+  return .2126 * c[0] + .7152 * c[1] + .0722 * c[2];
+}
+const contrast = (a, b) => { const [x, y] = [hexLum(a), hexLum(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
+function avatar(b, r, lg) {
+  const cols = skinOf(b).spines; let h = 0; for (const ch of r.name) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  const bg = cols[h % cols.length]; const fg = contrast(bg, '#FFFFFF') >= contrast(bg, '#111111') ? '#FFFFFF' : '#111111';
+  const ini = r.name.trim().split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase();
+  return `<span class="av${lg ? ' lg' : ''}" style="background:${bg};color:${fg}" aria-hidden="true">${esc(ini)}</span>`;
+}
+function coverHTML(b, cls = '') {
+  const st = b.setup;
+  if (st.cover) return `<div class="cover ${cls}"><img src="${st.cover}" alt="Cover of ${esc(st.title)}"></div>`;
+  return `<div class="cover ${cls}" role="img" aria-label="Placeholder cover for ${esc(st.title)}"><div class="cover-ph"><b>${esc(st.title)}</b>${st.author ? `<small>${esc(st.author)}</small>` : ''}</div></div>`;
+}
+function greeting(b) {
+  const h = new Date().getHours(); const part = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+  return b.setup.author && !b.isSample ? `${part}, ${esc(firstName(b.setup.author))}.` : `${part}.`;
+}
+
+/* ================= Rendering ================= */
 let view = (location.hash || '#today').slice(1);
 let readerFilter = { q:'', status:'' };
+let guideStage = null;
 
 function render() {
-  document.documentElement.setAttribute('data-theme', state.theme);
+  const b = book(), sk = skinOf(b);
+  document.documentElement.setAttribute('data-theme', b.skin);
+  document.documentElement.style.setProperty('--motif', `url("${motifURL(sk)}")`);
   if (!VIEWS.some(v => v.id === view) && view !== 'settings') view = 'today';
-  const b = book();
   const fu = followUps(b);
   const overdue = fu.filter(x => x.f.due === 'Overdue').length;
+  const books = Object.values(state.books);
+  $('#bookBlock').innerHTML = `<div class="book-block">${coverHTML(b)}<div>
+      <label class="sr-only" for="bookSel">Current book</label>
+      <select id="bookSel" data-act="switch-book">${books.map(x => `<option value="${x.id}"${x.id === b.id ? ' selected' : ''}>${esc(x.setup.title)}</option>`).join('')}</select>
+      <button class="linkish" data-act="new-book">+ New book</button></div></div>`;
   $('#nav').innerHTML =
     `<div class="nav-label">ARC Team</div>` +
     VIEWS.map(v => `<button class="nav-btn" data-go="${v.id}" ${view === v.id ? 'aria-current="page"' : ''}>${v.label}${v.id === 'today' && overdue ? `<span class="count" aria-label="${overdue} overdue">${overdue}</span>` : ''}</button>`).join('') +
-    `<div class="nav-label">Coming soon</div>` +
-    SOON.map(s => `<span class="nav-btn soon" aria-disabled="true">${s}<span class="pill-soon">Soon</span></span>`).join('') +
+    `<div class="soon-line" title="${SOON.join(', ')}">✦ More rooms coming soon</div>` +
     `<div class="nav-label">You</div><button class="nav-btn" data-go="settings" ${view === 'settings' ? 'aria-current="page"' : ''}>Settings</button>`;
-
-  const books = Object.values(state.books);
-  const top = `<div class="topbar">
-      <div class="book-switch"><label class="sr-only" for="bookSel">Book</label>
-        <select id="bookSel" data-act="switch-book">${books.map(x => `<option value="${x.id}"${x.id === b.id ? ' selected' : ''}>${esc(x.setup.title)}</option>`).join('')}</select>
-        <button class="btn sm" data-act="new-book">+ New book</button>
-      </div>
-      <div class="sub" style="font-size:.85rem">${new Date().toLocaleDateString(undefined, { weekday:'long', month:'long', day:'numeric' })}</div>
-    </div>` +
-    (b.isSample ? `<div class="banner"><span>You're exploring sample data for Maren Ashby's launch. Click around: nothing here is real.</span><button class="btn sm" data-act="new-book">Start my own book</button></div>` : '');
-
+  const strip = b.isSample && !b.stripHidden ? `<div class="strip"><span>You're exploring sample data for Maren Ashby's launch.</span><button class="linkish" data-act="new-book">Start my own book</button><button class="x" data-act="dismiss-strip" aria-label="Hide this message">✕</button></div>` : '';
   const views = { today:viewToday, dashboard:viewDashboard, readers:viewReaders, reviews:viewReviews, guide:viewGuide, settings:viewSettings };
-  $('#main').innerHTML = top + views[view](b, fu);
+  $('#main').innerHTML = strip + views[view](b, fu);
 }
 
+/* ---------- Today ---------- */
+function actionButtons(r, f, big) {
+  if (f.kind === 'apply') return `<button class="btn ${big ? 'lg' : 'sm'} primary" data-act="approve" data-id="${r.id}">Approve</button><button class="${big ? 'btn lg' : 'linkish'}" data-act="decline" data-id="${r.id}">Decline</button>`;
+  if (f.kind === 'fix') return `<button class="btn ${big ? 'lg' : 'sm'}" data-act="edit-reader" data-id="${r.id}">Open reader</button>`;
+  return `<button class="btn ${big ? 'lg' : 'sm'} primary" data-act="email" data-id="${r.id}" data-key="${f.email}">Write email</button><button class="${big ? 'btn lg' : 'linkish'}" data-act="mark-sent" data-id="${r.id}" data-key="${f.email}">I sent it</button>`;
+}
 function viewToday(b, fu) {
-  const groups = ['Overdue', 'This week', 'To do', 'Later'];
+  const now = fu.filter(x => x.f.due !== 'Later'), later = fu.filter(x => x.f.due === 'Later');
   const n = g => fu.filter(x => x.f.due === g).length;
-  const summary = `${n('Overdue')} overdue, ${n('This week')} due this week, ${n('To do')} on your to-do list.`;
-  const card = ({ r, f }) => {
-    let actions = '';
-    if (f.kind === 'apply') actions = `<button class="btn sm primary" data-act="approve" data-id="${r.id}">Approve</button><button class="btn sm" data-act="decline" data-id="${r.id}">Decline</button>`;
-    else if (f.kind === 'fix') actions = `<button class="btn sm" data-act="edit-reader" data-id="${r.id}">Open reader</button>`;
-    else actions = `<button class="btn sm primary" data-act="email" data-id="${r.id}" data-key="${f.email}">Write email</button><button class="btn sm" data-act="mark-sent" data-id="${r.id}" data-key="${f.email}">I sent it</button>`;
-    return `<div class="fu">
-      <div>
-        <div class="who"><button class="btn ghost" style="padding:0;font-size:1rem;font-weight:700" data-act="edit-reader" data-id="${r.id}">${esc(r.name)}</button></div>
-        <div class="what"><strong>${esc(f.action)}</strong>${f.date ? ` · ${fmt(f.date)}` : ''}${f.email ? ` · <span class="sub">${esc(EMAIL_NAMES[f.email])}</span>` : ''}</div>
-        <div class="meta">${esc(r.status)}${r.handle ? ' · ' + esc(r.handle) : ''}${r.notes ? ' · ' + esc(r.notes) : ''}</div>
-      </div>
-      <div class="row">${actions}</div>
-    </div>`;
-  };
-  const sec = g => {
-    const items = fu.filter(x => x.f.due === g);
-    if (!items.length) return '';
-    const body = items.map(card).join('');
-    if (g === 'Later') return `<details class="card fu-group"><summary>Later (${items.length}): coming up after this week</summary>${body}</details>`;
-    return `<section class="card fu-group"><h3><span class="chip ${g.replace(' ', '-')}">${g}</span> ${items.length} ${items.length === 1 ? 'reader' : 'readers'}</h3>${body}</section>`;
-  };
-  return `<div class="band"><div class="eyebrow">Follow-ups</div><h1>Who to contact today</h1><p class="sub">${summary}</p></div>
-    <div class="stack">${fu.length ? groups.map(sec).join('') : `<div class="card empty"><h3>All caught up</h3><p>Nobody needs a message today. Add readers on the Readers tab and this list fills itself.</p></div>`}</div>
-    <p class="hint" style="margin-top:16px">Overdue first, then due this week, then readers waiting on a copy, an approval, or a thank-you. Tap "I sent it" after each email and the next follow-up date works itself out.</p>`;
+  const head = `<div class="band"><div class="eyebrow">Today in The Launch Room</div><h1>${greeting(b)}</h1>
+    <p class="sub">${now.length ? `${n('Overdue')} overdue, ${n('This week')} due this week, ${n('To do')} on your to-do list.` : 'Nothing needs you today.'}</p></div>`;
+  if (!now.length) {
+    const quotes = b.reviews.filter(v => v.quote && v.okQuote);
+    const q = quotes.length ? quotes[new Date().getDate() % quotes.length] : null;
+    const who = q ? (b.readers.find(r => r.id === q.readerId) || {}).name : '';
+    return head + `<div class="card done-card"><div style="width:70px;margin:0 auto">${skinOf(b).symbol}</div><h2>Done for today</h2>
+      ${q ? `<p class="quote">“${esc(q.quote)}”</p><p class="quote-by">${esc(who)} · ${esc(q.platform)}</p>` : `<p class="sub">Add readers on the Readers tab and this page fills itself.</p>`}
+      ${later.length ? `<p class="hint" style="margin-top:14px">${later.length} follow-up${later.length === 1 ? '' : 's'} coming up after this week.</p>` : ''}</div>`;
+  }
+  const first = now[0], { r, f } = first;
+  let preview = '';
+  if (f.email) {
+    const e = buildEmail(f.email, emailCtx(b, r));
+    const para = e.body.split('\n\n')[1] || '';
+    preview = `<div class="preview"><b>${esc(e.subject)}</b>${esc(para)}</div>`;
+  }
+  const startCard = `<section class="card start" aria-label="Start here">${avatar(b, r, true)}<div>
+      <div class="eyebrow">Start here · <span class="chip ${dueClass(f.due)}">${f.due}</span></div>
+      <p class="name">${esc(r.name)}</p>
+      <div><strong>${esc(f.action)}</strong>${f.date ? ` · ${fmtShort(f.date)}` : ''}${f.email ? ` · <span class="sub">${esc(EMAIL_NAMES[f.email])}</span>` : ''}</div>
+      ${r.notes ? `<div class="hint">${esc(r.notes)}</div>` : ''}
+      ${preview}<div class="row">${actionButtons(r, f, true)}</div></div></section>`;
+  const rest = now.slice(1);
+  const row = ({ r, f }) => `<div class="fu">${avatar(b, r)}<div>
+      <div class="who"><button class="linkish" style="color:var(--ink);text-decoration:none;font-size:.98rem;font-weight:700" data-act="edit-reader" data-id="${r.id}">${esc(r.name)}</button></div>
+      <div class="meta"><strong style="color:var(--ink)">${esc(f.action)}</strong>${f.date ? ' · ' + fmtShort(f.date) : ''} · ${esc(r.status)}${r.notes ? ' · ' + esc(r.notes) : ''}</div></div>
+      <div class="row">${actionButtons(r, f, false)}</div></div>`;
+  const groups = ['Overdue', 'This week', 'To do'].map(g => { const items = rest.filter(x => x.f.due === g); if (!items.length) return '';
+    return `<div style="margin-top:14px"><h3 class="group-title"><span class="chip ${dueClass(g)}">${g}</span> ${items.length}</h3>${items.map(row).join('')}</div>`; }).join('');
+  return head + `<div class="stack">${startCard}
+    ${rest.length ? `<section class="card"><div class="eyebrow">Then</div>${groups}</section>` : ''}
+    ${later.length ? `<details class="card"><summary>Later: ${later.length} coming up after this week</summary>${later.map(row).join('')}</details>` : ''}</div>`;
 }
 
+/* ---------- Dashboard ---------- */
 function bars(rows) {
   const max = Math.max(1, ...rows.map(r => r[1]));
   return `<div class="bars">${rows.map(([k, v]) => `<span>${esc(k)}</span><span class="track" aria-hidden="true"><span style="width:${(v / max) * 100}%"></span></span><span class="n">${v}</span>`).join('')}</div>`;
 }
-
-function viewDashboard(b, fu) {
-  const st = b.setup, t = today();
+function shelf(b) {
+  const goal = Math.max(1, +b.setup.goal || 1), revs = b.reviews.length, cols = skinOf(b).spines;
+  const per = Math.ceil(goal / 40), n = Math.ceil(goal / per), filled = Math.min(n, Math.floor(revs / per));
+  let html = '';
+  for (let i = 0; i < n; i++) {
+    const h = 74 + (i * 37) % 30, w = 15 + (i * 53) % 9, on = i < filled;
+    html += `<span class="spine ${on ? 'on' : 'off'}" style="height:${h}px;width:${w}px;${on ? `background:${cols[(i * 3) % cols.length]}` : ''}"></span>`;
+  }
+  return `<div class="shelf" role="img" aria-label="${revs} of ${goal} reviews">${html}</div><div class="shelf-board"></div>` +
+    (per > 1 ? `<p class="hint" style="margin:6px 0 0">Each book is ${per} reviews.</p>` : '');
+}
+function countdownLine(b) {
+  const st = b.setup, T = `<em>${esc(st.title)}</em>`;
+  if (!st.launch) return `Add your launch date in Settings to start the countdown for ${T}.`;
+  const d = daysBetween(today(), st.launch);
+  if (d > 1) return `<span class="num">${d}</span> days until ${T} meets the world`;
+  if (d === 1) return `${T} meets the world tomorrow`;
+  if (d === 0) return `Today's the day. ${T} is out in the world`;
+  return `${T} has been out in the world for <span class="num">${-d}</span> day${d === -1 ? '' : 's'}`;
+}
+function viewDashboard(b) {
+  const st = b.setup;
   const active = b.readers.filter(r => r.status !== 'Declined');
   const applied = b.readers.filter(r => r.status === 'Applied').length;
   const sent = b.readers.filter(r => r.dateSent);
   const dl = sent.filter(r => r.downloaded).length;
-  const revs = b.reviews.length;
-  const goal = +st.goal || 0;
+  const revs = b.reviews.length, goal = +st.goal || 0;
   const pct = goal ? Math.min(100, Math.round(revs / goal * 100)) : 0;
-  const reviewedReaders = sent.filter(r => reviewCount(b, r.id) > 0).length;
-  const rate = sent.length ? Math.round(reviewedReaders / sent.length * 100) : 0;
-  const overdue = fu.filter(x => x.f.due === 'Overdue').length;
-  const week = fu.filter(x => x.f.due === 'This week').length;
+  const rate = sent.length ? Math.round(sent.filter(r => reviewCount(b, r.id) > 0).length / sent.length * 100) : 0;
   const rated = b.reviews.filter(v => v.stars);
   const avg = rated.length ? (rated.reduce((s, v) => s + +v.stars, 0) / rated.length).toFixed(1) : '–';
-  let dtl = '–', dtlNote = 'Add your launch date in Settings';
-  if (st.launch) {
-    const d = daysBetween(t, st.launch);
-    dtl = d >= 0 ? d : Math.abs(d);
-    dtlNote = d > 0 ? fmtLong(st.launch) : d === 0 ? "It's launch day!" : `days since launch (${fmt(st.launch)})`;
-  }
-  const stat = (label, value, note) => `<div class="card stat"><div class="label">${label}</div><div class="value">${value}</div><div class="note">${note}</div></div>`;
-  const count = (key, list) => list.map(k => [k, b.readers.filter(r => r[key] === k).length]);
+  const stat = (label, value, note) => `<div class="card stat"><div class="label">${label}</div><div class="value num">${value}</div><div class="note">${note}</div></div>`;
   const platforms = b.lists.platform.map(p => [p, b.reviews.filter(v => v.platform === p).length]).filter(x => x[1] > 0);
-  const sources = count('source', b.lists.source).filter(x => x[1] > 0);
-  return `<div class="band"><div class="eyebrow">Dashboard</div><h1>${esc(st.title)}</h1><p class="sub">${st.author ? 'by ' + esc(st.author) : ''}${st.genre ? ' · ' + esc(st.genre) : ''}</p></div>
-  <div class="grid g4">
-    ${stat(st.launch && daysBetween(t, st.launch) < 0 ? 'Since launch' : 'Days to launch', dtl, dtlNote)}
+  const sources = b.lists.source.map(k => [k, b.readers.filter(r => r.source === k).length]).filter(x => x[1] > 0);
+  return `<div class="band"><div class="hero">${coverHTML(b)}<div>
+      <div class="eyebrow">Dashboard</div>
+      <p class="countdown">${countdownLine(b)}</p>
+      <p class="sub">${st.author ? 'by ' + esc(st.author) : ''}${st.genre ? ' · ' + esc(st.genre) : ''}${st.launch ? ' · Launch ' + fmtLong(st.launch) : ''}</p>
+      ${st.cover ? '' : `<button class="btn sm" style="margin-top:12px" data-act="upload-cover">Add your cover</button>`}
+    </div></div></div>
+  <section class="card"><div class="shelf-wrap"><div><div class="spread"><h3 style="margin:0">Your review shelf</h3><span class="hint">Every review fills a book</span></div>
+    <div style="margin-top:12px">${shelf(b)}</div></div>
+    <div class="goal-num"><span class="num">${revs}<span class="sub" style="font-size:.5em"> / ${goal}</span></span><span class="sub">${pct}% of your goal</span></div></div></section>
+  <div class="grid g4" style="margin-top:16px">
     ${stat('ARC readers', active.length, `${applied} waiting for approval`)}
     ${stat('Copies sent', sent.length, `${dl} downloads confirmed`)}
-    ${stat('Reviews posted', revs, `Goal: ${goal} reviews`)}
-    ${stat('Review goal', pct + '%', 'reached so far')}
     ${stat('Review rate', rate + '%', 'of readers with a copy have reviewed')}
-    ${stat('Follow-ups overdue', overdue, `${week} more due this week`)}
     ${stat('Average rating', avg, 'stars across all platforms')}
-  </div>
-  <div class="card" style="margin-top:16px">
-    <div class="spread"><strong>Review goal</strong><span class="sub">${revs} of ${goal}</span></div>
-    <div class="goalbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="Review goal progress"><span style="width:${pct}%"></span></div>
   </div>
   <div class="grid g3" style="margin-top:16px">
     <div class="card"><h3>Reader pipeline</h3>${bars(STATUSES.map(s => [s, b.readers.filter(r => r.status === s).length]))}</div>
@@ -684,6 +881,7 @@ function viewDashboard(b, fu) {
   </div>`;
 }
 
+/* ---------- Readers ---------- */
 function viewReaders(b) {
   const q = readerFilter.q.toLowerCase();
   const list = b.readers.filter(r => (!readerFilter.status || r.status === readerFilter.status) &&
@@ -691,76 +889,86 @@ function viewReaders(b) {
   const rows = list.map(r => {
     const f = nextFollowUp(b, r);
     return `<tr class="click" data-act="edit-reader" data-id="${r.id}">
-      <td><strong>${esc(r.name)}</strong><div class="hint">${esc(r.handle || r.email)}</div></td>
-      <td data-stop><label class="sr-only" for="st-${r.id}">Status for ${esc(r.name)}</label><select id="st-${r.id}" data-act="quick-status" data-id="${r.id}">${opts(STATUSES, r.status)}</select></td>
+      <td><div class="who-cell">${avatar(b, r)}<div><strong>${esc(r.name)}</strong><div class="hint">${esc(r.handle || r.email)}</div></div></div></td>
+      <td data-stop><label class="sr-only" for="st-${r.id}">Status for ${esc(r.name)}</label><select id="st-${r.id}" class="pill-select ${statusClass(r.status)}" data-act="quick-status" data-id="${r.id}">${opts(STATUSES, r.status)}</select></td>
       <td>${esc(r.source)}</td><td>${esc(r.format)}</td>
-      <td>${fmt(r.dateSent)}</td><td>${fmt(r.lastContacted)}</td>
-      <td>${f ? `${esc(f.action)} <span class="chip ${f.due.replace(' ', '-')}">${f.due}</span>` : '<span class="sub">Nothing due</span>'}</td>
-      <td>${reviewCount(b, r.id)}</td>
-    </tr>`;
+      <td class="nw">${fmtShort(r.dateSent)}</td><td class="nw">${fmtShort(r.lastContacted)}</td>
+      <td>${f ? `<div>${esc(f.action)}</div><span class="chip ${dueClass(f.due)}">${f.due}</span>` : '<span class="sub">Nothing due</span>'}</td>
+      <td class="num">${reviewCount(b, r.id)}</td></tr>`;
   }).join('');
-  return `<div class="band"><div class="eyebrow">ARC readers</div><h1>Your team</h1><p class="sub">${b.readers.length} readers. Click anyone to see or edit everything about them.</p></div>
+  return `<div class="page-head"><div><div class="eyebrow">ARC readers</div><h1>${esc(skinOf(b).team)}</h1><p class="sub">${b.readers.length} readers. Click anyone to see or edit everything about them.</p></div>
+    <div class="row"><button class="btn" data-act="export-csv">Export CSV</button><button class="btn primary" data-act="add-reader">+ Add reader</button></div></div>
   <div class="card">
-    <div class="spread" style="margin-bottom:12px">
-      <div class="row" style="flex:1">
-        <label class="sr-only" for="rq">Search readers</label>
-        <input type="search" id="rq" placeholder="Search name, email, handle, notes" value="${esc(readerFilter.q)}" data-act="filter-q" style="max-width:300px">
-        <label class="sr-only" for="rs">Filter by status</label>
-        <select id="rs" data-act="filter-status" style="max-width:180px">${opts(STATUSES, readerFilter.status, 'All statuses')}</select>
-      </div>
-      <div class="row"><button class="btn" data-act="export-csv">Export CSV</button><button class="btn primary" data-act="add-reader">+ Add reader</button></div>
+    <div class="row" style="margin-bottom:12px">
+      <label class="sr-only" for="rq">Search readers</label>
+      <input type="search" id="rq" placeholder="Search name, email, handle, notes" value="${esc(readerFilter.q)}" data-act="filter-q" style="max-width:300px">
+      <label class="sr-only" for="rs">Filter by status</label>
+      <select id="rs" data-act="filter-status" style="max-width:180px">${opts(STATUSES, readerFilter.status, 'All statuses')}</select>
     </div>
     <div class="table-wrap"><table>
-      <thead><tr><th>Reader</th><th>Status</th><th>Source</th><th>Format</th><th>Sent</th><th>Last contacted</th><th>Next action</th><th>Reviews</th></tr></thead>
+      <thead><tr><th>Reader</th><th>Status</th><th>Source</th><th>Format</th><th>Sent</th><th>Last contact</th><th>Next action</th><th>Reviews</th></tr></thead>
       <tbody>${rows || `<tr><td colspan="8" class="empty">${b.readers.length ? 'No readers match.' : 'No readers yet. Add your first one.'}</td></tr>`}</tbody>
     </table></div>
   </div>`;
 }
 
+/* ---------- Reviews ---------- */
 function viewReviews(b) {
   const name = id => (b.readers.find(r => r.id === id) || {}).name || 'Unknown reader';
   const sorted = [...b.reviews].sort((a, c) => (c.date || '').localeCompare(a.date || ''));
   const quotes = b.reviews.filter(v => v.quote && v.okQuote);
   const rows = sorted.map(v => `<tr class="click" data-act="edit-review" data-id="${v.id}">
-      <td>${fmt(v.date)}</td><td><strong>${esc(name(v.readerId))}</strong></td><td>${esc(v.platform)}</td>
+      <td class="nw">${fmtShort(v.date)}</td><td><strong>${esc(name(v.readerId))}</strong></td><td>${esc(v.platform)}</td>
       <td class="stars" aria-label="${v.stars || 0} stars">${starStr(+v.stars)}</td>
       <td>${v.link ? `<a href="${esc(v.link)}" target="_blank" rel="noopener" data-stop>Open</a>` : ''}</td>
-      <td>${esc(v.quote)}</td><td>${v.okQuote ? 'Yes' : 'Not yet'}</td></tr>`).join('');
-  return `<div class="band"><div class="eyebrow">Review log</div><h1>Every review, one place</h1><p class="sub">One row per review link. A reader who posts on three platforms gets three rows.</p></div>
-  <div class="card">
-    <div class="spread" style="margin-bottom:12px"><strong>${b.reviews.length} reviews logged</strong><button class="btn primary" data-act="add-review" ${b.readers.length ? '' : 'disabled title="Add a reader first"'}>+ Log a review</button></div>
+      <td>${esc(v.quote)}</td><td>${v.okQuote ? 'Yes' : '<span class="sub">Not yet</span>'}</td></tr>`).join('');
+  return `<div class="page-head"><div><div class="eyebrow">Review log</div><h1>Every review, one place</h1><p class="sub">One row per review link. A reader who posts on three platforms gets three rows.</p></div>
+    <button class="btn primary" data-act="add-review" ${b.readers.length ? '' : 'disabled title="Add a reader first"'}>+ Log a review</button></div>
+  <h2>Quote wall</h2>
+  <p class="sub">Lines your reviewers said yes to sharing. Turn one into a ready-to-post graphic in a click.</p>
+  <div class="grid g3">${quotes.length ? quotes.map(v => `<div class="card"><div class="stars" aria-label="${v.stars} stars">${starStr(+v.stars)}</div><p class="quote">“${esc(v.quote)}”</p>
+    <p class="quote-by">${esc(name(v.readerId))} · ${esc(v.platform)}</p>
+    <div class="row"><button class="btn sm primary" data-act="quote-graphic" data-id="${v.id}">Make a graphic</button><button class="btn sm" data-act="copy-quote" data-id="${v.id}">Copy text</button></div></div>`).join('')
+    : '<div class="card empty" style="grid-column:1/-1">No approved quotes yet. Tick "OK to quote" once a reviewer says yes.</div>'}</div>
+  <div class="card" style="margin-top:22px">
+    <div class="spread" style="margin-bottom:8px"><h3 style="margin:0">${b.reviews.length} reviews logged</h3></div>
     <div class="table-wrap"><table>
       <thead><tr><th>Date</th><th>Reader</th><th>Platform</th><th>Stars</th><th>Link</th><th>Quotable line</th><th>OK to quote</th></tr></thead>
-      <tbody>${rows || '<tr><td colspan="7" class="empty">No reviews yet. They will show up here as you log them.</td></tr>'}</tbody>
+      <tbody>${rows || '<tr><td colspan="7" class="empty">No reviews yet. They show up here as you log them.</td></tr>'}</tbody>
     </table></div>
-  </div>
-  <h2 style="margin-top:28px">Quote wall</h2>
-  <p class="sub">Lines your reviewers said yes to sharing. Copy one into a graphic, a newsletter, or your sales page.</p>
-  <div class="grid g3">${quotes.length ? quotes.map(v => `<div class="card"><p class="quote">“${esc(v.quote)}”</p><div class="spread"><span class="quote-by">${esc(name(v.readerId))} · ${esc(v.platform)}</span><button class="btn sm" data-act="copy-quote" data-id="${v.id}">Copy</button></div></div>`).join('') : '<div class="card empty" style="grid-column:1/-1">No approved quotes yet. Tick "OK to quote" once a reviewer says yes.</div>'}</div>`;
+  </div>`;
 }
 
+/* ---------- Guide ---------- */
+const STAGE_SHORT = ['Recruit', 'Deliver', 'While they read', 'Launch week', 'After launch'];
+function currentStage(b) {
+  const st = b.setup; if (!st.launch) return 0;
+  const d = daysBetween(today(), st.launch);
+  if (d > 42) return 0; if (d > 28) return 1; if (d > 3) return 2; if (d >= -(+st.last || 3)) return 3; return 4;
+}
 function viewGuide(b) {
-  let i = 0;
-  const done = Object.values(b.checklist).filter(Boolean).length;
-  const total = CHECKLIST.reduce((s, x) => s + x.steps.length, 0);
-  const stages = CHECKLIST.map(sg => `<div class="stage"><div class="stage-title">${esc(sg.stage)}</div>${sg.steps.map(s => {
-    const k = 'c' + (i++); const on = !!b.checklist[k];
-    return `<label class="step${on ? ' done' : ''}"><input type="checkbox" data-act="check" data-k="${k}"${on ? ' checked' : ''}><span>${esc(s)}</span></label>`;
-  }).join('')}</div>`).join('');
-  const c = emailCtx(b, null);
-  const scripts = ['1','2','3','3n','4','4s','5','6'].map(k => {
-    const e = buildEmail(k, c);
-    return `<details class="card"><summary>${esc(EMAIL_NAMES[k])}</summary><div style="margin-top:12px"><p><strong>Subject:</strong> ${esc(e.subject)}</p><div class="script">${esc(e.body)}</div><div class="row" style="margin-top:10px"><button class="btn sm" data-act="copy-script" data-key="${k}">Copy email</button><button class="btn sm" data-act="email" data-key="${k}">Draft with Claude</button></div></div></details>`;
+  const cur = currentStage(b); const sel = guideStage ?? cur;
+  let idx = 0; const keys = CHECKLIST.map(sg => sg.steps.map(() => 'c' + (idx++)));
+  const tl = CHECKLIST.map((sg, i) => {
+    const done = keys[i].filter(k => b.checklist[k]).length, tot = keys[i].length;
+    return `<button class="tl" data-act="stage" data-k="${i}" aria-pressed="${i === sel}"><span class="k">Stage ${i + 1}${i === cur ? '<span class="now">Now</span>' : ''}</span><b>${STAGE_SHORT[i]}</b><span class="hint">${done} of ${tot}</span><div class="bar"><span style="width:${done / tot * 100}%"></span></div></button>`;
   }).join('');
-  return `<div class="band"><div class="eyebrow">The ARC Team Guide</div><h1>The dashboard says when. The guide says what.</h1><p class="sub">Your checklist and the six emails, matched to every follow-up.</p></div>
+  const sg = CHECKLIST[sel];
+  const steps = sg.steps.map((s, j) => { const k = keys[sel][j], on = !!b.checklist[k];
+    return `<label class="step${on ? ' done' : ''}"><input type="checkbox" data-act="check" data-k="${k}"${on ? ' checked' : ''}><span>${esc(s)}</span></label>`; }).join('');
+  const c = emailCtx(b, null);
+  const scripts = ['1','2','3','3n','4','4s','5','6'].map(k => { const e = buildEmail(k, c);
+    return `<details class="card"><summary>${esc(EMAIL_NAMES[k])}</summary><div style="margin-top:12px"><p><strong>Subject:</strong> ${esc(e.subject)}</p><div class="script">${esc(e.body)}</div><div class="row" style="margin-top:10px"><button class="btn sm" data-act="copy-script" data-key="${k}">Copy email</button><button class="btn sm" data-act="email" data-key="${k}">Draft with Claude</button></div></div></details>`; }).join('');
+  return `<div class="page-head"><div><div class="eyebrow">The ARC Team Guide</div><h1>The dashboard says when. The guide says what.</h1><p class="sub">Your launch in five stages. The one you're in is marked Now.</p></div></div>
+  <div class="timeline">${tl}</div>
   <div class="grid g2" style="align-items:start">
     <div class="stack">
+      <section class="card"><div class="eyebrow">Stage ${sel + 1}</div><h2>${esc(sg.stage)}</h2>${steps}</section>
+      ${sel >= 3 ? `<div class="card"><h3>When to stop</h3><p>After the last reminder, you're done chasing. You do not need a fourth email, a spreadsheet of Instagram Stories, or a post for every review. Mark quiet readers No Response and let them go. Today stops asking about them too.</p></div>` : ''}
       <div class="note-ari"><div class="eyebrow">A note from Ari</div>
         <p>Okay. I built this after watching a lot of authors run an ARC team out of their inbox, a sticky note, and pure hope. The readers are almost never the problem. Keeping track of them is.</p>
-        <p>So the dashboard remembers who is due, and this guide tells you what to say when it does. Open Today in the morning, send what it lists, tap "I sent it," close it. That's the whole job for the day.</p>
+        <p>So The Launch Room remembers who is due, and this guide tells you what to say when it does. Open Today in the morning, send what it lists, tap "I sent it," close it. That's the whole job for the day.</p>
         <p>Don't panic if your first team is small. Eight readers who finish beat forty who don't.</p><div class="sig">Ari</div></div>
-      <div class="card"><div class="spread"><h3 style="margin:0">Checklist</h3><span class="sub">${done} of ${total} done</span></div>${stages}</div>
-      <div class="card"><h3>When to stop</h3><p>After the last reminder, you're done chasing. You do not need a fourth email, a spreadsheet of Instagram Stories, or a post for every review. Mark quiet readers No Response and let them go. Today stops asking about them too.</p></div>
     </div>
     <div class="stack">
       <div class="card"><h3>The wording rule</h3><p>The most common ARC email says "please post your review by Friday." It feels organized. It also turns a free book into a trade.</p><p>Amazon's guidelines allow readers to review free advance copies, but authors can't require a review in exchange or try to influence what it says. So every script here thanks readers <em>for reading</em>, invites reviews as optional honest thoughts, and never ties a gift, bonus, or giveaway entry to a review.</p><p class="hint">Retailer rules change, so check each platform's current guidelines before you launch. This is practical advice, not legal advice.</p></div>
@@ -771,33 +979,46 @@ function viewGuide(b) {
   </div>`;
 }
 
+/* ---------- Settings ---------- */
+function editionCard(id, selected, act) {
+  const sk = SKINS[id], p = sk.prev;
+  return `<button class="ed" data-act="${act}" data-k="${id}" aria-pressed="${selected}">
+    <div class="ed-prev" style="background:${p.bg};color:${p.ink}"><span class="motif" style="background-image:url(${motifURL(sk)})"></span>
+      <span class="mc" style="background:${p.cover};color:${p.coverInk};font-family:'${sk.font}',serif">Your Book</span>
+      <span class="mt" style="font-family:'${sk.font}',serif;font-weight:${sk.fw}">The Launch Room</span></div>
+    <div class="ed-meta"><b>${sk.name}</b><small>${sk.ed} · ${sk.note}</small><div class="swatches" aria-hidden="true">${sk.sw.map(c => `<span style="background:${c}"></span>`).join('')}</div></div></button>`;
+}
 function viewSettings(b) {
   const st = b.setup, L = st.links || {};
   const field = (label, key, type = 'text', val = st[key], extra = '') =>
     `<label class="f">${label}<input type="${type}" data-act="setup" data-k="${key}" value="${esc(val ?? '')}" ${extra}></label>`;
   const link = (label, key) => `<label class="f">${label}<input type="url" data-act="link" data-k="${key}" value="${esc(L[key] || '')}" placeholder="https://"></label>`;
   const list = (label, key) => `<label class="f">${label}<textarea data-act="list" data-k="${key}" rows="6">${esc(b.lists[key].join('\n'))}</textarea></label>`;
-  return `<div class="band"><div class="eyebrow">Settings</div><h1>Your book, your look</h1><p class="sub">Everything here drives the reminders and fills in your emails.</p></div>
+  return `<div class="page-head"><div><div class="eyebrow">Settings</div><h1>Your book, your look</h1><p class="sub">Everything here drives your reminders and fills in your emails.</p></div></div>
   <div class="stack">
-    <section class="card"><h3>Your book</h3><div class="form-grid">
-      ${field('Book title', 'title')}${field('Author name', 'author')}
-      ${field('Genre', 'genre')}${field('ARC team name (used in Email 2)', 'teamName', 'text', st.teamName, 'placeholder="the Lantern Keepers"')}
-      ${field('Launch date', 'launch', 'date')}${field('ARC send date', 'arcSend', 'date')}
-      ${field('Review goal', 'goal', 'number', st.goal, 'min="0"')}${field('Next book title (used in Email 6)', 'nextBook')}
-    </div></section>
+    <section class="card"><h3>Your book</h3>
+      <div style="display:grid;grid-template-columns:120px 1fr;gap:22px;align-items:start">
+        <div>${coverHTML(b)}<div class="row" style="margin-top:10px;justify-content:center"><button class="btn sm" data-act="upload-cover">${st.cover ? 'Change' : 'Add cover'}</button>${st.cover ? '<button class="linkish" data-act="remove-cover">Remove</button>' : ''}</div></div>
+        <div class="form-grid">
+          ${field('Book title', 'title')}${field('Author name', 'author')}
+          ${field('Genre', 'genre')}${field('ARC team name (used in Email 2)', 'teamName', 'text', st.teamName, 'placeholder="the Lantern Keepers"')}
+          ${field('Launch date', 'launch', 'date')}${field('ARC send date', 'arcSend', 'date')}
+          ${field('Review goal', 'goal', 'number', st.goal, 'min="0"')}${field('Next book title (used in Email 6)', 'nextBook')}
+        </div></div></section>
+    <section class="card"><h3>Edition</h3><p class="hint">Every edition is included. Pick one for each book, and switch anytime.</p>
+      <div class="editions" style="margin-top:10px">${SKIN_IDS.map(id => editionCard(id, b.skin === id, 'skin')).join('')}</div></section>
     <section class="card"><h3>Follow-up rhythm</h3>
       <div class="form-grid">
         ${field('Days until first check-in', 'checkin', 'number', st.checkin, 'min="1"')}
         ${field('Days until friendly nudge', 'nudge', 'number', st.nudge, 'min="1"')}
         ${field('Days after launch for last reminder', 'last', 'number', st.last, 'min="0"')}
       </div>
-      <p class="hint" style="margin-top:10px">Check-in on day ${esc(st.checkin)}, friendly nudge on day ${esc(st.nudge)}, a launch-day reminder${st.launch ? ' on ' + fmt(st.launch) : ''}, and a last reminder ${esc(st.last)} days after launch. Each follow-up counts from the day you sent the copy.</p>
+      <p class="hint" style="margin-top:10px">Check-in on day ${esc(st.checkin)}, friendly nudge on day ${esc(st.nudge)}, a launch-day reminder${st.launch ? ' on ' + fmtShort(st.launch) : ''}, and a last reminder ${esc(st.last)} days after launch. Each follow-up counts from the day you sent the copy.</p>
     </section>
-    <section class="card"><h3>Links for your emails</h3><p class="hint">Fill these once and they drop into every email. Leave any blank and the email keeps a [placeholder].</p><div class="form-grid">
+    <section class="card"><h3>Links for your emails</h3><p class="hint">Fill these once and they drop into every email. Leave any blank and the email keeps a [placeholder].</p><div class="form-grid" style="margin-top:8px">
       ${link('Application form', 'apply')}${link('ARC download link (BookFunnel, StoryOrigin, Drive)', 'download')}
       ${link('Amazon', 'amazon')}${link('Goodreads', 'goodreads')}${link('BookBub', 'bookbub')}${link('StoryGraph', 'storygraph')}
     </div></section>
-    <section class="card"><h3>Look</h3><div class="theme-pick">${THEMES.map(th => `<button class="theme-card" data-act="theme" data-k="${th.id}" aria-pressed="${state.theme === th.id}"><div class="swatches" aria-hidden="true">${th.sw.map(c => `<span style="background:${c}"></span>`).join('')}</div><b>${th.name}</b><small>${th.note}</small></button>`).join('')}</div></section>
     <section class="card"><h3>Dropdown lists</h3><p class="hint">One per line. The eight statuses stay fixed because the follow-up rules read them.</p><div class="grid g4" style="margin-top:10px">
       ${list('Sources', 'source')}${list('Formats', 'format')}${list('Delivery', 'delivery')}${list('Review platforms', 'platform')}
     </div></section>
@@ -813,20 +1034,30 @@ function viewSettings(b) {
         ${Object.keys(state.books).length > 1 ? `<button class="btn danger" data-act="delete-book">Delete this book</button>` : ''}
       </div>
     </section>
-    <p class="hint">© Plot Point Studios. For your own books. Please don't resell or share this dashboard.</p>
+    <p class="hint">The Launch Room © Plot Point Studios. For your own books. Please don't resell or share it.</p>
   </div>`;
 }
 
 /* ================= Dialogs ================= */
 const modal = $('#modal');
-function openModal(title, body, foot) {
+function openModal(title, body, foot, wide) {
+  modal.classList.toggle('wide', !!wide);
   modal.innerHTML = `<div class="dlg-head"><h2 id="dlg-title" style="margin:0">${title}</h2><button class="btn ghost" data-act="close" aria-label="Close">✕</button></div>
     <div class="dlg-body">${body}</div>${foot ? `<div class="dlg-foot">${foot}</div>` : ''}`;
   if (!modal.open) modal.showModal();
-  const first = modal.querySelector('.dlg-body input, .dlg-body select, .dlg-body textarea');
+  const first = modal.querySelector('.dlg-body input:not([type=checkbox]), .dlg-body select, .dlg-body textarea');
   if (first) first.focus();
 }
 const closeModal = () => modal.open && modal.close();
+
+function welcomeDialog() {
+  const b = book();
+  const body = `<p>Pick the edition that feels like your book. Every edition is included, and you can switch anytime in Settings.</p>
+    <div class="editions" style="margin:14px 0 6px">${SKIN_IDS.map(id => editionCard(id, b.skin === id, 'welcome-skin')).join('')}</div>
+    <p class="hint">Next: explore a sample launch first, or set up your own book now. Both take under a minute.</p>`;
+  const foot = `<button class="btn lg" data-act="welcome-sample">Explore the sample</button><button class="btn lg primary" data-act="welcome-start">Start my own book</button>`;
+  openModal('Welcome to The Launch Room', body, foot, true);
+}
 
 function readerForm(b, r) {
   const isNew = !r;
@@ -848,7 +1079,7 @@ function readerForm(b, r) {
       <label class="check"><input type="checkbox" name="inviteBack"${r.inviteBack ? ' checked' : ''}> Invite back</label>
     </div>
     <label class="f full">Notes<textarea name="notes" rows="3">${esc(r.notes)}</textarea></label>
-    ${!isNew ? `<div class="full hint">Reviews posted: <strong>${reviewCount(b, r.id)}</strong> · Next: <strong>${f ? esc(f.action) + (f.date ? ' on ' + fmt(f.date) : '') : 'nothing due'}</strong></div>` : ''}
+    ${!isNew ? `<div class="full hint">Reviews posted: <strong>${reviewCount(b, r.id)}</strong> · Next: <strong>${f ? esc(f.action) + (f.date ? ' on ' + fmtShort(f.date) : '') : 'nothing due'}</strong></div>` : ''}
   </form>`;
   const foot = `<div class="row">${!isNew ? `<button class="btn danger" data-act="delete-reader" data-id="${r.id}">Delete</button>${r.inviteBack ? `<button class="btn" data-act="email" data-id="${r.id}" data-key="6">Invite to next book</button>` : ''}` : ''}</div>
     <div class="row"><button class="btn" data-act="close">Cancel</button><button class="btn primary" data-act="save-reader" data-id="${r.id}">${isNew ? 'Add reader' : 'Save'}</button></div>`;
@@ -877,7 +1108,7 @@ function reviewForm(b, v) {
 let emailState = null;
 function emailDialog(b, r, key) {
   const draft = buildEmail(key, emailCtx(b, r));
-  emailState = { readerId:r ? r.id : null, key, tab:'script' };
+  emailState = { readerId:r ? r.id : null, key };
   const prompt = claudePrompt(b, r, key, draft);
   const body = `<p class="hint" style="margin-top:0">${esc(EMAIL_NAMES[key])}${r ? ' · to ' + esc(r.name) + (r.email ? ' (' + esc(r.email) + ')' : '') : ''}</p>
     <div class="tabs" role="tablist">
@@ -906,16 +1137,105 @@ function emailDialog(b, r, key) {
   openModal('Write the email', body, foot);
 }
 
-/* ================= Actions ================= */
-function applySent(b, r, key) {
-  const t = today();
-  if (key === '2') { r.status = 'Copy Sent'; if (!r.dateSent) r.dateSent = t; }
-  if (key === '5') r.thankYou = true;
-  r.lastContacted = t;
-  save(); render();
-  toast(`Logged. ${firstName(r.name)} is up to date.`);
+function newBookDialog() {
+  const b = book();
+  const back = b.readers.filter(r => r.inviteBack);
+  const body = `<form id="newBookForm" class="form-grid">
+    <label class="f full">Book title<input type="text" name="title" required placeholder="Your book's title"></label>
+    <label class="f">Launch date<input type="date" name="launch" value="${addDays(today(), 60)}"></label>
+    <label class="f">Author name<input type="text" name="author" value="${esc(b.isSample ? '' : b.setup.author)}"></label>
+    ${back.length && !b.isSample ? `<label class="check full"><input type="checkbox" name="carry" checked> Bring along ${back.length} Invite Back ${back.length === 1 ? 'reader' : 'readers'} from ${esc(b.setup.title)} (they start as Applied, ready for Email 6)</label>` : ''}
+    <p class="hint full">Next you can add your cover and fill in the rest on Settings. Your other books stay saved.</p>
+  </form>`;
+  const foot = `<span></span><div class="row"><button class="btn" data-act="close">Cancel</button><button class="btn primary" data-act="create-book">Create book</button></div>`;
+  openModal('Start a new book', body, foot);
 }
 
+/* ---------- Quote graphic ---------- */
+const QG_SIZES = { square:[1080, 1080, 'Square · Instagram post'], portrait:[1080, 1350, 'Portrait · 4:5 feed'], story:[1080, 1920, 'Story · Reels and TikTok'] };
+let qgState = null;
+const loadImg = src => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
+function wrapLines(c, text, maxW) {
+  const words = text.split(/\s+/), lines = []; let line = '';
+  for (const w of words) { const t = line ? line + ' ' + w : w; if (c.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; }
+  if (line) lines.push(line); return lines;
+}
+async function drawQuote(canvas, b, v, size) {
+  const sk = skinOf(b), q = sk.qc, [W, H] = QG_SIZES[size];
+  canvas.width = W; canvas.height = H;
+  const c = canvas.getContext('2d');
+  try { await Promise.all([document.fonts.load(`italic ${sk.fw} 64px "${sk.font}"`), document.fonts.load(`${sk.fw} 40px "${sk.font}"`), document.fonts.load('600 30px "Montserrat"')]); } catch (e) { /* offline: fall back */ }
+  c.fillStyle = q.bg; c.fillRect(0, 0, W, H);
+  const motif = await loadImg(motifURL(sk));
+  if (motif) {
+    const s = W * .3; c.drawImage(motif, W - s + 24, H - s + 24, s, s);
+    c.save(); c.translate(s - 30, s - 30); c.rotate(Math.PI); c.globalAlpha = .55; c.drawImage(motif, 0, 0, s, s); c.restore();
+  }
+  c.strokeStyle = q.frame; c.lineWidth = 4;
+  c.beginPath(); if (c.roundRect) c.roundRect(48, 48, W - 96, H - 96, 30); else c.rect(48, 48, W - 96, H - 96); c.stroke();
+  const pad = 130, maxW = W - pad * 2;
+  const bottomH = b.setup.cover ? 270 : 170;
+  const maxQH = H - 2 * pad - bottomH - 180;
+  const text = `“${v.quote}”`;
+  let fs = 92, lines;
+  do { c.font = `italic ${sk.fw} ${fs}px "${sk.font}", Georgia, serif`; lines = wrapLines(c, text, maxW); fs -= 4; } while ((lines.length * fs * 1.25 > maxQH) && fs > 36);
+  fs += 4; const lh = fs * 1.25;
+  const name = (b.readers.find(r => r.id === v.readerId) || {}).name || 'Early reader';
+  const blockH = 64 + lines.length * lh + 30 + 40;
+  let y = pad + Math.max(0, (H - 2 * pad - bottomH - blockH) / 2);
+  c.textAlign = 'center'; c.textBaseline = 'top';
+  c.fillStyle = q.accent; c.font = '48px "Montserrat", sans-serif'; c.fillText('★'.repeat(+v.stars || 5), W / 2, y); y += 64 + 10;
+  c.fillStyle = q.ink; c.font = `italic ${sk.fw} ${fs}px "${sk.font}", Georgia, serif`;
+  lines.forEach(l => { c.fillText(l, W / 2, y); y += lh; });
+  y += 30; c.globalAlpha = .85; c.font = '600 30px "Montserrat", sans-serif'; c.fillText(`${name}, on ${v.platform || 'a review'}`.toUpperCase(), W / 2, y); c.globalAlpha = 1;
+  const st = b.setup, d = st.launch ? daysBetween(today(), st.launch) : null;
+  const avail = d === null ? '' : d > 0 ? `Out ${fmtLong(st.launch)}` : 'Available now';
+  const by = H - pad;
+  if (st.cover) {
+    const img = await loadImg(st.cover);
+    const cw = 150, ch = 225, cx = pad, cy = by - ch;
+    if (img) { c.save(); c.shadowColor = 'rgba(0,0,0,.35)'; c.shadowBlur = 24; c.shadowOffsetY = 8; c.drawImage(img, cx, cy, cw, ch); c.restore(); }
+    c.textAlign = 'left'; c.fillStyle = q.ink;
+    c.font = `${sk.fw} 46px "${sk.font}", Georgia, serif`;
+    const tl = wrapLines(c, st.title, W - (cx + cw + 36) - W * .3).slice(0, 2); let ty = cy + 30;
+    tl.forEach(l => { c.fillText(l, cx + cw + 36, ty); ty += 54; });
+    c.font = '600 26px "Montserrat", sans-serif'; c.fillStyle = q.accent;
+    if (st.author) { c.fillText(`by ${st.author}`, cx + cw + 36, ty + 6); ty += 40; }
+    if (avail) { c.fillStyle = q.ink; c.globalAlpha = .8; c.fillText(avail, cx + cw + 36, ty + 6); c.globalAlpha = 1; }
+  } else {
+    c.textAlign = 'left'; c.fillStyle = q.ink; c.font = `${sk.fw} 46px "${sk.font}", Georgia, serif`;
+    const tl = wrapLines(c, st.title, W - pad * 2 - W * .26).slice(0, 2);
+    let ty = by - 40 - tl.length * 54 - 10;
+    tl.forEach(l => { c.fillText(l, pad, ty); ty += 54; });
+    c.font = '600 26px "Montserrat", sans-serif'; c.fillStyle = q.accent;
+    c.fillText([st.author ? `by ${st.author}` : '', avail].filter(Boolean).join('  ·  '), pad, ty + 8);
+  }
+}
+function quoteDialog(b, v) {
+  qgState = { id:v.id, size:'square' };
+  const body = `<div class="qg"><canvas id="qgCanvas" aria-label="Preview of your quote graphic"></canvas>
+    <div class="stack">
+      <label class="f">Size<select id="qgSize" data-act="qg-size">${Object.entries(QG_SIZES).map(([k, s]) => `<option value="${k}">${s[2]}</option>`).join('')}</select></label>
+      <p class="hint">Made in your ${esc(skinOf(b).name)} edition${b.setup.cover ? ', with your cover' : ''}. ${b.setup.cover ? '' : 'Add your cover in Settings and it shows up here too.'}</p>
+      <p class="hint">Only quotes your reviewer said yes to can become graphics. Tag them when you post, if they'd like that.</p>
+    </div></div>`;
+  const foot = `<span></span><div class="row"><button class="btn" data-act="close">Close</button><button class="btn primary" data-act="qg-download">Download image</button></div>`;
+  openModal('Make a quote graphic', body, foot, true);
+  drawQuote($('#qgCanvas'), b, v, 'square');
+}
+
+/* ================= Feedback ================= */
+let toastTimer;
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+let celTimer;
+function celebrate(msg, big) {
+  const el = $('#celebrate');
+  el.innerHTML = `<div class="stamp${big ? ' big' : ''}">${skinOf(book()).symbol}<b>${esc(msg)}</b></div>`;
+  clearTimeout(celTimer); celTimer = setTimeout(() => { el.innerHTML = ''; }, 2000);
+}
 async function copy(text, msg = 'Copied') {
   try { await navigator.clipboard.writeText(text); toast(msg); }
   catch (e) {
@@ -924,16 +1244,11 @@ async function copy(text, msg = 'Copied') {
     ta.remove();
   }
 }
-let toastTimer;
-function toast(msg) {
-  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
-}
-function download(name, text, type) {
+function download(name, data, type) {
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([text], { type }));
+  a.href = data instanceof Blob ? URL.createObjectURL(data) : URL.createObjectURL(new Blob([data], { type }));
   a.download = name; document.body.appendChild(a); a.click();
-  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800);
 }
 const slug = s => (s || 'book').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 function csvReaders(b) {
@@ -944,18 +1259,25 @@ function csvReaders(b) {
   return [cols.map(q).join(','), ...rows].join('\n');
 }
 
-function newBookDialog() {
-  const b = book();
-  const back = b.readers.filter(r => r.inviteBack);
-  const body = `<form id="newBookForm" class="form-grid">
-    <label class="f full">Book title<input type="text" name="title" required placeholder="Your book's title"></label>
-    <label class="f">Launch date<input type="date" name="launch" value="${addDays(today(), 60)}"></label>
-    <label class="f">Author name<input type="text" name="author" value="${esc(b.isSample ? '' : b.setup.author)}"></label>
-    ${back.length && !b.isSample ? `<label class="check full"><input type="checkbox" name="carry" checked> Bring along ${back.length} Invite Back ${back.length === 1 ? 'reader' : 'readers'} from ${esc(b.setup.title)} (they start as Applied, ready for Email 6)</label>` : ''}
-    <p class="hint full">You can fill in everything else on Settings. Your other books stay saved, and you can switch between them anytime.</p>
-  </form>`;
-  const foot = `<span></span><div class="row"><button class="btn" data-act="close">Cancel</button><button class="btn primary" data-act="create-book">Create book</button></div>`;
-  openModal('Start a new book', body, foot);
+/* ================= Actions ================= */
+function applySent(b, r, key) {
+  const t = today();
+  if (key === '2') { r.status = 'Copy Sent'; if (!r.dateSent) r.dateSent = t; }
+  if (key === '5') r.thankYou = true;
+  r.lastContacted = t;
+  save(); render();
+  const left = followUps(b).filter(x => x.f.due !== 'Later').length;
+  if (!left) celebrate('Done for today', true); else toast(`Logged. ${firstName(r.name)} is up to date.`);
+}
+function resizeCover(file) {
+  return new Promise((res, rej) => {
+    const fr = new FileReader();
+    fr.onload = () => { const img = new Image(); img.onload = () => {
+      const w = Math.min(420, img.width), h = Math.round(img.height * (w / img.width));
+      const cv = document.createElement('canvas'); cv.width = w; cv.height = h; cv.getContext('2d').drawImage(img, 0, 0, w, h);
+      res(cv.toDataURL('image/jpeg', .86)); }; img.onerror = rej; img.src = fr.result; };
+    fr.onerror = rej; fr.readAsDataURL(file);
+  });
 }
 
 document.addEventListener('click', e => {
@@ -963,23 +1285,28 @@ document.addEventListener('click', e => {
   if (go) { location.hash = go.dataset.go; return; }
   const el = e.target.closest('[data-act]');
   if (!el) return;
-  if (e.target.closest('[data-stop]') && el.tagName === 'TR') return; // clicks on inline controls inside a row
+  if (el.tagName === 'TR' && e.target.closest('[data-stop]')) return;
+  if (el.tagName === 'SELECT' || el.tagName === 'INPUT' && el.type !== 'button') return;
   const act = el.dataset.act, id = el.dataset.id, key = el.dataset.key || el.dataset.k;
   const b = book();
   const reader = id ? b.readers.find(r => r.id === id) : null;
   switch (act) {
     case 'close': closeModal(); break;
     case 'new-book': newBookDialog(); break;
+    case 'dismiss-strip': b.stripHidden = true; save(); render(); break;
+    case 'welcome-skin': b.skin = key; state.theme = key; save(); render(); modal.querySelectorAll('[data-act="welcome-skin"]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.k === key))); break;
+    case 'welcome-sample': state.welcomed = true; save(); closeModal(); break;
+    case 'welcome-start': state.welcomed = true; save(); newBookDialog(); break;
     case 'create-book': {
       const fm = $('#newBookForm'); const d = new FormData(fm);
       const title = (d.get('title') || '').trim();
       if (!title) { fm.title.focus(); toast('Give your book a title'); return; }
       const nb = blankBook(title, d.get('launch'));
+      nb.skin = b.skin; nb.setup.cover = '';
       nb.setup.author = (d.get('author') || '').trim();
       if (d.get('carry')) nb.readers = b.readers.filter(r => r.inviteBack).map(r => ({ ...r, id:uid(), status:'Applied', dateSent:'', downloaded:false, lastContacted:'', thankYou:false, inviteBack:false, notes:`Returning reader from ${b.setup.title}` }));
-      if (!b.isSample) nb.setup.nextBook = '';
       state.books[nb.id] = nb; state.activeBook = nb.id; save(); closeModal(); location.hash = 'settings'; render();
-      toast('New book created. Fill in the details below.');
+      toast('New book created. Add your cover and details below.');
       break;
     }
     case 'approve': if (reader) { reader.status = 'Approved'; save(); render(); toast(`${firstName(reader.name)} approved. Next: send the copy.`); } break;
@@ -987,7 +1314,7 @@ document.addEventListener('click', e => {
     case 'email': emailDialog(b, reader, key); break;
     case 'mark-sent': if (reader) { closeModal(); applySent(b, reader, key); } break;
     case 'etab': {
-      const k = el.dataset.k; emailState.tab = k;
+      const k = el.dataset.k;
       modal.querySelectorAll('[data-act="etab"]').forEach(t => t.setAttribute('aria-selected', String(t.dataset.k === k)));
       $('#pane-script').hidden = k !== 'script'; $('#pane-claude').hidden = k !== 'claude';
       $('#foot-script').hidden = k !== 'script'; $('#foot-claude').hidden = k !== 'claude';
@@ -1007,7 +1334,7 @@ document.addEventListener('click', e => {
     case 'save-reader': {
       const fm = $('#readerForm'); const d = new FormData(fm);
       const name = (d.get('name') || '').trim();
-      if (!name) { fm.name.focus(); toast('Add the reader\'s name'); return; }
+      if (!name) { fm.name.focus(); toast("Add the reader's name"); return; }
       const data = { name, email:d.get('email').trim(), handle:d.get('handle').trim(), status:d.get('status'), source:d.get('source'), format:d.get('format'),
         delivery:d.get('delivery'), dateSent:d.get('dateSent'), lastContacted:d.get('lastContacted'), downloaded:!!d.get('downloaded'),
         thankYou:!!d.get('thankYou'), inviteBack:!!d.get('inviteBack'), notes:d.get('notes').trim() };
@@ -1028,13 +1355,17 @@ document.addEventListener('click', e => {
       if (!d.get('readerId')) { fm.readerId.focus(); toast('Choose the reader'); return; }
       const data = { date:d.get('date'), readerId:d.get('readerId'), platform:d.get('platform'), stars:+d.get('stars'), link:d.get('link').trim(), quote:d.get('quote').trim(), okQuote:!!d.get('okQuote') };
       const existing = b.reviews.find(x => x.id === id);
+      const goal = +b.setup.goal || 0, before = b.reviews.length;
       if (existing) Object.assign(existing, data);
       else {
         b.reviews.push({ id:uid(), ...data });
         const r = b.readers.find(x => x.id === data.readerId);
         if (r && ['Copy Sent', 'Reading', 'Finished', 'No Response'].includes(r.status)) r.status = 'Reviewed';
       }
-      save(); closeModal(); render(); toast(existing ? 'Saved' : 'Review logged');
+      save(); closeModal(); render();
+      if (existing) toast('Saved');
+      else if (goal && before < goal && b.reviews.length >= goal) celebrate('You reached your review goal!', true);
+      else celebrate(`Review logged · ${b.reviews.length}${goal ? ' of ' + goal : ''}`);
       break;
     }
     case 'delete-review':
@@ -1042,9 +1373,18 @@ document.addEventListener('click', e => {
       break;
     case 'copy-quote': { const v = b.reviews.find(x => x.id === id); const r = b.readers.find(x => x.id === v.readerId);
       copy(`“${v.quote}” — ${r ? r.name : 'Early reader'}, ${v.platform}`, 'Quote copied'); break; }
-    case 'theme': state.theme = el.dataset.k; save(); render(); break;
+    case 'quote-graphic': { const v = b.reviews.find(x => x.id === id); if (v) quoteDialog(b, v); break; }
+    case 'qg-download': {
+      const cv = $('#qgCanvas');
+      cv.toBlob(blob => { if (blob) { download(`${slug(b.setup.title)}-quote-${qgState.size}.png`, blob); toast('Image downloaded'); } else toast('Could not make the image'); }, 'image/png');
+      break;
+    }
+    case 'stage': guideStage = +el.dataset.k; render(); break;
+    case 'skin': b.skin = el.dataset.k; state.theme = b.skin; save(); render(); toast(`${SKINS[b.skin].name} edition`); break;
+    case 'upload-cover': $('#coverFile').click(); break;
+    case 'remove-cover': b.setup.cover = ''; save(); render(); toast('Cover removed'); break;
     case 'export-csv': download(`${slug(b.setup.title)}-arc-readers.csv`, csvReaders(b), 'text/csv'); break;
-    case 'export-json': download(`author-dashboard-backup-${today()}.json`, JSON.stringify(state, null, 2), 'application/json'); toast('Backup downloaded'); break;
+    case 'export-json': download(`launch-room-backup-${today()}.json`, JSON.stringify(state, null, 2), 'application/json'); toast('Backup downloaded'); break;
     case 'import-json': $('#importFile').click(); break;
     case 'clear-book':
       if (confirm(`Clear every reader and review for ${b.setup.title}? Download a backup first if you might want them.`)) {
@@ -1063,10 +1403,11 @@ document.addEventListener('change', e => {
   const el = e.target; const act = el.dataset.act; if (!act) return;
   const b = book();
   switch (act) {
-    case 'switch-book': state.activeBook = el.value; save(); render(); break;
+    case 'switch-book': state.activeBook = el.value; guideStage = null; save(); render(); break;
     case 'quick-status': { const r = b.readers.find(x => x.id === el.dataset.id); if (r) { r.status = el.value; save(); render(); toast(`${firstName(r.name)}: ${el.value}`); } break; }
     case 'filter-status': readerFilter.status = el.value; render(); break;
     case 'check': b.checklist[el.dataset.k] = el.checked; save(); render(); break;
+    case 'qg-size': { qgState.size = el.value; const v = b.reviews.find(x => x.id === qgState.id); drawQuote($('#qgCanvas'), b, v, el.value); break; }
     case 'setup': {
       const k = el.dataset.k; let v = el.value;
       if (['goal', 'checkin', 'nudge', 'last'].includes(k)) v = Math.max(0, parseInt(v, 10) || 0);
@@ -1089,15 +1430,27 @@ document.addEventListener('input', e => {
   }
 });
 
+$('#coverFile').addEventListener('change', async e => {
+  const file = e.target.files[0]; if (!file) return;
+  try {
+    const url = await resizeCover(file); const b = book(); const prev = b.setup.cover;
+    b.setup.cover = url;
+    try { localStorage.setItem(KEY, JSON.stringify(state)); render(); toast('Cover added'); }
+    catch (err) { b.setup.cover = prev; toast('That image is too big to save. Try a smaller file.'); }
+  } catch (err) { toast("That file couldn't be read as an image."); }
+  finally { e.target.value = ''; }
+});
+
 $('#importFile').addEventListener('change', async e => {
   const file = e.target.files[0]; if (!file) return;
   try {
     const data = JSON.parse(await file.text());
     if (!data || typeof data.books !== 'object' || !Object.keys(data.books).length) throw new Error('bad');
-    if (!confirm('Replace everything in this dashboard with the backup?')) return;
+    if (!confirm('Replace everything in The Launch Room with the backup?')) return;
     state = data; if (!state.books[state.activeBook]) state.activeBook = Object.keys(state.books)[0];
-    save(); render(); toast('Backup restored');
-  } catch (err) { toast("That file doesn't look like a dashboard backup."); }
+    Object.values(state.books).forEach(x => { if (!SKINS[x.skin]) x.skin = 'core'; x.setup.cover = x.setup.cover || ''; });
+    state.welcomed = true; save(); render(); toast('Backup restored');
+  } catch (err) { toast("That file doesn't look like a Launch Room backup."); }
   finally { e.target.value = ''; }
 });
 
@@ -1105,6 +1458,7 @@ window.addEventListener('hashchange', () => { view = (location.hash || '#today')
 window.addEventListener('storage', e => { if (e.key === KEY) { state = load(); render(); } });
 
 render();
+if (!state.welcomed) welcomeDialog();
 })();
 </script>
 </body>
