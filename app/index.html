@@ -415,6 +415,7 @@ details.fine > summary::after { content:"+"; float:right; color:var(--muted); }
 details.fine[open] > summary::after { content:"–"; }
 
 /* Quick start guide */
+.guide-bar .btn:not(.primary) { background:transparent !important; color:inherit !important; border-color:currentColor !important; }
 .guide-bar { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; justify-content:center; background:var(--ink); color:var(--bg); border-radius:14px; padding:12px 18px; margin-bottom:20px; font-size:.88rem; font-weight:500; }
 .sheet { background:var(--surface); border:1px solid var(--line); border-radius:6px; padding:clamp(20px,4vw,44px); box-shadow:0 1px 0 var(--line), 0 18px 40px rgba(0,0,0,.06); max-width:940px; margin:0 auto; position:relative; }
 .sheet::before { content:""; position:absolute; inset:12px; border:1px solid var(--line); border-radius:3px; pointer-events:none; }
@@ -633,6 +634,20 @@ details.fine[open] > summary::after { content:"–"; }
 [data-finish="frost"] .main[data-enter] > :nth-child(n+2) { animation-delay:.08s; }
 @keyframes floatIn { from { opacity:0; transform:translateY(14px) scale(.99); } to { opacity:1; transform:none; } }
 
+/* Getting-started tour */
+.tour { position:fixed; inset:0; z-index:80; }
+.tour-spot { position:fixed; border-radius:12px; box-shadow:0 0 0 9999px rgba(14,12,18,.52); pointer-events:none; transition:top .35s ease, left .35s ease, width .35s ease, height .35s ease; }
+.tour-spot.none { width:0; height:0; top:50%; left:50%; }
+.tour-pop { position:fixed; width:min(320px, calc(100vw - 24px)); background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:14px; padding:18px 20px 14px; box-shadow:0 20px 50px rgba(0,0,0,.3); transition:top .35s ease, left .35s ease; }
+.tour-pop h3 { font-size:1.25rem; margin:2px 0 6px; }
+.tour-pop p { font-size:.88rem; color:var(--muted); margin:0 0 12px; }
+.tour-step { font-size:.66rem; letter-spacing:.14em; text-transform:uppercase; font-weight:700; color:var(--muted); }
+.tour-dots { display:flex; gap:5px; margin-bottom:12px; }
+.tour-dots span { width:6px; height:6px; border-radius:50%; background:var(--line); }
+.tour-dots span.on { background:var(--accent); width:16px; border-radius:99px; }
+.tour-foot { display:flex; justify-content:space-between; align-items:center; gap:8px; border-top:1px solid var(--line); padding-top:12px; }
+[data-finish="editorial"] :is(.tour-pop, .tour-spot) { border-radius:2px; }
+
 /* Responsive */
 @media (max-width:1000px) { .studio { grid-template-columns:1fr; } .studio-side { position:static; } .g4 { grid-template-columns:repeat(2,minmax(0,1fr)); } .g3 { grid-template-columns:1fr; } .timeline { grid-template-columns:repeat(3,1fr); } }
 @media (max-width:780px) {
@@ -677,6 +692,7 @@ details.fine[open] > summary::after { content:"–"; }
 <dialog id="modal" aria-labelledby="dlg-title"></dialog>
 <div class="celebrate" id="celebrate" role="status" aria-live="polite"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="tour" id="tour" hidden><div class="tour-spot"></div><div class="tour-pop" role="dialog" aria-labelledby="tourTitle" aria-describedby="tourText"></div></div>
 <input type="file" id="importFile" accept="application/json,.json" hidden>
 <input type="file" id="coverFile" accept="image/*" hidden>
 <input type="file" id="motifFile" accept="image/*" hidden>
@@ -1776,7 +1792,7 @@ const kbd = t => `<span class="key">${t}</span>`;
 function viewHelp() {
   const room = esc(state.brand.room.trim() || 'The Launch Room');
   const card = (k, title, body, wide) => `<section class="gcard${wide ? ' wide' : ''}">${ill(k)}<div><h3>${title}</h3>${body}</div></section>`;
-  return `<div class="guide-bar"><span>Your quick start guide. Keep it handy, or save a copy as a PDF.</span><button class="btn primary" data-act="print-guide">Save as PDF</button></div>
+  return `<div class="guide-bar"><span>Your quick start guide. Keep it handy, or save a copy as a PDF.</span><div class="row"><button class="btn" data-act="tour-start">Take the tour</button><button class="btn primary" data-act="print-guide">Save as PDF</button></div></div>
   <article class="sheet">
     <header class="sheet-head"><div class="eyebrow">Quick start guide</div><h1>Welcome to <em>${room}</em></h1>
       <p class="sub">How to open it, keep your readers safe, and make it feel like yours. Five minutes now saves you a launch-week panic later.</p></header>
@@ -1996,6 +2012,60 @@ function lookCodeDialog(L) {
   openModal(L ? 'Share this look' : 'Add a look from a code', body, `<span></span><div class="row"><button class="btn" data-act="close">Close</button><button class="btn${L ? '' : ' primary'}" data-act="look-import">Add this look</button></div>`);
 }
 
+/* ================= Getting-started tour ================= */
+const TOUR = [
+  { sel:'[data-go="today"]', title:'Today is home base', text:'Everyone who needs an email shows up here, most urgent first. Five minutes a day keeps your whole team on track.' },
+  { sel:'.start', title:'Start with this card', text:'Open the email, send it from your own inbox, then tap I sent it. The next reminder sets itself.' },
+  { sel:'[data-go="readers"]', title:'Your readers', text:'Add readers as they sign up and change their status as they read. Their follow-ups update on their own.' },
+  { sel:'[data-go="reviews"]', title:'Reviews and quote graphics', text:'Log each review link. Any quote a reader says yes to becomes a ready-to-post graphic in one click.' },
+  { sel:'[data-go="guide"]', title:'Your launch plan', text:'The week-by-week checklist and every email script, ready to copy or draft with Claude.' },
+  { sel:'[data-go="studio"]', title:'Make it yours', text:'Pick an edition, match your cover, or design a look all your own.' },
+  { sel:'[data-go="settings"]', title:'Settings and backups', text:'Add your book details and links once and they fill every email. Download a backup once a month.' },
+  { sel:null, title:"You're all set", text:'Explore the sample as much as you like. You can replay this tour anytime from the Quick start guide.' }
+];
+let tourSteps = [], tourI = -1;
+function startTour(goToday) {
+  if (goToday && view !== 'today') { location.hash = 'today'; setTimeout(() => startTour(false), 80); return; }
+  tourSteps = TOUR.filter(s => !s.sel || (document.querySelector(s.sel) && document.querySelector(s.sel).getClientRects().length));
+  tourI = 0; $('#tour').hidden = false; showTour();
+}
+function endTour() { tourI = -1; $('#tour').hidden = true; state.toured = true; save(); }
+function placeTour() {
+  if (tourI < 0) return;
+  const s = tourSteps[tourI], spot = $('#tour .tour-spot'), pop = $('#tour .tour-pop');
+  const vw = innerWidth, vh = innerHeight, pw = pop.offsetWidth, ph = pop.offsetHeight;
+  const el = s.sel && document.querySelector(s.sel);
+  if (!el) { spot.className = 'tour-spot none'; Object.assign(spot.style, { top:'', left:'', width:'', height:'' }); pop.style.left = (vw - pw) / 2 + 'px'; pop.style.top = (vh - ph) / 2 + 'px'; return; }
+  const r = el.getBoundingClientRect(), pad = 6;
+  spot.className = 'tour-spot';
+  Object.assign(spot.style, { top:r.top - pad + 'px', left:r.left - pad + 'px', width:r.width + pad * 2 + 'px', height:r.height + pad * 2 + 'px' });
+  let left, top;
+  if (r.right + 18 + pw < vw - 12) { left = r.right + 18; top = r.top + r.height / 2 - ph / 2; }
+  else if (r.bottom + 14 + ph < vh - 12) { left = r.left; top = r.bottom + 14; }
+  else { left = r.left; top = r.top - 14 - ph; }
+  pop.style.left = Math.max(12, Math.min(left, vw - pw - 12)) + 'px';
+  pop.style.top = Math.max(12, Math.min(top, vh - ph - 12)) + 'px';
+}
+function showTour() {
+  const s = tourSteps[tourI]; if (!s) return endTour();
+  const el = s.sel && document.querySelector(s.sel);
+  if (el) el.scrollIntoView({ block:'nearest' });
+  const last = tourI === tourSteps.length - 1;
+  $('#tour .tour-pop').innerHTML = `<div class="tour-dots" aria-hidden="true">${tourSteps.map((_, i) => `<span class="${i === tourI ? 'on' : ''}"></span>`).join('')}</div>
+    <div class="tour-step">Step ${tourI + 1} of ${tourSteps.length}</div><h3 id="tourTitle">${s.title}</h3><p id="tourText">${s.text}</p>
+    <div class="tour-foot">${last ? '<span></span>' : '<button class="linkish" data-act="tour-skip">Skip tour</button>'}
+      <div class="row">${tourI ? '<button class="btn sm" data-act="tour-back">Back</button>' : ''}<button class="btn primary sm" data-act="tour-next">${last ? 'Start exploring' : 'Next'}</button></div></div>`;
+  placeTour();
+  $('#tour [data-act="tour-next"]').focus();
+}
+window.addEventListener('resize', placeTour);
+document.addEventListener('keydown', e => {
+  if (tourI < 0) return;
+  if (e.key === 'Escape') { e.preventDefault(); endTour(); }
+  else if (e.key === 'ArrowRight') { tourI++; showTour(); }
+  else if (e.key === 'ArrowLeft' && tourI > 0) { tourI--; showTour(); }
+});
+
 /* ================= Feedback ================= */
 let toastTimer;
 function toast(msg) {
@@ -2067,7 +2137,11 @@ document.addEventListener('click', e => {
     case 'new-book': newBookDialog(); break;
     case 'dismiss-strip': b.stripHidden = true; save(); render(); break;
     case 'welcome-skin': b.skin = key; state.theme = key; save(); render(); modal.querySelectorAll('[data-act="welcome-skin"]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.k === key))); break;
-    case 'welcome-sample': state.welcomed = true; save(); closeModal(); break;
+    case 'welcome-sample': state.welcomed = true; save(); closeModal(); if (!state.toured) startTour(true); break;
+    case 'tour-start': startTour(true); break;
+    case 'tour-next': tourI++; showTour(); break;
+    case 'tour-back': tourI--; showTour(); break;
+    case 'tour-skip': endTour(); break;
     case 'welcome-start': state.welcomed = true; save(); newBookDialog(); break;
     case 'create-book': {
       const fm = $('#newBookForm'); const d = new FormData(fm);
@@ -2079,6 +2153,7 @@ document.addEventListener('click', e => {
       if (d.get('carry')) nb.readers = b.readers.filter(r => r.inviteBack).map(r => ({ ...r, id:uid(), status:'Applied', dateSent:'', downloaded:false, lastContacted:'', thankYou:false, inviteBack:false, notes:`Returning reader from ${b.setup.title}` }));
       state.books[nb.id] = nb; state.activeBook = nb.id; save(); closeModal(); location.hash = 'settings'; render();
       toast('New book created. Add your cover and details below.');
+      if (!state.toured) setTimeout(() => startTour(false), 300);
       break;
     }
     case 'approve': if (reader) { reader.status = 'Approved'; save(); render(); toast(`${firstName(reader.name)} approved. Next: send the copy.`); } break;
