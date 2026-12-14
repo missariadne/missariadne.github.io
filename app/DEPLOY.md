@@ -24,6 +24,11 @@ Every buyer gets every edition. The link just picks which one opens first:
 | Eclipse | Dark romance | `/?skin=eclipse` |
 | Wax & Wick | Dark academia | `/?skin=wax` |
 | Starlight Quill | Romantasy | `/?skin=starlight` |
+| Bone & Ink | Editorial, quiet luxury | `/?skin=bone` |
+| Letterpress | Historical, mystery, literary | `/?skin=press` |
+| Field Journal | Cozy, cottagecore, YA | `/?skin=journal` |
+| Velvet Hour | Dark romance, romantasy | `/?skin=velvet` |
+| Frost | Contemporary, sci-fi, women's fiction | `/?skin=frost` |
 
 The link only sets the look on a buyer's first visit. After that, their own choice in Settings wins.
 
