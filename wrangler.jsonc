@@ -1,0 +1,8 @@
+{
+  // Cloudflare Worker that serves The Launch Room as a static site.
+  "name": "missariadne-github-io",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./app"
+  }
+}
