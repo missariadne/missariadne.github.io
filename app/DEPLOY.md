@@ -49,7 +49,7 @@ Buyers open **Make it yours** in the sidebar. They can:
 
 - start from any edition, one of 8 genre palettes, or **Match my cover**
 - fine-tune 5 colors; a readability check flags hard-to-read pairs and fixes them in one click
-- choose from 8 heading fonts and 5 body fonts, plus a decoration (or upload their own)
+- choose from 8 heading fonts and 6 body fonts, plus a decoration (or upload their own)
 - add a room name and logo, which show in the sidebar and on quote graphics
 - save several looks and share them as a short look code
 
