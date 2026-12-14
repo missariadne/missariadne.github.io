@@ -66,10 +66,12 @@
   color-scheme: dark;
 }
 
+:root { --body:"Montserrat","DM Sans",system-ui,sans-serif; }
+
 /* ---------- Base ---------- */
 * { box-sizing:border-box; }
 html, body { margin:0; }
-body { background:var(--bg); color:var(--ink); font-family:"Montserrat","DM Sans",system-ui,sans-serif; font-size:15px; line-height:1.55; }
+body { background:var(--bg); color:var(--ink); font-family:var(--body); font-size:15px; line-height:1.55; }
 h1,h2,h3 { font-family:var(--display); font-weight:var(--display-weight); line-height:1.15; margin:0 0 .4em; font-variant-numeric:lining-nums; }
 h1 { font-size:2.15rem; } h2 { font-size:1.6rem; } h3 { font-size:1.25rem; }
 p { margin:0 0 .8em; }
@@ -78,13 +80,13 @@ button, input, select, textarea { font:inherit; color:inherit; }
 :focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
 [hidden] { display:none !important; }
 .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
-.num { font-family:"Montserrat",sans-serif; font-weight:600; font-variant-numeric:lining-nums tabular-nums; letter-spacing:-.02em; }
+.num { font-family:var(--body); font-weight:600; font-variant-numeric:lining-nums tabular-nums; letter-spacing:-.02em; }
 
 /* ---------- Layout ---------- */
 .shell { display:grid; grid-template-columns:250px 1fr; min-height:100vh; }
 .side { background:var(--side); border-right:1px solid var(--line); padding:22px 16px; display:flex; flex-direction:column; gap:18px; position:sticky; top:0; height:100vh; overflow:auto; }
 .brand { font-family:var(--display); font-weight:var(--display-weight); font-size:1.5rem; line-height:1.05; }
-.brand small { display:block; font-family:"Montserrat",sans-serif; font-size:.66rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-top:6px; font-weight:600; }
+.brand small { display:block; font-family:var(--body); font-size:.66rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-top:6px; font-weight:600; }
 .book-block { display:grid; grid-template-columns:44px 1fr; gap:10px; align-items:center; background:var(--surface-2); border-radius:12px; padding:10px; }
 .book-block select { width:100%; background:transparent; border:0; padding:0; font-weight:700; font-size:.88rem; cursor:pointer; }
 .book-block .linkish { font-size:.76rem; }
@@ -191,7 +193,7 @@ textarea { resize:vertical; min-height:80px; line-height:1.5; }
 .form-grid .full { grid-column:1 / -1; }
 
 /* Chips & status pills */
-.chip { font-family:"Montserrat",sans-serif; display:inline-block; font-size:.7rem; font-weight:700; letter-spacing:.04em; padding:2px 10px; border-radius:99px; white-space:nowrap; vertical-align:middle; }
+.chip { font-family:var(--body); display:inline-block; font-size:.7rem; font-weight:700; letter-spacing:.04em; padding:2px 10px; border-radius:99px; white-space:nowrap; vertical-align:middle; }
 .chip.Overdue { background:var(--od-bg); color:var(--od-ink); }
 .chip.This-week { background:var(--wk-bg); color:var(--wk-ink); }
 .chip.To-do { background:var(--td-bg); color:var(--td-ink); }
@@ -299,8 +301,105 @@ dialog::backdrop { background:rgba(10,15,20,.5); }
 .toast { position:fixed; bottom:22px; left:50%; transform:translateX(-50%); background:var(--ink); color:var(--bg); padding:10px 18px; border-radius:99px; font-weight:600; font-size:.88rem; opacity:0; pointer-events:none; transition:opacity .2s; z-index:70; }
 .toast.show { opacity:1; }
 
+/* Make it yours */
+.studio { display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:18px; align-items:start; }
+.studio-side { position:sticky; top:18px; display:flex; flex-direction:column; gap:16px; }
+.dot { width:12px; height:12px; border-radius:50%; border:2px solid; display:inline-block; }
+.cover-match { display:grid; grid-template-columns:auto 1fr auto; gap:14px; align-items:center; margin-top:14px; padding-top:14px; border-top:1px solid var(--line); }
+.cover-match .cover-ph b { font-size:4px; } .cover-match .cover-ph small { display:none; }
+.crows { display:flex; flex-direction:column; }
+.crow { display:grid; grid-template-columns:44px 1fr 96px; gap:14px; align-items:center; padding:10px 0; border-bottom:1px solid var(--line); }
+.crow:last-child { border-bottom:0; }
+.crow input[type=color] { width:44px; height:44px; padding:0; border:2px solid var(--muted); border-radius:50%; background:none; cursor:pointer; overflow:hidden; }
+.crow input[type=color]::-webkit-color-swatch-wrapper { padding:0; }
+.crow input[type=color]::-webkit-color-swatch { border:0; border-radius:50%; }
+.crow input[type=color]::-moz-color-swatch { border:0; border-radius:50%; }
+.crow label b { display:block; font-size:.92rem; } .crow label small { color:var(--muted); font-size:.78rem; }
+.crow .hex { width:96px; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.85rem; letter-spacing:.04em; text-transform:uppercase; padding:7px 9px; border:1px solid var(--line); border-radius:8px; background:var(--surface); }
+.label-sm { font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-weight:700; margin:4px 0 8px; }
+.font-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.font-grid.body { grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); }
+.font-opt { text-align:left; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:10px 12px; cursor:pointer; display:flex; flex-direction:column; gap:3px; min-width:0; }
+.font-opt:hover { background:var(--surface-2); }
+.font-opt[aria-pressed="true"] { border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent); background:var(--accent-soft); }
+.fo-sample { font-size:1.15rem; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.font-grid.body .fo-sample { font-size:.92rem; }
+.font-opt small { font-size:.72rem; color:var(--muted); }
+.motif-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(96px,1fr)); gap:10px; margin-top:10px; }
+.motif-opt { position:relative; aspect-ratio:1; border:1px solid var(--line); border-radius:12px; cursor:pointer; padding:8px 8px 26px; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+.motif-opt img { width:100%; height:100%; object-fit:contain; }
+.motif-opt small { position:absolute; left:0; right:0; bottom:0; background:var(--surface); color:var(--ink); font-size:.68rem; font-weight:600; padding:4px 6px; border-top:1px solid var(--line); }
+.motif-opt .mt-word { font-size:.78rem; font-weight:700; color:var(--band-ink); }
+.motif-opt[aria-pressed="true"] { outline:3px solid var(--accent); outline-offset:2px; }
+.pv-band { position:relative; overflow:hidden; background:var(--band); color:var(--band-ink); border-radius:12px; padding:18px 18px 20px; margin-top:6px; }
+.pv-band::after { content:""; position:absolute; right:-14px; bottom:-18px; width:110px; height:110px; background:var(--motif) no-repeat center / contain; }
+.pv-eyebrow { position:relative; font-size:.62rem; letter-spacing:.14em; text-transform:uppercase; font-weight:700; color:var(--band-sub); }
+.pv-title { position:relative; font-family:var(--display); font-weight:var(--display-weight); font-size:1.45rem; line-height:1.1; margin:4px 70px 4px 0; }
+.pv-sub { position:relative; font-size:.8rem; }
+.pv-quote { margin-top:12px; background:var(--band); color:var(--band-ink); border-radius:10px; padding:14px 16px; text-align:center; outline:2px solid var(--rule); outline-offset:-8px; }
+.pv-stars { color:var(--band-sub); letter-spacing:.1em; }
+.pv-q { font-family:var(--display); font-style:italic; font-size:1.05rem; line-height:1.3; margin:4px 0; }
+.pv-by { font-size:.62rem; letter-spacing:.12em; text-transform:uppercase; font-weight:600; opacity:.85; }
+.chk { display:grid; grid-template-columns:24px 1fr; gap:4px 10px; align-items:start; padding:8px 0; border-bottom:1px solid var(--line); }
+.chk:last-child { border-bottom:0; }
+.chk .btn { grid-column:2; justify-self:start; margin-top:4px; }
+.chk-mark { width:22px; height:22px; border-radius:50%; display:grid; place-items:center; font-size:.75rem; font-weight:700; }
+.chk.pass .chk-mark { background:var(--td-bg); color:var(--td-ink); }
+.chk.fail .chk-mark { background:var(--od-bg); color:var(--od-ink); }
+.chk b { display:block; font-size:.86rem; } .chk small { font-size:.76rem; color:var(--muted); }
+.look-item { display:flex; flex-direction:column; gap:6px; }
+.look-actions { display:flex; gap:12px; padding:0 4px; }
+.ed-new { border-style:dashed; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; min-height:190px; padding:16px; text-align:center; color:var(--ink); }
+.ed-new .plus { font-family:var(--display); font-size:2rem; line-height:1; color:var(--accent); }
+.ed-new small { color:var(--muted); font-size:.75rem; }
+.fcol { display:flex; flex-direction:column; gap:6px; font-size:.8rem; font-weight:600; color:var(--muted); }
+.logo-thumb { height:40px; max-width:140px; object-fit:contain; background:var(--surface-2); border-radius:6px; padding:4px; }
+.brand-logo { display:block; max-height:52px; max-width:180px; object-fit:contain; margin-bottom:8px; }
+.code-box { width:100%; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.78rem; word-break:break-all; }
+
+.presets { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:10px 0 14px; }
+.preset { background:none; border:0; padding:0; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:5px; }
+.preset .pz { display:flex; width:100%; height:34px; border-radius:8px; overflow:hidden; border:1px solid var(--line); }
+.preset .pz i { flex:1; }
+.preset small { font-size:.74rem; color:var(--muted); font-weight:600; }
+.preset[aria-pressed="true"] .pz { outline:2px solid var(--ink); outline-offset:2px; }
+.preset[aria-pressed="true"] small { color:var(--ink); }
+details.fine { border:1px solid var(--line); border-radius:10px; padding:0 14px; }
+details.fine > summary { cursor:pointer; padding:11px 0; font-size:.86rem; font-weight:600; list-style:none; }
+details.fine > summary::-webkit-details-marker { display:none; }
+details.fine > summary::after { content:"+"; float:right; color:var(--muted); }
+details.fine[open] > summary::after { content:"–"; }
+
+/* Quick start guide */
+.guide-bar { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; justify-content:center; background:var(--ink); color:var(--bg); border-radius:14px; padding:12px 18px; margin-bottom:20px; font-size:.88rem; font-weight:500; }
+.sheet { background:var(--surface); border:1px solid var(--line); border-radius:6px; padding:clamp(20px,4vw,44px); box-shadow:0 1px 0 var(--line), 0 18px 40px rgba(0,0,0,.06); max-width:940px; margin:0 auto; position:relative; }
+.sheet::before { content:""; position:absolute; inset:12px; border:1px solid var(--line); border-radius:3px; pointer-events:none; }
+.sheet > * { position:relative; }
+.sheet-head { text-align:center; padding:8px 0 22px; margin-bottom:24px; border-bottom:1px solid var(--line); }
+.sheet-head .eyebrow { color:var(--accent); letter-spacing:.22em; }
+.sheet-head h1 { font-size:clamp(1.9rem,4vw,2.6rem); font-weight:500; margin:6px 0 10px; }
+.sheet-head h1 em { font-weight:var(--display-weight); }
+.sheet-head .sub { max-width:540px; margin:0 auto; }
+.gcards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.gcard { display:grid; grid-template-columns:92px 1fr; gap:18px; align-items:start; border:1px solid var(--line); border-radius:12px; padding:18px; background:var(--surface); break-inside:avoid; }
+.gcard.wide { grid-column:1 / -1; }
+.gcard h3 { font-size:1.2rem; font-weight:500; margin:2px 0 8px; }
+.gcard p, .gcard li { font-size:.86rem; color:var(--muted); }
+.gcard b { color:var(--ink); }
+.gcard ol, .gcard ul { margin:0 0 .6em; padding-left:1.2em; }
+.gcard li { margin-bottom:5px; }
+.gcard li::marker { color:var(--accent); }
+.gcard ul.cols { columns:2; column-gap:28px; }
+.ill { width:92px; height:80px; border-radius:10px; background:var(--surface-2); color:var(--accent); display:grid; place-items:center; }
+.ill svg { width:56px; height:56px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+.key { display:inline-block; border:1px solid var(--line); border-bottom-width:2px; border-radius:6px; padding:0 7px; font-size:.78rem; font-weight:600; color:var(--ink); background:var(--surface); white-space:nowrap; line-height:1.6; }
+.golden { display:flex; flex-wrap:wrap; gap:6px 22px; align-items:center; background:var(--band); color:var(--band-ink); border-radius:12px; padding:18px 24px; margin-top:18px; }
+.golden b { font-family:var(--display); font-weight:500; font-size:1.4rem; }
+.golden span { font-size:.88rem; flex:1; min-width:220px; }
+.sheet-foot { text-align:center; font-size:.74rem; color:var(--muted); margin-top:22px; }
+
 /* Responsive */
-@media (max-width:1000px) { .g4 { grid-template-columns:repeat(2,minmax(0,1fr)); } .g3 { grid-template-columns:1fr; } .timeline { grid-template-columns:repeat(3,1fr); } }
+@media (max-width:1000px) { .studio { grid-template-columns:1fr; } .studio-side { position:static; } .g4 { grid-template-columns:repeat(2,minmax(0,1fr)); } .g3 { grid-template-columns:1fr; } .timeline { grid-template-columns:repeat(3,1fr); } }
 @media (max-width:780px) {
   .shell { grid-template-columns:1fr; }
   .side { position:static; height:auto; padding:14px; gap:10px; border-right:0; border-bottom:1px solid var(--line); }
@@ -314,16 +413,25 @@ dialog::backdrop { background:rgba(10,15,20,.5); }
   .band h1, .band .countdown, .band .sub { padding-right:0; }
   .timeline { grid-template-columns:repeat(2,1fr); }
   .shelf-wrap { grid-template-columns:1fr; }
+  .gcards, .font-grid { grid-template-columns:1fr; } .gcard { grid-template-columns:64px 1fr; gap:14px; } .ill { width:64px; height:58px; } .ill svg { width:38px; height:38px; } .gcard ul.cols { columns:1; }
+  .crow { grid-template-columns:44px 1fr; } .crow .hex { grid-column:2; } .cover-match { grid-template-columns:auto 1fr; } .cover-match .btn { grid-column:1 / -1; justify-self:start; }
 }
 @media (max-width:480px) { .g4 { grid-template-columns:1fr 1fr; } }
-@media print { .side, .strip, .btn { display:none !important; } .shell { display:block; } }
+@media print {
+  @page { margin:12mm; }
+  body { -webkit-print-color-adjust:exact; print-color-adjust:exact; background:#fff; }
+  .side, .strip, .btn, .guide-bar, .toast { display:none !important; }
+  .shell { display:block; } .main { padding:0; max-width:none; }
+  .sheet { box-shadow:none; border:0; padding:0; max-width:none; } .sheet::before { display:none; }
+  .gcard, .golden { break-inside:avoid; } .gcards { gap:12px; } .gcard { padding:14px; }
+}
 @media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
 </style>
 </head>
 <body>
 <div class="shell">
   <aside class="side" aria-label="Main">
-    <div class="brand">The Launch Room<small>by Plot Point Studios</small></div>
+    <div class="brand" id="brand">The Launch Room<small>by Plot Point Studios</small></div>
     <div id="bookBlock"></div>
     <nav class="nav-group" id="nav" aria-label="Sections"></nav>
     <div class="side-foot"><p>Your data stays in this browser. Back it up from Settings.</p><span class="wordmark">plotpoint</span></div>
@@ -335,6 +443,8 @@ dialog::backdrop { background:rgba(10,15,20,.5); }
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="importFile" accept="application/json,.json" hidden>
 <input type="file" id="coverFile" accept="image/*" hidden>
+<input type="file" id="motifFile" accept="image/*" hidden>
+<input type="file" id="logoFile" accept="image/*" hidden>
 
 <script>
 (() => {
@@ -715,12 +825,206 @@ const SKINS = {
   }
 };
 const SKIN_IDS = Object.keys(SKINS);
-const motifURL = sk => 'data:image/svg+xml,' + encodeURIComponent(sk.motif).replace(/'/g, '%27').replace(/\(/g, '%28').replace(/\)/g, '%29');
-const skinOf = b => SKINS[b && b.skin] || SKINS.core;
+const motifURL = sk => sk.motifImg || 'data:image/svg+xml,' + encodeURIComponent(sk.motif).replace(/'/g, '%27').replace(/\(/g, '%28').replace(/\)/g, '%29');
+/* ================= Make it yours: custom looks ================= */
+state.looks = state.looks || {};
+state.brand = Object.assign({ room:'', logo:'' }, state.brand || {});
+const hexOk = s => /^#[0-9a-f]{6}$/i.test(s);
+const normHex = s => { s = String(s || '').trim(); if (!s.startsWith('#')) s = '#' + s; if (/^#[0-9a-f]{3}$/i.test(s)) s = '#' + s.slice(1).split('').map(ch => ch + ch).join(''); return hexOk(s) ? s.toUpperCase() : null; };
+const toRGB = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const toHex = rgb => '#' + rgb.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('').toUpperCase();
+const mix = (a, b, t) => { const x = toRGB(a), y = toRGB(b); return toHex(x.map((v, i) => v + (y[i] - v) * t)); };
+const best = (bg, list) => list.reduce((m, c) => contrast(c, bg) > contrast(m, bg) ? c : m);
+const INK_DARK = '#111417', INK_LIGHT = '#FFFFFF';
+
+const STOCK = {
+  core:      { bg:'#FFFFFF', surface:'#FFFFFF', ink:'#08242B', accent:'#14545B', band:'#97CCC0' },
+  linen:     { bg:'#F7F3EC', surface:'#FFFFFF', ink:'#2F3437', accent:'#5F7360', band:'#DDE5D8' },
+  eclipse:   { bg:'#0A1128', surface:'#141C36', ink:'#E4E0CA', accent:'#C1A2A6', band:'#141C36' },
+  wax:       { bg:'#F1E8D6', surface:'#FBF6EC', ink:'#2B2724', accent:'#6E1F24', band:'#2B2724' },
+  starlight: { bg:'#22332A', surface:'#2B3F35', ink:'#E3DBD2', accent:'#B08A4B', band:'#2E4858' }
+};
+const COLOR_ROLES = [
+  ['bg', 'Page', 'Behind everything'],
+  ['surface', 'Cards', 'Panels, tables and pop-ups'],
+  ['ink', 'Text', 'Almost every word'],
+  ['accent', 'Main color', 'Buttons, highlights, your progress'],
+  ['band', 'Feature color', 'Welcome banner and quote graphics']
+];
+const PRESETS = [
+  ['Literary', { bg:'#FAF8F4', surface:'#FFFFFF', ink:'#222222', accent:'#2F4A5A', band:'#E9E4DA' }],
+  ['Cozy mystery', { bg:'#F4EFE6', surface:'#FFFDF8', ink:'#2A2522', accent:'#7A3B2E', band:'#D9C3A3' }],
+  ['Sweet romance', { bg:'#FBF3F1', surface:'#FFFFFF', ink:'#3A2A2E', accent:'#A34A5E', band:'#F1CDD2' }],
+  ['Cottagecore', { bg:'#F5F2E8', surface:'#FFFFFF', ink:'#2F3A2C', accent:'#5E7A4A', band:'#E3D9B8' }],
+  ['Beach read', { bg:'#F6F7F2', surface:'#FFFFFF', ink:'#1F3A44', accent:'#1F6F78', band:'#BFE3E0' }],
+  ['Thriller', { bg:'#111315', surface:'#1B1E21', ink:'#E8E6E1', accent:'#D9453D', band:'#24282C' }],
+  ['Gothic', { bg:'#1A1416', surface:'#241C1F', ink:'#E8DCD4', accent:'#C46A78', band:'#2E2226' }],
+  ['Sci-fi', { bg:'#0E1726', surface:'#16233A', ink:'#DCE6F2', accent:'#4FB3BF', band:'#1E3352' }]
+];
+let fineOpen = false;
+const HEAD_FONTS = [
+  ['Playfair Display', 'Romantic, high contrast'], ['Cormorant Garamond', 'Literary and airy'],
+  ['EB Garamond', 'Old-world bookish'], ['Fraunces', 'Warm, a little whimsical'],
+  ['DM Serif Display', 'Bold and cozy'], ['Bodoni Moda', 'Glamorous, editorial'],
+  ['Cinzel', 'Epic fantasy'], ['Libre Baskerville', 'Classic and sturdy']
+];
+const BODY_FONTS = [['Montserrat', 'Clean'], ['Lato', 'Friendly'], ['Source Sans 3', 'Crisp'], ['Nunito Sans', 'Soft'], ['Jost', 'Geometric']];
+const FONT_W = { 'Playfair Display':700, 'Cormorant Garamond':600, 'EB Garamond':600, 'Fraunces':600, 'DM Serif Display':400, 'Bodoni Moda':600, 'Cinzel':600, 'Libre Baskerville':700 };
+const FONT_SPEC = {
+  'Fraunces':'ital,wght@0,400;0,600;1,400;1,600', 'DM Serif Display':'ital@0;1', 'Bodoni Moda':'ital,wght@0,400;0,600;1,400;1,600',
+  'Cinzel':'wght@400;600', 'Libre Baskerville':'ital,wght@0,400;0,700;1,400', 'Lato':'ital,wght@0,400;0,700;1,400',
+  'Source Sans 3':'wght@400;500;600;700', 'Nunito Sans':'wght@400;500;600;700', 'Jost':'wght@400;500;600;700'
+};
+const loadedFonts = new Set();
+function loadFont(f) {
+  if (!FONT_SPEC[f] || loadedFonts.has(f)) return; loadedFonts.add(f);
+  const l = document.createElement('link'); l.rel = 'stylesheet';
+  l.href = `https://fonts.googleapis.com/css2?family=${f.replace(/ /g, '+')}:${FONT_SPEC[f]}&display=swap`;
+  document.head.appendChild(l);
+}
+const MOTIF_NAMES = { botanical:'Botanical', sprig:'Linen sprig', moon:'Moon and stars', candle:'Candle and seal', stars:'Starlight', none:'None', own:'Your own' };
+const MOTIF_SRC = { botanical:'core', sprig:'linen', moon:'eclipse', candle:'wax', stars:'starlight' };
+const EDITION_MOTIF = { core:'botanical', linen:'sprig', eclipse:'moon', wax:'candle', starlight:'stars' };
+const MOTIF_MAP = {
+  botanical:{ '#14545B':'a', '#FFFFFF':'b', '#E8CD66':'c' },
+  sprig:{ '#5F7360':'a', '#E8CFC6':'c' },
+  moon:{ '#C1A2A6':'a', '#E4E0CA':'b', '#6C5B7B':'c' },
+  candle:{ '#D9A441':'c', '#C9B28E':'b', '#F1E8D6':'b', '#8E2A30':'a', '#C76A6F':'c' },
+  stars:{ '#A46A76':'a', '#6E8F7A':'b', '#E2C48E':'c' }
+};
+function recolorMotif(key, pal) {
+  const map = MOTIF_MAP[key];
+  return SKINS[MOTIF_SRC[key]].motif.replace(/#[0-9A-Fa-f]{6}/g, h => map[h.toUpperCase()] ? pal[map[h.toUpperCase()]] : h);
+}
+
+/* Every other color is worked out from the five the author picks. */
+function lookColors(c) {
+  const dark = hexLum(c.bg) < .18;
+  const pick = (bg, pref) => { const p = best(bg, pref); return contrast(p, bg) >= 4.5 ? p : best(bg, [...pref, INK_LIGHT, INK_DARK]); };
+  const accentInk = pick(c.accent, [c.surface, c.ink]);
+  const bandInk = pick(c.band, [c.ink, c.surface]);
+  const bandSub = contrast(c.accent, c.band) >= 4.5 ? c.accent : bandInk;
+  let muted = mix(c.ink, c.surface, .32);
+  if (contrast(muted, c.surface) < 4.5 || contrast(muted, c.bg) < 4.5) muted = mix(c.ink, c.surface, .16);
+  if (contrast(muted, c.surface) < 4.5 || contrast(muted, c.bg) < 4.5) muted = c.ink;
+  const surface2 = mix(c.surface, c.ink, dark ? .08 : .05);
+  const accentSoft = mix(c.surface, c.accent, dark ? .24 : .16);
+  const chips = dark
+    ? { od:['#4A2430', '#F3C9CF'], wk:['#3F3824', '#EEDFB0'] }
+    : { od:['#F5DEC8', '#7A2E22'], wk:['#F5F0D8', '#5C4A0E'] };
+  return { dark, accentInk, bandInk, bandSub, vars:{
+    '--bg':c.bg, '--surface':c.surface, '--surface-2':surface2, '--line':mix(c.surface, c.ink, dark ? .2 : .14), '--rule':c.accent,
+    '--ink':c.ink, '--muted':muted, '--accent':c.accent, '--accent-ink':accentInk, '--accent-soft':accentSoft,
+    '--band':c.band, '--band-ink':bandInk, '--band-sub':bandSub, '--side':c.surface,
+    '--od-bg':chips.od[0], '--od-ink':chips.od[1], '--wk-bg':chips.wk[0], '--wk-ink':chips.wk[1],
+    '--td-bg':accentSoft, '--td-ink':pick(accentSoft, [c.accent, c.ink]), '--lt-bg':surface2, '--lt-ink':pick(surface2, [muted, c.ink]),
+    'color-scheme':dark ? 'dark' : 'light'
+  } };
+}
+function lookSkin(L) {
+  const base = SKINS[L.base] || SKINS.core, c = L.c, D = lookColors(c);
+  const a = contrast(c.accent, c.band) >= 1.6 ? c.accent : D.bandInk;
+  const bb = contrast(c.surface, c.band) >= 1.3 ? c.surface : mix(D.bandInk, c.band, .35);
+  const motif = MOTIF_SRC[L.motif] ? recolorMotif(L.motif, { a, b:bb, c:mix(a, bb, .5) }) : SVG('');
+  const symbol = ['moon', 'stars'].includes(L.motif) ? starBurst(c.accent, mix(c.accent, c.surface, .5))
+    : L.motif === 'candle' ? seal(c.accent, mix(c.accent, c.surface, .45), c.surface) : flower(mix(c.accent, c.surface, .55), c.accent);
+  const fw = FONT_W[L.head] || 600;
+  return {
+    custom:true, theme:SKINS[L.base] ? L.base : 'core', name:L.name || 'My edition', ed:'Your edition', note:`${L.head} · ${MOTIF_NAMES[L.motif] || 'No decoration'}`,
+    team:base.team, font:L.head, fw, body:L.body, sw:[c.bg, c.surface, c.band, c.accent, c.ink],
+    spines:[c.accent, c.band, mix(c.accent, c.ink, .35), mix(c.band, c.accent, .5), mix(c.accent, c.surface, .45)],
+    prev:{ bg:c.band, ink:D.bandInk, cover:c.accent, coverInk:D.accentInk },
+    qc:{ bg:c.band, ink:D.bandInk, accent:D.bandSub, frame:a },
+    motif, motifImg:L.motif === 'own' ? (L.motifImg || '') : '', symbol, D,
+    vars:{ ...D.vars, '--display':`"${L.head}", Georgia, serif`, '--display-weight':String(fw), '--body':`"${L.body}", system-ui, sans-serif` }
+  };
+}
+const skinById = id => SKINS[id] || (state.looks[id] ? lookSkin(state.looks[id]) : SKINS.core);
+const isSkin = id => !!(SKINS[id] || state.looks[id]);
+
+/* Readability checks, with a one-click fix that moves the color as little as possible. */
+const CHECKS = [
+  { id:'page', label:'Text on the page', key:'ink', ok:c => contrast(c.ink, c.bg) >= 4.5 && contrast(c.ink, c.surface) >= 4.5, fix:'Adjust the text color' },
+  { id:'buttons', label:'Button labels', key:'accent', ok:c => Math.max(contrast(c.accent, INK_LIGHT), contrast(c.accent, INK_DARK)) >= 4.5, fix:'Adjust the main color' },
+  { id:'banner', label:'Welcome banner', key:'band', ok:c => Math.max(contrast(c.band, INK_LIGHT), contrast(c.band, INK_DARK)) >= 4.5, fix:'Adjust the feature color' }
+];
+function nudge(hex, ok) {
+  if (ok(hex)) return hex;
+  for (let t = .05; t <= 1.001; t += .05) for (const to of ['#000000', '#FFFFFF']) { const h = mix(hex, to, t); if (ok(h)) return h; }
+  return hex;
+}
+function fixCheck(c, chk) { c[chk.key] = nudge(c[chk.key], h => chk.ok({ ...c, [chk.key]:h })); }
+function checksHTML(c) {
+  return CHECKS.map(chk => { const pass = chk.ok(c);
+    return `<div class="chk ${pass ? 'pass' : 'fail'}"><span class="chk-mark" aria-hidden="true">${pass ? '✓' : '!'}</span><span><b>${chk.label}</b><small>${pass ? 'Easy to read' : 'Hard to read for some people'}</small></span>${pass ? '' : `<button class="btn sm" data-act="look-fix" data-k="${chk.id}">${chk.fix}</button>`}</div>`; }).join('');
+}
+
+/* Pull a starting palette from the author's cover. */
+async function coverPalette(src) {
+  const img = await loadImg(src); if (!img) return null;
+  const w = 40, h = 60, cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+  const x = cv.getContext('2d'); x.drawImage(img, 0, 0, w, h);
+  const d = x.getImageData(0, 0, w, h).data, buckets = {};
+  for (let i = 0; i < d.length; i += 4) {
+    const k = (d[i] >> 4) + ',' + (d[i + 1] >> 4) + ',' + (d[i + 2] >> 4);
+    const B = buckets[k] || (buckets[k] = { n:0, r:0, g:0, b:0 }); B.n++; B.r += d[i]; B.g += d[i + 1]; B.b += d[i + 2];
+  }
+  const dist = (p, q) => { const m = toRGB(p), n = toRGB(q); return Math.hypot(m[0] - n[0], m[1] - n[1], m[2] - n[2]); };
+  const pal = [];
+  Object.values(buckets).map(B => ({ n:B.n, hex:toHex([B.r / B.n, B.g / B.n, B.b / B.n]) })).sort((p, q) => q.n - p.n)
+    .forEach(col => { const m = pal.find(p => dist(p.hex, col.hex) < 48); if (m) m.n += col.n; else pal.push(col); });
+  const top = pal.sort((p, q) => q.n - p.n).slice(0, 8);
+  const sat = hx => { const [r, g, b] = toRGB(hx).map(v => v / 255), mx = Math.max(r, g, b), mn = Math.min(r, g, b); return mx === mn ? 0 : (mx - mn) / (1 - Math.abs(mx + mn - 1)); };
+  const byL = [...top].sort((p, q) => hexLum(p.hex) - hexLum(q.hex));
+  const darkest = byL[0].hex, lightest = byL[byL.length - 1].hex;
+  const total = top.reduce((s, col) => s + col.n, 0), avg = top.reduce((s, col) => s + hexLum(col.hex) * col.n, 0) / total;
+  const vivid = top.filter(col => hexLum(col.hex) > .03 && hexLum(col.hex) < .7).sort((p, q) => sat(q.hex) * Math.sqrt(q.n) - sat(p.hex) * Math.sqrt(p.n));
+  const accent = (vivid[0] || byL[Math.floor(byL.length / 2)]).hex;
+  const band = (vivid.find(col => dist(col.hex, accent) > 70) || { hex:mix(accent, lightest, .55) }).hex;
+  let c;
+  if (avg < .12) { const bg = mix(darkest, '#000000', .35); c = { bg, surface:mix(bg, '#FFFFFF', .07), ink:mix(lightest, '#FFFFFF', .6), accent, band }; }
+  else c = { bg:mix(lightest, '#FFFFFF', .78), surface:mix(lightest, '#FFFFFF', .93), ink:mix(darkest, '#000000', .3), accent, band };
+  CHECKS.forEach(chk => fixCheck(c, chk));
+  return c;
+}
+
+function newLook(from, cur) {
+  const id = 'look-' + uid(), n = Object.keys(state.looks).length + 1;
+  let L;
+  if (state.looks[from]) L = JSON.parse(JSON.stringify(state.looks[from]));
+  else { const base = SKINS[from] ? from : 'core'; L = { base, c:{ ...STOCK[base] }, head:SKINS[base].font, body:'Montserrat', motif:EDITION_MOTIF[base], motifImg:'' }; }
+  L.id = id; L.name = n === 1 ? 'My edition' : `My edition ${n}`;
+  state.looks[id] = L; return L;
+}
+function setLookBase(L, base) {
+  L.base = base; L.c = { ...STOCK[base] }; L.head = SKINS[base].font; L.motif = EDITION_MOTIF[base];
+}
+const lookCode = L => 'LR1:' + btoa(unescape(encodeURIComponent(JSON.stringify({ n:L.name, b:L.base, c:L.c, h:L.head, f:L.body, m:L.motif === 'own' ? 'none' : L.motif }))));
+function parseLookCode(s) {
+  try {
+    s = String(s || '').trim(); if (!s.startsWith('LR1:')) return null;
+    const o = JSON.parse(decodeURIComponent(escape(atob(s.slice(4)))));
+    const c = {}; for (const [k] of COLOR_ROLES) { c[k] = normHex(o.c && o.c[k]); if (!c[k]) return null; }
+    return { name:String(o.n || 'Shared look').slice(0, 40), base:SKINS[o.b] ? o.b : 'core', c,
+      head:FONT_W[o.h] ? o.h : 'Playfair Display', body:BODY_FONTS.some(f => f[0] === o.f) ? o.f : 'Montserrat',
+      motif:MOTIF_NAMES[o.m] && o.m !== 'own' ? o.m : 'none', motifImg:'' };
+  } catch (e) { return null; }
+}
+function resizeImage(file, maxW, type, q) {
+  return new Promise((res, rej) => {
+    const fr = new FileReader();
+    fr.onload = () => { const img = new Image(); img.onload = () => {
+      const w = Math.min(maxW, img.width), h = Math.round(img.height * (w / img.width));
+      const cv = document.createElement('canvas'); cv.width = w; cv.height = h; cv.getContext('2d').drawImage(img, 0, 0, w, h);
+      res(cv.toDataURL(type, q)); }; img.onerror = rej; img.src = fr.result; };
+    fr.onerror = rej; fr.readAsDataURL(file);
+  });
+}
+const skinOf = b => skinById(b && b.skin);
 
 /* ================= Migration & URL edition ================= */
 const urlSkin = new URLSearchParams(location.search).get('skin');
-Object.values(state.books).forEach(x => { if (!SKINS[x.skin]) x.skin = SKINS[state.theme] ? state.theme : 'core'; x.setup.cover = x.setup.cover || ''; });
+Object.values(state.books).forEach(x => { if (!isSkin(x.skin)) x.skin = SKINS[state.theme] ? state.theme : 'core'; x.setup.cover = x.setup.cover || ''; });
 if (!state.welcomed && SKINS[urlSkin]) { Object.values(state.books).forEach(x => { x.skin = urlSkin; }); state.theme = urlSkin; }
 
 /* ================= Small helpers ================= */
@@ -755,10 +1059,10 @@ let readerFilter = { q:'', status:'' };
 let guideStage = null;
 
 function render() {
-  const b = book(), sk = skinOf(b);
-  document.documentElement.setAttribute('data-theme', b.skin);
-  document.documentElement.style.setProperty('--motif', `url("${motifURL(sk)}")`);
-  if (!VIEWS.some(v => v.id === view) && view !== 'settings') view = 'today';
+  const b = book(); applyTheme(b);
+  const br = state.brand, room = br.room.trim();
+  $('#brand').innerHTML = `${br.logo ? `<img class="brand-logo" src="${br.logo}" alt="">` : ''}${esc(room || 'The Launch Room')}<small>by Plot Point Studios</small>`;
+  if (!VIEWS.some(v => v.id === view) && !['settings', 'studio', 'help'].includes(view)) view = 'today';
   const fu = followUps(b);
   const overdue = fu.filter(x => x.f.due === 'Overdue').length;
   const books = Object.values(state.books);
@@ -770,11 +1074,23 @@ function render() {
     `<div class="nav-label">ARC Team</div>` +
     VIEWS.map(v => `<button class="nav-btn" data-go="${v.id}" ${view === v.id ? 'aria-current="page"' : ''}>${v.label}${v.id === 'today' && overdue ? `<span class="count" aria-label="${overdue} overdue">${overdue}</span>` : ''}</button>`).join('') +
     `<div class="soon-line" title="${SOON.join(', ')}">✦ More rooms coming soon</div>` +
-    `<div class="nav-label">You</div><button class="nav-btn" data-go="settings" ${view === 'settings' ? 'aria-current="page"' : ''}>Settings</button>`;
+    `<div class="nav-label">You</div>` + [['settings', 'Settings'], ['studio', 'Make it yours'], ['help', 'Quick start guide']].map(([id, label]) => `<button class="nav-btn" data-go="${id}" ${view === id ? 'aria-current="page"' : ''}>${label}</button>`).join('');
   const strip = b.isSample && !b.stripHidden ? `<div class="strip"><span>You're exploring sample data for Maren Ashby's launch.</span><button class="linkish" data-act="new-book">Start my own book</button><button class="x" data-act="dismiss-strip" aria-label="Hide this message">✕</button></div>` : '';
-  const views = { today:viewToday, dashboard:viewDashboard, readers:viewReaders, reviews:viewReviews, guide:viewGuide, settings:viewSettings };
+  const views = { today:viewToday, dashboard:viewDashboard, readers:viewReaders, reviews:viewReviews, guide:viewGuide, settings:viewSettings, studio:viewStudio, help:viewHelp };
   $('#main').innerHTML = strip + views[view](b, fu);
 }
+
+const LOOK_VARS = ['--bg', '--surface', '--surface-2', '--line', '--rule', '--ink', '--muted', '--accent', '--accent-ink', '--accent-soft', '--band', '--band-ink', '--band-sub', '--side',
+  '--od-bg', '--od-ink', '--wk-bg', '--wk-ink', '--td-bg', '--td-ink', '--lt-bg', '--lt-ink', '--display', '--display-weight', '--body', 'color-scheme'];
+function applyTheme(b) {
+  const sk = skinOf(b), root = document.documentElement;
+  LOOK_VARS.forEach(v => root.style.removeProperty(v));
+  root.setAttribute('data-theme', sk.theme || b.skin);
+  if (sk.vars) { Object.entries(sk.vars).forEach(([k, v]) => root.style.setProperty(k, v)); loadFont(sk.font); loadFont(sk.body); }
+  root.style.setProperty('--motif', `url("${motifURL(sk)}")`);
+  return sk;
+}
+const goStudio = () => { if (location.hash === '#studio') render(); else location.hash = 'studio'; };
 
 /* ---------- Today ---------- */
 function actionButtons(r, f, big) {
@@ -981,7 +1297,7 @@ function viewGuide(b) {
 
 /* ---------- Settings ---------- */
 function editionCard(id, selected, act) {
-  const sk = SKINS[id], p = sk.prev;
+  const sk = skinById(id), p = sk.prev;
   return `<button class="ed" data-act="${act}" data-k="${id}" aria-pressed="${selected}">
     <div class="ed-prev" style="background:${p.bg};color:${p.ink}"><span class="motif" style="background-image:url(${motifURL(sk)})"></span>
       <span class="mc" style="background:${p.cover};color:${p.coverInk};font-family:'${sk.font}',serif">Your Book</span>
@@ -1005,8 +1321,10 @@ function viewSettings(b) {
           ${field('Launch date', 'launch', 'date')}${field('ARC send date', 'arcSend', 'date')}
           ${field('Review goal', 'goal', 'number', st.goal, 'min="0"')}${field('Next book title (used in Email 6)', 'nextBook')}
         </div></div></section>
-    <section class="card"><h3>Edition</h3><p class="hint">Every edition is included. Pick one for each book, and switch anytime.</p>
-      <div class="editions" style="margin-top:10px">${SKIN_IDS.map(id => editionCard(id, b.skin === id, 'skin')).join('')}</div></section>
+    <section class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Edition</h3>${state.looks[b.skin] ? `<button class="btn sm" data-act="look-edit" data-k="${b.skin}">Edit ${esc(state.looks[b.skin].name)}</button>` : ''}</div>
+      <p class="hint">Every edition is included. Pick one for each book, switch anytime, or make your own.</p>
+      <div class="editions" style="margin-top:10px">${[...SKIN_IDS, ...Object.keys(state.looks)].map(id => editionCard(id, b.skin === id, 'skin')).join('')}
+        <button class="ed ed-new" data-act="make-look" data-k="current"><span class="plus" aria-hidden="true">+</span><b>Make it yours</b><small>Your colors, fonts and decoration</small></button></div></section>
     <section class="card"><h3>Follow-up rhythm</h3>
       <div class="form-grid">
         ${field('Days until first check-in', 'checkin', 'number', st.checkin, 'min="1"')}
@@ -1036,6 +1354,126 @@ function viewSettings(b) {
     </section>
     <p class="hint">The Launch Room © Plot Point Studios. For your own books. Please don't resell or share it.</p>
   </div>`;
+}
+
+/* ---------- Make it yours (studio) ---------- */
+function motifTile(k, L, sk) {
+  let inner;
+  if (k === 'none') inner = '<span class="mt-word">None</span>';
+  else if (k === 'own') inner = L.motifImg ? `<img src="${L.motifImg}" alt="">` : '<span class="mt-word">＋ Upload</span>';
+  else inner = `<img src="${motifURL({ motif:recolorMotif(k, { a:sk.qc.frame, b:L.c.surface, c:mix(sk.qc.frame, L.c.surface, .5) }) })}" alt="">`;
+  return `<button class="motif-opt" data-act="look-motif" data-k="${k}" aria-pressed="${L.motif === k}" style="background:${L.c.band}">${inner}<small>${MOTIF_NAMES[k]}</small></button>`;
+}
+function looksList(b) {
+  const ids = Object.keys(state.looks);
+  if (!ids.length) return '';
+  return `<section class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Your looks</h3><button class="btn sm" data-act="look-code-in">Add a look from a code</button></div>
+    <p class="hint">Saved on this device. Pick one to use it for ${esc(b.setup.title)}.</p>
+    <div class="editions" style="margin-top:10px">${ids.map(id => `<div class="look-item">${editionCard(id, b.skin === id, 'skin')}
+      <div class="look-actions"><button class="linkish" data-act="look-edit" data-k="${id}">Edit</button><button class="linkish" data-act="look-dup" data-k="${id}">Duplicate</button><button class="linkish" data-act="look-delete" data-k="${id}">Delete</button></div></div>`).join('')}</div></section>`;
+}
+function brandCard() {
+  const br = state.brand;
+  return `<section class="card"><h3>Your name on it</h3><p class="hint">Shows at the top of the sidebar in every edition. Your logo also goes on your quote graphics.</p>
+    <div class="form-grid" style="margin-top:8px">
+      <label class="f">Room name<input type="text" data-act="brand-room" value="${esc(br.room)}" placeholder="The Launch Room" maxlength="40"></label>
+      <div class="fcol"><span>Logo or author mark</span><div class="row">${br.logo ? `<img class="logo-thumb" src="${br.logo}" alt="Your logo">` : ''}
+        <button class="btn sm" data-act="brand-logo">${br.logo ? 'Change logo' : 'Upload logo'}</button>${br.logo ? '<button class="linkish" data-act="brand-logo-remove">Remove</button>' : ''}</div>
+        <small class="hint">A transparent PNG looks best.</small></div>
+    </div></section>`;
+}
+function viewStudio(b) {
+  const L = state.looks[b.skin];
+  if (!L) {
+    return `<div class="page-head"><div><div class="eyebrow">Make it yours</div><h1>Your own edition</h1>
+      <p class="sub">Start from any edition, then change the colors, fonts and decoration until it feels like your books.</p></div></div>
+      <div class="stack"><section class="card"><h3>Pick a starting point</h3>
+        <div class="editions" style="margin-top:10px">${SKIN_IDS.map(id => editionCard(id, b.skin === id, 'make-look')).join('')}</div>
+        ${b.setup.cover ? `<div class="cover-match"><div style="width:54px">${coverHTML(b)}</div><div><b>Or start from your cover</b><p class="hint" style="margin:0">We'll pull the colors straight from ${esc(b.setup.title)}.</p></div><button class="btn" data-act="make-look" data-k="cover">Match my cover</button></div>` : ''}
+      </section>${brandCard()}${looksList(b)}</div>`;
+  }
+  const sk = skinOf(b), c = L.c;
+  return `<div class="page-head"><div><div class="eyebrow">Make it yours</div><h1>${esc(L.name)}</h1>
+      <p class="sub">Every change shows across The Launch Room as you make it, and saves on its own.</p></div>
+      <div class="row"><button class="btn" data-act="look-code-out">Share this look</button><button class="btn primary" data-go="today">Done</button></div></div>
+  <div class="studio">
+    <div class="stack">
+      <section class="card"><h3>Start from</h3><p class="hint">Swap in an edition's colors, fonts and decoration. Your look keeps its name.</p>
+        <div class="row" style="margin-top:8px">${SKIN_IDS.map(id => `<button class="btn sm" data-act="look-base" data-k="${id}"><span class="dot" style="background:${STOCK[id].band};border-color:${STOCK[id].accent}"></span>${SKINS[id].name}</button>`).join('')}</div>
+        ${b.setup.cover ? `<div class="cover-match"><div style="width:44px">${coverHTML(b)}</div><div><b>Match my cover</b><p class="hint" style="margin:0">Pull a palette from your cover, then fine-tune it.</p></div><button class="btn sm" data-act="look-cover">Match my cover</button></div>`
+          : '<p class="hint" style="margin-top:10px">Add your cover in Settings and you can match its colors here.</p>'}
+      </section>
+      <section class="card"><h3>Colors</h3><p class="hint">Pick a palette, then fine-tune any color you like.</p>
+        <div class="presets">${PRESETS.map(([n, p], i) => `<button class="preset" data-act="look-preset" data-k="${i}" aria-pressed="${COLOR_ROLES.every(([k]) => p[k] === c[k])}"><span class="pz">${['bg', 'band', 'accent', 'ink'].map(k => `<i style="background:${p[k]}"></i>`).join('')}</span><small>${n}</small></button>`).join('')}</div>
+        <details class="fine" id="fineTune"${fineOpen ? ' open' : ''}><summary>Fine-tune each color</summary>
+        <div class="crows">${COLOR_ROLES.map(([k, label, hint]) => `<div class="crow"><input type="color" id="c-${k}" data-act="look-color" data-k="${k}" value="${c[k].toLowerCase()}">
+          <label for="c-${k}"><b>${label}</b><small>${hint}</small></label>
+          <input class="hex" type="text" data-act="look-hex" data-k="${k}" value="${c[k]}" aria-label="${label} color code" maxlength="7" spellcheck="false"></div>`).join('')}</div></details>
+      </section>
+      <section class="card"><h3>Fonts</h3>
+        <div class="label-sm">Headings</div>
+        <div class="font-grid">${HEAD_FONTS.map(([f, feel]) => `<button class="font-opt" data-act="look-head" data-k="${f}" aria-pressed="${L.head === f}"><span class="fo-sample" style="font-family:'${f}',Georgia,serif;font-weight:${FONT_W[f]}">${esc(b.setup.title)}</span><small>${f} · ${feel}</small></button>`).join('')}</div>
+        <div class="label-sm" style="margin-top:16px">Everything else</div>
+        <div class="font-grid body">${BODY_FONTS.map(([f, feel]) => `<button class="font-opt" data-act="look-body" data-k="${f}" aria-pressed="${L.body === f}"><span class="fo-sample" style="font-family:'${f}',sans-serif">Readers due this week</span><small>${f} · ${feel}</small></button>`).join('')}</div>
+      </section>
+      <section class="card"><h3>Decoration</h3><p class="hint">The small drawing in your welcome banner, on placeholder covers and on quote graphics. It takes its colors from your palette.</p>
+        <div class="motif-grid">${Object.keys(MOTIF_NAMES).map(k => motifTile(k, L, sk)).join('')}</div>
+        ${L.motif === 'own' && L.motifImg ? '<div class="row" style="margin-top:10px"><button class="btn sm" data-act="look-motif-upload">Replace image</button></div>' : ''}
+      </section>
+      <section class="card"><h3>Name this look</h3>
+        <label class="f">Look name<input type="text" data-act="look-name" value="${esc(L.name)}" maxlength="40"></label></section>
+    </div>
+    <aside class="studio-side">
+      <section class="card pv"><div class="eyebrow">Preview</div>
+        <div class="pv-band"><div class="pv-eyebrow">21 days to launch</div><div class="pv-title">${esc(b.setup.title)}</div><div class="pv-sub">${esc(sk.team)}</div></div>
+        <div class="row" style="margin:12px 0"><span class="btn primary sm" aria-hidden="true">I sent it</span><span class="btn sm" aria-hidden="true">Open email</span></div>
+        <div class="row" style="gap:6px"><span class="chip Overdue">Overdue</span><span class="chip This-week">This week</span><span class="chip s-reviewed">Reviewed</span></div>
+        <div class="pv-quote"><div class="pv-stars">★★★★★</div><div class="pv-q">“I stayed up far too late with this one.”</div><div class="pv-by">Early reader, on Goodreads</div></div>
+      </section>
+      <section class="card"><h3>Easy to read?</h3><div id="lookChecks">${checksHTML(c)}</div>
+        <p class="hint" style="margin-top:8px">We check every color pair against the WCAG AA standard, so readers with low vision can use your Launch Room too.</p></section>
+    </aside>
+  </div>
+  <div class="stack" style="margin-top:18px">${brandCard()}${looksList(b)}</div>`;
+}
+
+/* ---------- Quick start guide ---------- */
+const SPARK = '<path d="M55 5v7M51.5 8.5h7"/><path d="M8 52v4M6 54h4"/>';
+const ILL = {
+  open:'<rect x="6" y="14" width="34" height="23" rx="2"/><path d="M2 41h42l-3 4H5z"/><rect x="45" y="20" width="14" height="27" rx="3"/><path d="M50 43h4"/>',
+  save:'<path d="M15 9h22l10 10v36H15z"/><path d="M37 9v10h10"/><path d="M21 30h20M21 37h20M21 44h11"/>',
+  start:'<path d="M32 19c-6-5-16-6-25-4v33c9-2 19-1 25 4 6-5 16-6 25-4V15c-9-2-19-1-25 4z"/><path d="M32 19v33"/>',
+  today:'<rect x="9" y="13" width="46" height="41" rx="4"/><path d="M9 24h46M21 7v10M43 7v10"/><path d="M24 39l6 6 11-12"/>',
+  look:'<path d="M32 9C19 9 9 18 9 30c0 9 7 15 15 13 4-1 6 2 5 6-1 4 2 7 7 7 13 0 21-11 21-24S45 9 32 9z"/><circle cx="22" cy="27" r="3"/><circle cx="32" cy="20" r="3"/><circle cx="42" cy="25" r="3"/><circle cx="44" cy="36" r="3"/>',
+  claude:'<path d="M11 13h42a4 4 0 0 1 4 4v22a4 4 0 0 1-4 4H29l-10 9v-9h-8a4 4 0 0 1-4-4V17a4 4 0 0 1 4-4z"/><path d="M32 20l2.2 5.8L40 28l-5.8 2.2L32 36l-2.2-5.8L24 28l5.8-2.2z"/>',
+  backup:'<path d="M32 9v27M23 27l9 9 9-9"/><path d="M9 38v12a4 4 0 0 0 4 4h38a4 4 0 0 0 4-4V38"/>',
+  move:'<rect x="5" y="17" width="21" height="31" rx="3"/><rect x="38" y="17" width="21" height="31" rx="3"/><path d="M27 32h9M32 28l4 4-4 4"/>',
+  wipe:'<path d="M32 9l25 44H7z"/><path d="M32 25v14M32 45v1"/>'
+};
+const ill = k => `<div class="ill" aria-hidden="true"><svg viewBox="0 0 64 64">${ILL[k]}${SPARK}</svg></div>`;
+const kbd = t => `<span class="key">${t}</span>`;
+function viewHelp() {
+  const room = esc(state.brand.room.trim() || 'The Launch Room');
+  const card = (k, title, body, wide) => `<section class="gcard${wide ? ' wide' : ''}">${ill(k)}<div><h3>${title}</h3>${body}</div></section>`;
+  return `<div class="guide-bar"><span>Your quick start guide. Keep it handy, or save a copy as a PDF.</span><button class="btn primary" data-act="print-guide">Save as PDF</button></div>
+  <article class="sheet">
+    <header class="sheet-head"><div class="eyebrow">Quick start guide</div><h1>Welcome to <em>${room}</em></h1>
+      <p class="sub">How to open it, keep your readers safe, and make it feel like yours. Five minutes now saves you a launch-week panic later.</p></header>
+    <div class="gcards">
+      ${card('open', 'Open it the same way every time', `<p><b>On a computer:</b> bookmark your Launch Room link and always open it from that bookmark, in the same browser. Using the downloaded file instead? Move it somewhere permanent, like Documents, and open it from there each time.</p>
+        <p><b>On a phone:</b> open your link, tap ${kbd('Share')} then ${kbd('Add to Home Screen')}. On Android, tap the menu ${kbd('⋮')} then ${kbd('Add to Home screen')}. It sits on your phone like an app.</p>`)}
+      ${card('save', 'It saves while you work', `<p>There's no save button. Every reader, review and setting saves on its own, right in this browser on this device.</p><p>Your list stays private. Nothing is sent anywhere unless you choose to open an email or copy a prompt into Claude.</p>`)}
+      ${card('start', 'Explore first, then start your own', `<p>It opens with a sample launch so you can click around without worrying. When you're ready, tap ${kbd('Start my own book')} and add your title, launch date and cover.</p><p>Writing a series? Tap ${kbd('+ New book')} for each one. You can bring your Invite Back readers along.</p>`)}
+      ${card('today', 'Your daily five minutes', `<ol><li>Open ${kbd('Today')}. It lists exactly who needs an email.</li><li>Open the email, send it from your own inbox.</li><li>Tap ${kbd('I sent it')}. The next reminder sets itself.</li></ol>`)}
+      ${card('look', 'Make it yours', `<p>Pick an edition in ${kbd('Settings')}, or open ${kbd('Make it yours')} to choose your own colors, fonts and decoration. ${kbd('Match my cover')} pulls a palette straight from your cover.</p><p>Add your room name and logo, and save as many looks as you like.</p>`)}
+      ${card('claude', 'Drafting with Claude (optional)', `<p>Every email has a ready-to-send script. Want it in your own voice? Open the ${kbd('Draft with Claude')} tab, copy the prompt, and paste it into Claude.</p><p>Read it before you send. Always ask for an honest review, never a good one.</p>`)}
+      ${card('backup', 'Back up once a month', `<ol><li>Go to ${kbd('Settings')}.</li><li>Tap ${kbd('Download backup')}.</li><li>Keep the file somewhere safe: email it to yourself or save it to your cloud drive.</li></ol>`)}
+      ${card('move', 'New computer or browser?', `<ol><li>Download a backup on the old one first.</li><li>Open your Launch Room on the new one.</li><li>In ${kbd('Settings')}, tap ${kbd('Restore from backup')} and choose your file.</li></ol>`)}
+      ${card('wipe', 'Things that can erase your data', `<ul class="cols"><li>Private or Incognito windows. Nothing saves there.</li><li>Clearing your browser history, cookies or site data.</li><li>Switching to a different browser or device.</li><li>Opening the file from a new folder, or through a different link.</li></ul><p>A recent backup means you never lose a reader.</p>`, true)}
+    </div>
+    <div class="golden"><b>The golden rule</b><span>Download a backup on the first of every month, and any time you switch devices or clear your browser.</span></div>
+    <footer class="sheet-foot">The Launch Room by Plot Point Studios. Made for your own books. Please don't resell or share it.</footer>
+  </article>`;
 }
 
 /* ================= Dialogs ================= */
@@ -1161,10 +1599,10 @@ function wrapLines(c, text, maxW) {
   if (line) lines.push(line); return lines;
 }
 async function drawQuote(canvas, b, v, size) {
-  const sk = skinOf(b), q = sk.qc, [W, H] = QG_SIZES[size];
+  const sk = skinOf(b), q = sk.qc, [W, H] = QG_SIZES[size], bodyF = sk.body || 'Montserrat';
   canvas.width = W; canvas.height = H;
   const c = canvas.getContext('2d');
-  try { await Promise.all([document.fonts.load(`italic ${sk.fw} 64px "${sk.font}"`), document.fonts.load(`${sk.fw} 40px "${sk.font}"`), document.fonts.load('600 30px "Montserrat"')]); } catch (e) { /* offline: fall back */ }
+  try { await Promise.all([document.fonts.load(`italic ${sk.fw} 64px "${sk.font}"`), document.fonts.load(`${sk.fw} 40px "${sk.font}"`), document.fonts.load(`600 30px "${bodyF}"`)]); } catch (e) { /* offline: fall back */ }
   c.fillStyle = q.bg; c.fillRect(0, 0, W, H);
   const motif = await loadImg(motifURL(sk));
   if (motif) {
@@ -1173,21 +1611,24 @@ async function drawQuote(canvas, b, v, size) {
   }
   c.strokeStyle = q.frame; c.lineWidth = 4;
   c.beginPath(); if (c.roundRect) c.roundRect(48, 48, W - 96, H - 96, 30); else c.rect(48, 48, W - 96, H - 96); c.stroke();
+  const logo = state.brand.logo ? await loadImg(state.brand.logo) : null;
+  if (logo) { const s = Math.min(260 / logo.width, 76 / logo.height); c.drawImage(logo, (W - logo.width * s) / 2, 86, logo.width * s, logo.height * s); }
   const pad = 130, maxW = W - pad * 2;
   const bottomH = b.setup.cover ? 270 : 170;
-  const maxQH = H - 2 * pad - bottomH - 180;
+  const top = logo ? 196 : pad;
+  const maxQH = H - top - pad - bottomH - 180;
   const text = `“${v.quote}”`;
   let fs = 92, lines;
   do { c.font = `italic ${sk.fw} ${fs}px "${sk.font}", Georgia, serif`; lines = wrapLines(c, text, maxW); fs -= 4; } while ((lines.length * fs * 1.25 > maxQH) && fs > 36);
   fs += 4; const lh = fs * 1.25;
   const name = (b.readers.find(r => r.id === v.readerId) || {}).name || 'Early reader';
   const blockH = 64 + lines.length * lh + 30 + 40;
-  let y = pad + Math.max(0, (H - 2 * pad - bottomH - blockH) / 2);
+  let y = top + Math.max(0, (H - top - pad - bottomH - blockH) / 2);
   c.textAlign = 'center'; c.textBaseline = 'top';
-  c.fillStyle = q.accent; c.font = '48px "Montserrat", sans-serif'; c.fillText('★'.repeat(+v.stars || 5), W / 2, y); y += 64 + 10;
+  c.fillStyle = q.accent; c.font = `48px "${bodyF}", sans-serif`; c.fillText('★'.repeat(+v.stars || 5), W / 2, y); y += 64 + 10;
   c.fillStyle = q.ink; c.font = `italic ${sk.fw} ${fs}px "${sk.font}", Georgia, serif`;
   lines.forEach(l => { c.fillText(l, W / 2, y); y += lh; });
-  y += 30; c.globalAlpha = .85; c.font = '600 30px "Montserrat", sans-serif'; c.fillText(`${name}, on ${v.platform || 'a review'}`.toUpperCase(), W / 2, y); c.globalAlpha = 1;
+  y += 30; c.globalAlpha = .85; c.font = `600 30px "${bodyF}", sans-serif`; c.fillText(`${name}, on ${v.platform || 'a review'}`.toUpperCase(), W / 2, y); c.globalAlpha = 1;
   const st = b.setup, d = st.launch ? daysBetween(today(), st.launch) : null;
   const avail = d === null ? '' : d > 0 ? `Out ${fmtLong(st.launch)}` : 'Available now';
   const by = H - pad;
@@ -1196,18 +1637,20 @@ async function drawQuote(canvas, b, v, size) {
     const cw = 150, ch = 225, cx = pad, cy = by - ch;
     if (img) { c.save(); c.shadowColor = 'rgba(0,0,0,.35)'; c.shadowBlur = 24; c.shadowOffsetY = 8; c.drawImage(img, cx, cy, cw, ch); c.restore(); }
     c.textAlign = 'left'; c.fillStyle = q.ink;
-    c.font = `${sk.fw} 46px "${sk.font}", Georgia, serif`;
-    const tl = wrapLines(c, st.title, W - (cx + cw + 36) - W * .3).slice(0, 2); let ty = cy + 30;
-    tl.forEach(l => { c.fillText(l, cx + cw + 36, ty); ty += 54; });
-    c.font = '600 26px "Montserrat", sans-serif'; c.fillStyle = q.accent;
+    const tw = W - (cx + cw + 36) - W * .3; let tfs = 46, tl;
+    do { c.font = `${sk.fw} ${tfs}px "${sk.font}", Georgia, serif`; tl = wrapLines(c, st.title, tw); tfs -= 3; } while (tl.length > 2 && tfs > 28);
+    tl = tl.slice(0, 2); let ty = cy + 30;
+    tl.forEach(l => { c.fillText(l, cx + cw + 36, ty); ty += tfs + 11; });
+    c.font = `600 26px "${bodyF}", sans-serif`; c.fillStyle = q.accent;
     if (st.author) { c.fillText(`by ${st.author}`, cx + cw + 36, ty + 6); ty += 40; }
     if (avail) { c.fillStyle = q.ink; c.globalAlpha = .8; c.fillText(avail, cx + cw + 36, ty + 6); c.globalAlpha = 1; }
   } else {
-    c.textAlign = 'left'; c.fillStyle = q.ink; c.font = `${sk.fw} 46px "${sk.font}", Georgia, serif`;
-    const tl = wrapLines(c, st.title, W - pad * 2 - W * .26).slice(0, 2);
+    c.textAlign = 'left'; c.fillStyle = q.ink; let tfs = 46, tl;
+    do { c.font = `${sk.fw} ${tfs}px "${sk.font}", Georgia, serif`; tl = wrapLines(c, st.title, W - pad * 2 - W * .26); tfs -= 3; } while (tl.length > 2 && tfs > 28);
+    tl = tl.slice(0, 2);
     let ty = by - 40 - tl.length * 54 - 10;
     tl.forEach(l => { c.fillText(l, pad, ty); ty += 54; });
-    c.font = '600 26px "Montserrat", sans-serif'; c.fillStyle = q.accent;
+    c.font = `600 26px "${bodyF}", sans-serif`; c.fillStyle = q.accent;
     c.fillText([st.author ? `by ${st.author}` : '', avail].filter(Boolean).join('  ·  '), pad, ty + 8);
   }
 }
@@ -1222,6 +1665,14 @@ function quoteDialog(b, v) {
   const foot = `<span></span><div class="row"><button class="btn" data-act="close">Close</button><button class="btn primary" data-act="qg-download">Download image</button></div>`;
   openModal('Make a quote graphic', body, foot, true);
   drawQuote($('#qgCanvas'), b, v, 'square');
+}
+
+function lookCodeDialog(L) {
+  const body = (L ? `<p>Send this code to a co-author or your writing group. They paste it into <b>Add a look from a code</b>. Uploaded images stay on your device.</p>
+      <textarea id="lookCodeOut" class="code-box" rows="4" readonly>${esc(lookCode(L))}</textarea>
+      <div class="row" style="margin:8px 0 18px"><button class="btn primary sm" data-act="copy-look-code">Copy code</button></div>` : '') +
+    `<label class="f">Paste a look code<textarea id="lookCodeIn" class="code-box" rows="3" placeholder="LR1:..."></textarea></label>`;
+  openModal(L ? 'Share this look' : 'Add a look from a code', body, `<span></span><div class="row"><button class="btn" data-act="close">Close</button><button class="btn${L ? '' : ' primary'}" data-act="look-import">Add this look</button></div>`);
 }
 
 /* ================= Feedback ================= */
@@ -1380,7 +1831,41 @@ document.addEventListener('click', e => {
       break;
     }
     case 'stage': guideStage = +el.dataset.k; render(); break;
-    case 'skin': b.skin = el.dataset.k; state.theme = b.skin; save(); render(); toast(`${SKINS[b.skin].name} edition`); break;
+    case 'skin': b.skin = el.dataset.k; state.theme = b.skin; save(); render(); toast(skinOf(b).custom ? `Using ${skinOf(b).name}` : `${skinOf(b).name} edition`); break;
+    case 'make-look': {
+      const from = key === 'cover' || key === 'current' ? b.skin : key;
+      const L = newLook(from); b.skin = L.id; state.theme = L.base; save();
+      if (key === 'cover') coverPalette(b.setup.cover).then(c => { if (c) { L.c = c; save(); } goStudio(); toast(c ? 'Colors matched to your cover' : "Couldn't read your cover"); });
+      else { goStudio(); toast('Your new look is ready to edit'); }
+      break;
+    }
+    case 'look-edit': b.skin = key; save(); goStudio(); break;
+    case 'look-dup': { const L = newLook(key); b.skin = L.id; save(); goStudio(); toast('Copied. Edit away.'); break; }
+    case 'look-delete': {
+      const L = state.looks[key];
+      if (L && confirm(`Delete the look "${L.name}"? Any book using it goes back to ${SKINS[L.base].name}.`)) {
+        Object.values(state.books).forEach(x => { if (x.skin === key) x.skin = L.base; }); delete state.looks[key]; save(); render(); toast('Look deleted');
+      }
+      break;
+    }
+    case 'look-preset': { const L = state.looks[b.skin], p = PRESETS[+key]; if (L && p) { L.c = { ...p[1] }; CHECKS.forEach(chk => fixCheck(L.c, chk)); save(); render(); toast(`${p[0]} palette`); } break; }
+    case 'look-base': { const L = state.looks[b.skin]; if (L) { setLookBase(L, key); save(); render(); toast(`Started from ${SKINS[key].name}`); } break; }
+    case 'look-cover': { const L = state.looks[b.skin]; if (L) coverPalette(b.setup.cover).then(c => { if (!c) { toast("Couldn't read your cover"); return; } L.c = c; save(); render(); toast('Colors matched to your cover'); }); break; }
+    case 'look-head': case 'look-body': { const L = state.looks[b.skin]; if (L) { L[act === 'look-head' ? 'head' : 'body'] = key; loadFont(key); save(); render(); } break; }
+    case 'look-motif': { const L = state.looks[b.skin]; if (!L) break; if (key === 'own' && !L.motifImg) { $('#motifFile').click(); break; } L.motif = key; save(); render(); break; }
+    case 'look-motif-upload': $('#motifFile').click(); break;
+    case 'look-fix': { const L = state.looks[b.skin], chk = CHECKS.find(x => x.id === key); if (L && chk) { fixCheck(L.c, chk); save(); render(); toast('Adjusted. Easier to read now.'); } break; }
+    case 'look-code-out': { const L = state.looks[b.skin]; if (L) lookCodeDialog(L); break; }
+    case 'look-code-in': lookCodeDialog(null); break;
+    case 'copy-look-code': copy($('#lookCodeOut').value, 'Look code copied'); break;
+    case 'look-import': {
+      const o = parseLookCode($('#lookCodeIn').value);
+      if (!o) { toast("That code doesn't look right. Check you copied all of it."); break; }
+      const nid = 'look-' + uid(); state.looks[nid] = { id:nid, ...o }; b.skin = nid; save(); closeModal(); goStudio(); toast(`Added ${o.name}`); break;
+    }
+    case 'brand-logo': $('#logoFile').click(); break;
+    case 'brand-logo-remove': state.brand.logo = ''; save(); render(); toast('Logo removed'); break;
+    case 'print-guide': window.print(); break;
     case 'upload-cover': $('#coverFile').click(); break;
     case 'remove-cover': b.setup.cover = ''; save(); render(); toast('Cover removed'); break;
     case 'export-csv': download(`${slug(b.setup.title)}-arc-readers.csv`, csvReaders(b), 'text/csv'); break;
@@ -1414,6 +1899,14 @@ document.addEventListener('change', e => {
       if (k === 'title' && !String(v).trim()) { toast('Your book needs a title'); render(); return; }
       b.setup[k] = v; save(); render(); toast('Saved'); break;
     }
+    case 'look-color': { const L = state.looks[b.skin]; if (L) { L.c[el.dataset.k] = el.value.toUpperCase(); save(); render(); } break; }
+    case 'look-hex': {
+      const L = state.looks[b.skin], v = normHex(el.value); if (!L) break;
+      if (!v) { toast('Use a 6-digit color code, like #14545B'); render(); break; }
+      L.c[el.dataset.k] = v; save(); render(); break;
+    }
+    case 'look-name': { const L = state.looks[b.skin]; if (L) { L.name = el.value.trim() || 'My edition'; save(); render(); toast('Saved'); } break; }
+    case 'brand-room': state.brand.room = el.value.trim(); save(); render(); toast('Saved'); break;
     case 'link': b.setup.links = b.setup.links || {}; b.setup.links[el.dataset.k] = el.value.trim(); save(); toast('Saved'); break;
     case 'list': {
       const items = el.value.split('\n').map(s => s.trim()).filter(Boolean);
@@ -1423,6 +1916,13 @@ document.addEventListener('change', e => {
 });
 
 document.addEventListener('input', e => {
+  if (e.target.dataset.act === 'look-color') {
+    const b = book(), L = state.looks[b.skin], k = e.target.dataset.k; if (!L) return;
+    L.c[k] = e.target.value.toUpperCase(); applyTheme(b);
+    const hx = document.querySelector(`.hex[data-k="${k}"]`); if (hx) hx.value = L.c[k];
+    const ch = $('#lookChecks'); if (ch) ch.innerHTML = checksHTML(L.c);
+    return;
+  }
   if (e.target.dataset.act === 'filter-q') {
     readerFilter.q = e.target.value;
     const pos = e.target.selectionStart; render();
@@ -1441,6 +1941,23 @@ $('#coverFile').addEventListener('change', async e => {
   finally { e.target.value = ''; }
 });
 
+async function imageInput(e, maxW, apply, ok) {
+  const file = e.target.files[0]; if (!file) return;
+  try {
+    const url = await resizeImage(file, maxW, 'image/png'); const undo = apply(url);
+    try { localStorage.setItem(KEY, JSON.stringify(state)); render(); toast(ok); }
+    catch (err) { undo(); toast('That image is too big to save. Try a smaller file.'); }
+  } catch (err) { toast("That file couldn't be read as an image."); }
+  finally { e.target.value = ''; }
+}
+$('#motifFile').addEventListener('change', e => imageInput(e, 320, url => {
+  const L = state.looks[book().skin]; if (!L) return () => {}; const prev = [L.motif, L.motifImg];
+  L.motif = 'own'; L.motifImg = url; return () => { [L.motif, L.motifImg] = prev; };
+}, 'Decoration added'));
+$('#logoFile').addEventListener('change', e => imageInput(e, 400, url => {
+  const prev = state.brand.logo; state.brand.logo = url; return () => { state.brand.logo = prev; };
+}, 'Logo added'));
+
 $('#importFile').addEventListener('change', async e => {
   const file = e.target.files[0]; if (!file) return;
   try {
@@ -1448,12 +1965,14 @@ $('#importFile').addEventListener('change', async e => {
     if (!data || typeof data.books !== 'object' || !Object.keys(data.books).length) throw new Error('bad');
     if (!confirm('Replace everything in The Launch Room with the backup?')) return;
     state = data; if (!state.books[state.activeBook]) state.activeBook = Object.keys(state.books)[0];
-    Object.values(state.books).forEach(x => { if (!SKINS[x.skin]) x.skin = 'core'; x.setup.cover = x.setup.cover || ''; });
+    state.looks = state.looks || {}; state.brand = Object.assign({ room:'', logo:'' }, state.brand || {});
+    Object.values(state.books).forEach(x => { if (!isSkin(x.skin)) x.skin = 'core'; x.setup.cover = x.setup.cover || ''; });
     state.welcomed = true; save(); render(); toast('Backup restored');
   } catch (err) { toast("That file doesn't look like a Launch Room backup."); }
   finally { e.target.value = ''; }
 });
 
+document.addEventListener('toggle', e => { if (e.target.id === 'fineTune') fineOpen = e.target.open; }, true);
 window.addEventListener('hashchange', () => { view = (location.hash || '#today').slice(1); render(); $('#main').focus({ preventScroll:true }); window.scrollTo(0, 0); });
 window.addEventListener('storage', e => { if (e.key === KEY) { state = load(); render(); } });
 

@@ -30,9 +30,22 @@ The link only sets the look on a buyer's first visit. After that, their own choi
 ## Giving it to buyers
 
 - **Hosted link:** the Pages address (or your custom domain).
+- **Customer guide:** `app/launch-room-quick-start.pdf` (2 pages). Add it to your Etsy download. It's also built into the app under Quick start guide, where buyers can save their own copy with their room name on it.
 - **Download copy:** `app/index.html` is the whole app in one file. Buyers can double-click it and it works in any browser, even offline (fonts fall back to a built-in serif when offline).
 
 ## How buyers' data works
 
 - Everything saves in the buyer's own browser. Nothing goes to a server, so there's nothing for you to host, secure, or pay for.
 - Settings > Download backup saves a file they can restore on another computer.
+
+## Make it yours (buyer customizing)
+
+Buyers open **Make it yours** in the sidebar. They can:
+
+- start from any edition, one of 8 genre palettes, or **Match my cover**
+- fine-tune 5 colors; a readability check flags hard-to-read pairs and fixes them in one click
+- choose from 8 heading fonts and 5 body fonts, plus a decoration (or upload their own)
+- add a room name and logo, which show in the sidebar and on quote graphics
+- save several looks and share them as a short look code
+
+Custom looks are saved in the buyer's browser and included in their backup file.
